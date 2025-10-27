@@ -7,7 +7,7 @@ https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasan
 
 We are using 2 datasets joined on country and year (2000-2022) 
 
-1.CO2 Emissions by Country/Year - OWID dataset with emissions, populations, GDP Data 
+1. CO2 Emissions by Country/Year - OWID dataset with emissions, populations, GDP Data 
 2. Global Health Indicators by Country/Year - Health outcomes, life expectancy, health expenditure data 
 
 These datasets allows us to analyze environmental impact vs health outcomes globally. 
