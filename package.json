@@ -17,6 +17,6 @@
   "scripts": {
     "start": "cd server && node bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "test": "mocha --timeout 10000"
+    "test": "echo \"Error: no test specified\" && exit 1"
   }
 }
