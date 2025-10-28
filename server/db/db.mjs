@@ -1,7 +1,8 @@
-import { MongoClient } from 'mongodb';
+// class based on provided code from /lectures/08_2_express_with_mongo.html
+import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
-process.loadEnvFile();
-const dbUrl = process.env.ATLAS_URI;
+process.loadEnvFile("../../.env");
+const dbUrl = process.env.ATLAS_URI_DEV;
 
 //holds the singleton
 let instance = null;
@@ -18,7 +19,7 @@ class DB {
     return instance;
   }
   //method to connect, only done once
-  async connect(dbname, collName) {
+  async connect(dbname) {
     if (instance.db){
       return;
     }
@@ -34,15 +35,27 @@ class DB {
     await instance.mongoClient.connect();
     instance.db = await instance.mongoClient.db(dbname);
     // Send a ping to confirm a successful connection
-    await instance.mongoClient.db(dbName).command({ ping: 1 });
+    await instance.mongoClient.db(dbname).command({ ping: 1 });
     console.log('Successfully connected to MongoDB database ' + dbname);
+  }
+  //set the collection desired
+  async setCollection(collectionName) {
+    instance.collection = await instance.db.collection(collectionName);
+  }
+  //create many documents
+  async createMany(docs) {
+    if (!instance.collection) {
+      throw new Error('Collection not set');
+    }
+    const result = await instance.collection.insertMany(docs);
+    return result.insertedCount;
   }
   //close the connection when gracefully shutting down
   async close() {
     await instance.mongoClient.close();
     this.db = null;
     this.collection = null;
-    console.log('Closed connection to MongoDB database ' + dbname);
+    console.log('Closed connection to MongoDB database ');
   }
 }
 
