@@ -50,6 +50,13 @@ class DB {
     const result = await instance.collection.insertMany(docs);
     return result.insertedCount;
   }
+  // find a document based on country and year
+  // return based on desired projection
+  // id is 0 to exclude it from results
+  async findByCountryYear(country, year, projection = {_id: 0}) {
+    return this.collection.findOne({ country, year: Number(year) }, { projection });
+  }
+
   //close the connection when gracefully shutting down
   async close() {
     await instance.mongoClient.close();
