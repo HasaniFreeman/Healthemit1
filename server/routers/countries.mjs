@@ -73,3 +73,4 @@ router.get('/:country/:year', async (req, res, next) => {
     };
 });
 
+export default router; 
