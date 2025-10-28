@@ -1,7 +1,7 @@
 import express from  'express';
-import countriesRouter from './routes/countries.js';
-import combinedRouter from './routes/combined.js';
-import countryTrendsRouter from './routes/countryTrends.js';
+import countriesRouter from './routers/countries.mjs';
+// import combinedRouter from './routers/combined.js';
+// import countryTrendsRouter from './routers/countryTrends.js';
 
 
 // Initialize app to an express application
@@ -22,8 +22,8 @@ app.use(express.static('../client/public'));
 
 // API Routes 
 app.use('/api/countries', countriesRouter);
-app.use('/api/combined', combinedRouter);
-app.use('/api/country-trends', countryTrendsRouter);
+// app.use('/api/combined', combinedRouter);
+// app.use('/api/country-trends', countryTrendsRouter);
 
 // Root of the rout, serves the index.html file
 app.get('/', (req, res) => {

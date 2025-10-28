@@ -1,10 +1,8 @@
 import express from 'express';
-import { DB } from '../db/db.mjs';
+import { db } from '../db/db.mjs';
+import { expect } from 'chai';
 
-const dbInstance = new DB();
-await dbInstance.connect('web2025');
-await dbInstance.setCollection('countries_stats');
-const db = dbInstance.db;
+
 
 const router = express.Router();
 
@@ -56,7 +54,7 @@ router.get('/:country/:year', async (req, res, next) => {
             co2: 1,
             life_expectancy: 1
         };
-        const result = await dbInstance.findByCountryYear(country, year, projection);
+        const result = await db.findByCountryYear(country, year, projection);
 
         if (!result) {
         return res.status(404).json({
@@ -72,4 +70,6 @@ router.get('/:country/:year', async (req, res, next) => {
         next(error)
     };
 });
+
+export default router;
 

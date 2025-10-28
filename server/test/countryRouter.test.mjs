@@ -2,17 +2,16 @@ import request from "supertest";
 import sinon from 'sinon';
 import * as chai from 'chai';
 const expect = chai.expect;
-import { DB } from "../db/db.mjs";
-import app from "../server.js"
+import { db } from "../db/db.mjs";
+import app from "../server.mjs"
 
 describe("GET api/countries/:country/:year ", () => {
-  let connectStub, setColStub, findStub;
+  let connectStub, findStub;
 
   beforeEach(() => {
     // Stub the DB instance & methods used by the router
-    connectStub = sinon.stub(DB.prototype, 'connect').resolves();
-    setColStub = sinon.stub(DB.prototype, 'setCollection').resolves();
-    findStub = sinon.stub(DB.prototype, 'findByCountryYear');
+    connectStub = sinon.stub(db, 'connect').resolves();
+    findStub = sinon.stub(db, 'findByCountryYear');
   });
   
   afterEach(() => {
