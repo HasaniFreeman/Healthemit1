@@ -1,17 +1,16 @@
 import express from  'express';
-import countriesRouter from './routes/countries.js';
-import combinedRouter from './routes/combined.js';
+import countriesRouter from './routers/countries.js';
+import combinedRouter from './routers/combined.js';
 import countryTrendsRouter from './routes/countriTrends.js';
 
 
 // Initialize app to an express application
 const app = express();
 
-// Defien port to run on the .env defined port or default to 3000
+// Define port to run on the .env defined port or default to 3000
 const PORT = process.env.PORT || 3000;
 
 // Middleware section
-
 app.use(express.json());
 
 // Let the app handle URL encoded data, from week 4-7 
@@ -53,6 +52,8 @@ app.listen(PORT, () => {
     console.log(`HealthEmit server running on http://localhost:${PORT}`);
     console.log(`API endpoints available at http://localhost:${PORT}/api`);
 });
+
+
 
 
 
