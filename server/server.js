@@ -1,7 +1,7 @@
 import express from  'express';
 import countriesRouter from './routes/countries.js';
 import combinedRouter from './routes/combined.js';
-import countryTrendsRouter from './routes/countriTrends.js';
+import countryTrendsRouter from './routes/countryTrends.js';
 
 
 // Initialize app to an express application
@@ -48,12 +48,8 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Starts the server 
-app.listen(PORT, () => {
-    console.log(`HealthEmit server running on http://localhost:${PORT}`);
-    console.log(`API endpoints available at http://localhost:${PORT}/api`);
-});
 
+export default app;
 
 
 
