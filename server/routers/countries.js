@@ -1,4 +1,10 @@
 import express from 'express';
+import { DB } from '../db/db.mjs';
+
+const dbInstance = new DB();
+await dbInstance.connect('web2025');
+await dbInstance.setCollection('countries_stats');
+const db = dbInstance.db;
 
 const router = express.Router();
 
@@ -38,5 +44,32 @@ router.get('/', async (req, res) => {
             message: error.message
         });
     }
+});
+
+router.get('/:country/:year', async (req, res, next) => {
+    try {
+        const country = req.params.country;
+        const year = Number(req.params.year);
+        const projection = {
+            country: 1,
+            year: 1,
+            co2: 1,
+            life_expectancy: 1
+        };
+        const result = await dbInstance.findByCountryYear(country, year, projection);
+
+        if (!result) {
+        return res.status(404).json({
+            success: false,
+            error: 'Data not found for specified country and year'
+        });
+        }
+        res.json({
+            success: true,
+            data: result
+        });
+    }catch (error) {
+        next(error)
+    };
 });
 
