@@ -4,19 +4,19 @@ import fs from 'fs/promises';
 
 const filterdEntries =  [];
 
-const owidfilePath = '../data/owid-co2-data.csv';
-const worldfilePath = '../data/world_health_data.csv';
+const owidfilePath = './data/owid-co2-data.csv';
+const worldfilePath = './data/world_health_data.csv';
 
 const owid_headers = ['country', 'year', 'population', 'co2', 'co2_per_capita'];
 const world_headers = ['country', 'year', 'life_expect'];
 
-function createEntry(country,year,population,co2,life_expectancy) {
+function createEntry(country,year,population,co2,co2_per_capita,life_expectancy) {
   return {
     country,
     year,
     population,
     co2,
-    co2_per_capita: (population && co2 != null) ? (co2 / population) : null,
+    co2_per_capita,
     life_expectancy
   };
 }
@@ -52,12 +52,17 @@ async function seed() {
     const match = worldFiltered.find(e =>
       e.country === owidEntry.country && e.year === owidEntry.year);
     if (match) {
+      const life_expectancy = match.life_expect
+        ? parseFloat(match.life_expect).toFixed(2)
+        : null;
+
       const combinedEntry = createEntry(
         owidEntry.country,
         Number(owidEntry.year),
         Number(owidEntry.population),
         Number(owidEntry.co2),
-        Number(match.life_expectancy)
+        Number(owidEntry.co2_per_capita),
+        life_expectancy
       );
       filterdEntries.push(combinedEntry);
     }

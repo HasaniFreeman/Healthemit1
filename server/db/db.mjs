@@ -1,7 +1,7 @@
 // class based on provided code from /lectures/08_2_express_with_mongo.html
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
-process.loadEnvFile("../../.env");
+process.loadEnvFile("../.env");
 const dbUrl = process.env.ATLAS_URI_DEV;
 
 //holds the singleton
