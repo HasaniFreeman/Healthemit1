@@ -39,22 +39,7 @@ app.get('/', (req, res) => {
   res.json({
     message: 'World Data API, CO2, Health Statistics',
     database: process.env.DB_NAME || 'web2025',
-    collection: process.env.DB_COLLECTION || 'country_stats',
-    endpoints: {
-      countries: {
-        list: 'GET /api/countries?year=2020',
-        byName: 'GET /api/countries/Canada'
-      },
-      combined: {
-        correlation: 'GET /api/combined?year=2020&metric=co2_per_capita'
-      },
-      countryTrends: {
-        timeSeries: 'GET /api/country-trends/Canada?startYear=2000&endYear=2022',
-        compare: 'GET /api/country-trends/Canada/compare?countries=United States,Germany&metric=co2_per_capita'
-      }
-    },
-    availableMetrics: ['population', 'co2', 'co2_per_capita', 'life_expectancy']
-  });
+    collection: process.env.DB_COLLECTION || 'country_stats'
 });
 
 

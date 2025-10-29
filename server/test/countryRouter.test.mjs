@@ -52,6 +52,6 @@ describe("GET api/countries/:country/:year ", () => {
 
     const res = await request(app).get('/api/countries/Afghanistan/2000');
     expect(res.status).to.equal(500);
-    expect(res.body.error).to.equal('Internal Server Error');
+    expect(res.body.error).to.equal('Internal server error');
   });
 });

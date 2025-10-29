@@ -11,15 +11,12 @@ describe('GET /api/countries', function() {
 
   beforeEach(function() {
     toArrayStub = sinon.stub();
-    
-    // Create a stub for the find method that returns an object with toArray
     findStub = sinon.stub(db.collection, 'find').returns({
       toArray: toArrayStub
     });
   });
   
   afterEach(function() {
-    // Restore the original methods
     sinon.restore();
   });
 

@@ -17,8 +17,7 @@
   "scripts": {
     "start": "node ./server/bin/www.mjs",
     "dev": "node --watch ./server/bin/www",
-    "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "cd client && npm install && npm run build && cd ../server && npm install"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
