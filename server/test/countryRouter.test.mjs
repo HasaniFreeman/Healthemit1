@@ -6,11 +6,9 @@ import { db } from '../db/db.mjs';
 import app from '../server.mjs';
 
 describe('GET api/countries/:country/:year ', () => {
-  let connectStub, findStub;
+  let findStub;
 
   beforeEach(() => {
-    // Stub the DB instance & methods used by the router
-    connectStub = sinon.stub(db, 'connect').resolves();
     findStub = sinon.stub(db, 'findByCountryYear');
   });
   
@@ -57,11 +55,10 @@ describe('GET api/countries/:country/:year ', () => {
 });
 
 describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
-  let connectStub, collectionStub;
+  let collectionStub;
 
   beforeEach(() => {
     // Stub the DB instance & methods used by the router
-    connectStub = sinon.stub(db, 'connect').resolves();
     collectionStub = sinon.stub(db, 'collection');
   });
   

@@ -103,17 +103,17 @@ router.get('/:country', async (req, res, next) => {
 });
 
 router.get('/:country/:year', async (req, res, next) => {
-    try {
-        const country = req.params.country;
-        const year = Number(req.params.year);
-        const projection = {
-            id: 0,
-            country: 1,
-            year: 1,
-            co2: 1,
-            life_expectancy: 1
-        };
-        const result = await db.findByCountryYear(country, year, projection);
+  try {
+    const country = req.params.country;
+    const year = Number(req.params.year);
+    const projection = {
+      id: 0,
+      country: 1,
+      year: 1,
+      co2: 1,
+      lifeExpectancy: 1
+    };
+    const result = await db.findByCountryYear(country, year, projection);
 
     if (!result) {
       return res.status(404).json({

@@ -10,23 +10,29 @@ const expect = chai.expect;
 
 describe('seed.mjs helper functions test', () => {
   const unfilteredRows = [
-    { country: 'Canada', year: '1999', population: '123', co2: '8', co2PerCapita: '0.05', gdp: '123', extra1: 'filler', extra2: 'filler' },
-    { country: 'Canada', year: '2000', population: '1234', co2: '8', co2PerCapita: '0.06', gdp: '123', extra1: 'filler', extra2: 'filler' },
-    { country: 'Canada', year: '2001',  population: '1234', co2: '8', co2PerCapita: '0.07', gdp: '123', extra1: 'filler', extra2: 'filler' }
-  ]
+    { country: 'Canada', year: '1999', population: '123', co2: '8', co2PerCapita: '0.05', 
+      gdp: '123', extra1: 'filler', extra2: 'filler' },
+    { country: 'Canada', year: '2000', population: '1234', co2: '8', co2PerCapita: '0.06', 
+      gdp: '123', extra1: 'filler', extra2: 'filler' },
+    { country: 'Canada', year: '2001',  population: '1234', co2: '8', co2PerCapita: '0.07', 
+      gdp: '123', extra1: 'filler', extra2: 'filler' }
+  ];
   const unfilteredRows2 = [
     { country: 'Canada', year: '1999', },
-    { country: 'Canada', year: '2000', population: '1234', lifeExpectancy: '79.5', extra1: 'filler', extra2: 'filler' },
-    { country: 'Canada', year: '2001',  population: '1234',lifeExpectancy: '79.8', extra1: 'filler', extra2: 'filler' }
-  ]
-  const allowedHeaders = ['country', 'year', 'population', 'co2', 'co2PerCapita' ]
-  const allowedHeaders2 = ['country', 'year', 'lifeExpectancy']
-  const combinedHeaders = ['country', 'year', 'population', 'co2', 'co2PerCapita', 'lifeExpectancy' ]
+    { country: 'Canada', year: '2000', population: '1234', lifeExpectancy: '79.5', 
+      extra1: 'filler', extra2: 'filler' },
+    { country: 'Canada', year: '2001',  population: '1234', lifeExpectancy: '79.8', 
+      extra1: 'filler', extra2: 'filler' }
+  ];
+  const allowedHeaders = ['country', 'year', 'population', 'co2', 'co2PerCapita'];
+  const allowedHeaders2 = ['country', 'year', 'lifeExpectancy'];
+  const combinedHeaders = ['country', 'year', 'population', 'co2', 
+    'co2PerCapita', 'lifeExpectancy'];
 
   const filtered = seedFuncs.filterRecords(unfilteredRows, allowedHeaders);
   const filtered2 = seedFuncs.filterRecords(unfilteredRows2, allowedHeaders2);
 
-  const combinedRecords = seedFuncs.combineFilteredRecords(filtered,filtered2);
+  const combinedRecords = seedFuncs.combineFilteredRecords(filtered, filtered2);
 
   it('tests filterRecord method', () => {
     expect(filtered).to.have.length(2);
@@ -47,7 +53,7 @@ describe('seed.mjs helper functions test', () => {
       for(const key of Object.keys(rec)){
         expect(combinedHeaders.includes(key)).to.be.true;
       }
-      expect(Object.keys(rec)).to.have.length(6)
+      expect(Object.keys(rec)).to.have.length(6);
     }
   });
   it('test createEntry test, should return entry obj', () =>{
@@ -79,4 +85,4 @@ describe('test for seed method and verifying load', () => {
     expect(createManyStub.calledOnce).to.be.true;
     expect(closeStub.calledOnce).to.be.true;
   });
-})
+});

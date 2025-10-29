@@ -21,14 +21,14 @@ function createEntry(country, year, population, co2, co2PerCapita, lifeExpectanc
 
 function filterRecords(rows, headers){
   const acceptedYear = 2000;
-  return rows.filter(r => Number(r.year) >= acceptedYear)
-  .map(r =>{
+  return rows.filter(r => Number(r.year) >= acceptedYear).
+    map(r =>{
       const filteredRecord = {};
       for (const header of headers){
         filteredRecord[header] = (header in r) ? r[header] : '';
       }
       return filteredRecord;
-  });
+    });
 }
 
 function combineFilteredRecords(filterRec1, filterRec2){
