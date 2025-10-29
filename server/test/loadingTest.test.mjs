@@ -1,10 +1,12 @@
 import request from "supertest";
 import sinon from 'sinon';
 import * as chai from 'chai';
+import * as mocha from 'mocha'
 import { db } from "../db/db.mjs";
 import * as fs from 'node:fs/promises';
 import * as csvSync from 'csv-parse/sync'
 import seedFuncs from '../utils/seed.mjs'
+
 
 
 const expect = chai.expect;
@@ -23,12 +25,12 @@ describe("seed.mjs helper functions test", () => {
   ]
   const allowed_headers = ['country', 'year', 'population', 'co2', 'co2_per_capita' ]
   const allowed_headers2 = ['country', 'year', 'life_expectancy']
-  const combinedHeaders = ['country', 'year', 'population', 'co2', 'co2_per_capita', 'life_expectancy' ]
+  const combined_headers = ['country', 'year', 'population', 'co2', 'co2_per_capita', 'life_expectancy' ]
 
   const filtered = seedFuncs.filterRecords(unfilteredRows, allowed_headers);
   const filtered2 = seedFuncs.filterRecords(unfilteredRows2, allowed_headers2);
 
-  const combinedRecords = seedFuncs.combinedRecords(filtered,filtered2);
+  const combinedRecords = seedFuncs.combineFilteredRecords(filtered,filtered2);
 
   it('tests filterRecord method', () => {
     expect(filtered).to.have.length(2);
@@ -37,33 +39,48 @@ describe("seed.mjs helper functions test", () => {
     // Object.keys return Array of keys
     for (const rec of filtered) {
       for(const key of Object.keys(rec)){
-        expect(allowed_headers.includes(key).to.be.true);
+        expect(allowed_headers.includes(key)).to.be.true;
       }
+      expect(Object.keys(rec)).to.have.length(5);
     }
   });
   it('tests combineFilteredRecords', () => {
-    expect
-  })
-)};
+    expect(combinedRecords).to.have.length(2);
 
-  it('tests filterRecords method', filterRecords(){
-    const owidRawCsv =
-    [
-      'country,year,iso_code,population,gdp,co2,co2_per_capita',
-      'Canada,2020,CAD,12345678,987654321,7.5,0.05'
-    ]
-    readFileStub.resolves(owidRawCsv);
-
-    const parsedOwid = 
-    {
-      country: 'Canada',
-      year: '2020',
-      iso_code: 'CAD',
-      population: '12345678',
-      gdp: '987654321',
-      co2: '7.5',
-      co2_per_capita: '0.05'
+    for (const rec of combinedRecords) {
+      for(const key of Object.keys(rec)){
+        expect(combined_headers.includes(key)).to.be.true;
+      }
+      expect(Object.keys(rec)).to.have.length(6)
     }
-    parseStub.resolves(parsedOwid);
+  });
+  it('test createEntry test, should return entry obj', () =>{
+    const src = combinedRecords[0];
+    const entry = seedFuncs.createEntry(
+      src.country, src.year, src.population, src.co2, src.co2_per_capita, src.life_expectancy
+    );
+    expect(entry).to.deep.equal(src);
   });
 });
+
+describe("test for seed method and verifying load", () => {
+    let connectStub, collectionStub, createManyStub, closeStub;
+  
+    beforeEach(() => {
+      connectStub = sinon.stub(db, 'connect').resolves();
+      collectionStub = sinon.stub(db, 'setCollection').resolves();
+      createManyStub = sinon.stub(db, 'createMany').resolves();
+      closeStub = sinon.stub(db, 'close').resolves();
+    });
+    
+    afterEach(() => {
+      sinon.restore();
+    });
+    it("checks to see if seed properly insert in db", async () => {
+      await seedFuncs.seed();
+      expect(connectStub.calledOnceWith('web2025')).to.be.true;
+      expect(collectionStub.calledOnceWith('countries_stats')).to.be.true;
+      expect(createManyStub.calledOnce).to.be.true;
+      expect(closeStub.calledOnce).to.be.true;
+    });
+})

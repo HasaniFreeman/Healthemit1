@@ -2,10 +2,8 @@ import {db} from '../db/db.mjs';
 import { parse } from 'csv-parse/sync';
 import fs from 'fs/promises';
 
-let combinedfilterdEntries =  [];
-
-const owidfilePath = './server/data/owid-co2-data.csv';
-const worldfilePath = './server/data/world_health_data.csv';
+const owidfilePath = './data/owid-co2-data.csv';
+const worldfilePath = './data/world_health_data.csv';
 
 const owid_headers = ['country', 'year', 'population', 'co2', 'co2_per_capita'];
 const world_headers = ['country', 'year', 'life_expect'];
@@ -68,7 +66,7 @@ async function seed() {
 
   const worldFiltered = filterRecords(worldRows, world_headers);
 
-  combinedfilterdEntries = combineFilteredRecords(owidFiltered, worldFiltered);
+  const combinedfilterdEntries = combineFilteredRecords(owidFiltered, worldFiltered);
 
   try {
     await db.connect('web2025');
@@ -82,12 +80,11 @@ async function seed() {
     await db.close();
   }
 }
-await seed();
 
-helperFuncs = {
+const seedFuncs = {
   filterRecords, 
   combineFilteredRecords,
   createEntry,
   seed
 };
-export default helperFuncs;
+export default seedFuncs;
