@@ -58,8 +58,7 @@ class DB {
   }
   // find a document based on country and year
   // return based on desired projection
-  // id is 0 to exclude it from results
-  async findByCountryYear(country, year, projection = {_id: 0}) {
+  async findByCountryYear(country, year, projection) {
     return this.collection.findOne({ country, year: Number(year) }, { projection });
   }
 

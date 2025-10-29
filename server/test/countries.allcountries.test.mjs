@@ -27,24 +27,24 @@ describe('GET /api/countries', function() {
         year: 2022,
         population: 40578846,
         co2: 10.5,
-        co2_per_capita: 0.260,
-        life_expectancy: '64.8'
+        co2PerCapita: 0.260,
+        lifeExpectancy: '64.8'
       },
       {
         country: 'Canada',
         year: 2022,
         population: 38929902,
         co2: 550.3,
-        co2_per_capita: 14.2,
-        life_expectancy: '82.9'
+        co2PerCapita: 14.2,
+        lifeExpectancy: '82.9'
       },
       {
         country: 'United States',
         year: 2022,
         population: 333287557,
         co2: 5000.1,
-        co2_per_capita: 15.0,
-        life_expectancy: '76.4'
+        co2PerCapita: 15.0,
+        lifeExpectancy: '76.4'
       }
     ];
     

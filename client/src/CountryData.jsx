@@ -6,19 +6,27 @@ function CountryData() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Fetch data from the API
-    fetch('http://localhost:3000/api/countries/Canada/2020')
-      .then(response => {
+    fetch('http://localhost:3000/api/countries/Canada/2020').
+      then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch data');
         }
         return response.json();
+<<<<<<< HEAD
       })
       .then(data => {
         setData(data);
         setLoading(false);
       })
       .catch(err => {
+=======
+      }).
+      then((json) => {
+        setData(json);
+        setLoading(false);
+      }).
+      catch((err) => {
+>>>>>>> 962464e8d5776350f7bcee6107da4ad78cc1fd40
         setError(err.message);
         setLoading(false);
       });
