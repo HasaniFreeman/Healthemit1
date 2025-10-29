@@ -16,7 +16,7 @@ These datasets allows us to analyze environmental impact vs health outcomes glob
 
 1. GET /api/countries - Returns a list of all countries with basic stats (population, latest CO2 Emission, life expectancy etc.). This would be used for selection of country 
 
-2. GET /api/coombined?year=year&region=region - Returns the correlation data between CO2 per capita and health metrics, filtered by year/region. We could use scatterplots to do correlation analysis for that 
+2. GET /api/combined?year=year&region=region - Returns the correlation data between CO2 per capita and health metrics, filtered by year/region. We could use scatterplots to do correlation analysis for that 
 
 3. GET /api/country-trends/:countryCode - Returns data (2000-2022) for selected country showing CO2 emissions, life expectancy, health expenditure trends. This could be used for a detailed country view
 
