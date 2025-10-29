@@ -7,7 +7,10 @@ import countriesRouter from './routers/countries.mjs';
 //import countryTrendsRouter from './routers/countryTrends.mjs';
 
 // Load my .env file 
-process.loadEnvFile('./.env');
+if (process.env.NODE_ENV !== 'test') {
+  process.loadEnvFile('./.env');
+}
+
 
 // Initializes the express app 
 const app = express();
