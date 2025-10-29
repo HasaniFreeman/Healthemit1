@@ -15,6 +15,10 @@ describe('GET api/countries/:country/:year ', () => {
   afterEach(() => {
     sinon.restore();
   });
+  
+  after(async () => {
+    await db.close();
+  })
 
   it('returns 200 and the expected JSON shape', async () => {
     // Fake DB result
@@ -65,6 +69,10 @@ describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
   afterEach(() => {
     sinon.restore();
   });
+
+  after(async () => {
+    await db.close();
+  })
 
   it('returns 200 and the expected JSON shape for year range', async () => {
     // Mock the collection.find() chain
