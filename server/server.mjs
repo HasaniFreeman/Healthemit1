@@ -55,7 +55,7 @@ app.use((req, res) => {
 });
 
 // Default error handler 
-app.use((err, req, res) => {
+app.use((err, req, res, next) => {
   console.error('Server error:', err);
   res.status(500).json({
     success: false,
