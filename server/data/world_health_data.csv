@@ -1,4 +1,4 @@
-country,country_code,year,health_exp,life_expect,maternal_mortality,infant_mortality,neonatal_mortality,under_5_mortality,prev_hiv,inci_tuberc,prev_undernourishment
+country,country_code,year,health_exp,lifeExpect,maternal_mortality,infant_mortality,neonatal_mortality,under_5_mortality,prev_hiv,inci_tuberc,prev_undernourishment
 Aruba,ABW,1999,,73.561,,,,,,,
 Africa Eastern and Southern,AFE,1999,,51.2588743824657,,88.285642366469,38.4338414060167,142.506372971654,6.68479295832501,,
 Afghanistan,AFG,1999,,54.846,,94.6,64.0,135.8,0.1,,

@@ -5,8 +5,8 @@ import fs from 'fs/promises';
 const owidfilePath = './data/owid-co2-data.csv';
 const worldfilePath = './data/world_health_data.csv';
 
-const owidHeaders = ['country', 'year', 'population', 'co2', 'co2_per_capita'];
-const worldHeaders = ['country', 'year', 'life_expect'];
+const owidHeaders = ['country', 'year', 'population', 'co2', 'co2PerCapita'];
+const worldHeaders = ['country', 'year', 'lifeExpect'];
 
 function createEntry(country, year, population, co2, co2PerCapita, lifeExpectancy) {
   return {
@@ -37,8 +37,8 @@ function combineFilteredRecords(filterRec1, filterRec2){
     const match = filterRec2.find(e =>
       e.country === entry.country && e.year === entry.year);
     if (match) {
-      const lifeExpectancy = match.life_expect
-        ? parseFloat(match.life_expect).toFixed(2)
+      const lifeExpectancy = match.lifeExpect
+        ? parseFloat(match.lifeExpect).toFixed(2)
         : null;
 
       const combinedEntry = createEntry(
@@ -88,4 +88,7 @@ const seedFuncs = {
   createEntry,
   seed
 };
+if (process.env.NODE_ENV !== 'test'){
+  seed();
+}
 export default seedFuncs;
