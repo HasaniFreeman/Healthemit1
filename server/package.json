@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha --timeout 10000",
-    "seed": "node utils/seed.mjs"
+    "seed": "node utils/seed.mjs",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",

@@ -1,4 +1,3 @@
-
 import express from 'express';
 import process from 'node:process';
 
@@ -40,8 +39,8 @@ app.get('/', (req, res) => {
     message: 'World Data API, CO2, Health Statistics',
     database: process.env.DB_NAME || 'web2025',
     collection: process.env.DB_COLLECTION || 'country_stats'
-});
-
+  });  
+});    
 
 // If not found 404 error handler 
 app.use((req, res) => {

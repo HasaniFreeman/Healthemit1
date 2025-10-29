@@ -7,7 +7,7 @@ function CountryData() {
 
   useEffect(() => {
     // Fetch data from the API
-    fetch('http://localhost:3000/api/countries/United States/2020')
+    fetch('http://localhost:3000/api/countries/Canada/2020')
       .then(response => {
         if (!response.ok) {
           throw new Error('Failed to fetch data')
