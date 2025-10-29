@@ -60,7 +60,7 @@ test-server:
       junit: server/test-results.xml
     paths:
       - server/coverage/
-    expire_in: 30 days
+    expire_in: 1 days
   allow_failure: false
 
 
@@ -70,7 +70,7 @@ build-client:
     - echo "Building client"
     - cd client && npm run build
   artifacts:
-    expire_in: 1 week
+    expire_in: 1 days
     when: on_success
     paths:
       - client/dist/
