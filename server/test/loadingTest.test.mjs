@@ -36,7 +36,7 @@ describe('seed.mjs helper functions test', () => {
   
   after(async () => {
     await db.close();
-  })
+  });
 
   it('tests filterRecord method', () => {
     expect(filtered).to.have.length(2);
@@ -83,9 +83,9 @@ describe('test for seed method and verifying load', () => {
     sinon.restore();
   });
 
-    after(async () => {
+  after(async () => {
     await db.close();
-  })
+  });
 
   it('checks to see if seed properly insert in db', async () => {
     await seedFuncs.seed();
