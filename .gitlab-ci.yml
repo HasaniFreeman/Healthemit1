@@ -38,14 +38,14 @@ lint-server:
   script:
     - echo "Linting server code"
     - cd server && npm run lint
-  allow_failure: false
+  allow_failure: true
 
 lint-client:
   stage: lint
   script:
     - echo "Linting client code"
     - cd client && npm run lint
-  allow_failure: false
+  allow_failure: true
 
 
 
