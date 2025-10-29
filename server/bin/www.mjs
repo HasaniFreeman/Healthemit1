@@ -2,12 +2,12 @@ import app from '../server.mjs';
 import { db } from '../db/db.mjs';
 import process from 'node:process';
 
-process.loadEnvFile("./server/.env");
+process.loadEnvFile("./.env");
 
 
 const PORT = process.env.PORT || 3000;
 const DB_NAME = process.env.DB_NAME || 'web2025';
-const COLLECTION_NAME = process.env.DB_COLLECTION || 'countries_stats';
+const COLLECTION_NAME = process.env.DB_COLLECTION || 'country_stats';
 
 // async function starts the server 
 async function startServer() {
