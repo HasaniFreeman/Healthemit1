@@ -23,9 +23,9 @@ router.get('/', async (req, res) => {
           year: 1,
           population: 1,
           co2: 1,
-          co2_per_capita: 1,
+          co2PerCapita: 1,
           
-          life_expectancy: 1
+          lifeExpectancy: 1
         } 
       }
     ).toArray();
@@ -73,8 +73,8 @@ router.get('/:country', async (req, res, next) => {
       country: 1,
       year: 1,
       co2: 1,
-      co2_per_capita: 1,
-      life_expectancy: 1,
+      co2PerCapita: 1,
+      lifeExpectancy: 1,
       population: 1
     };
     

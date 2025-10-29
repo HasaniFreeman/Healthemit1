@@ -1,11 +1,11 @@
-import request from "supertest";
+import request from 'supertest';
 import sinon from 'sinon';
 import * as chai from 'chai';
 const expect = chai.expect;
-import { db } from "../db/db.mjs";
-import app from "../server.mjs"
+import { db } from '../db/db.mjs';
+import app from '../server.mjs';
 
-describe("GET api/countries/:country/:year ", () => {
+describe('GET api/countries/:country/:year ', () => {
   let connectStub, findStub;
 
   beforeEach(() => {
@@ -24,8 +24,8 @@ describe("GET api/countries/:country/:year ", () => {
       country: 'Afghanistan',
       year: 2000,
       co2: 1.047,
-      co2_per_capita: 0.26,
-      life_expectancy: 55.3,
+      co2PerCapita: 0.26,
+      lifeExpectancy: 55.3,
     });
 
     const res = await request(app).get('/api/countries/Afghanistan/2000');
@@ -35,7 +35,7 @@ describe("GET api/countries/:country/:year ", () => {
       country: 'Afghanistan',
       year: 2000,
       co2: 1.047,
-      life_expectancy: 55.3,
+      lifeExpectancy: 55.3,
     });
   });
 
@@ -56,7 +56,7 @@ describe("GET api/countries/:country/:year ", () => {
   });
 });
 
-describe("GET api/countries/:country?startYear=X&endYear=Y", () => {
+describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
   let connectStub, collectionStub;
 
   beforeEach(() => {
@@ -78,16 +78,16 @@ describe("GET api/countries/:country?startYear=X&endYear=Y", () => {
           country: 'Canada',
           year: 2020,
           co2: 526.582,
-          co2_per_capita: 13.795,
-          life_expectancy: '81.66',
+          co2PerCapita: 13.795,
+          lifeExpectancy: '81.66',
           population: 38171901
         },
         {
           country: 'Canada',
           year: 2021,
           co2: 540.312,
-          co2_per_capita: 14.051,
-          life_expectancy: '81.59',
+          co2PerCapita: 14.051,
+          lifeExpectancy: '81.59',
           population: 38454058
         }
       ])
@@ -108,7 +108,7 @@ describe("GET api/countries/:country?startYear=X&endYear=Y", () => {
       country: 'Canada',
       year: 2020,
       co2: 526.582,
-      life_expectancy: '81.66'
+      lifeExpectancy: '81.66'
     });
   });
 
@@ -122,7 +122,7 @@ describe("GET api/countries/:country?startYear=X&endYear=Y", () => {
     collectionStub.value({
       find: sinon.stub().returns(mockFind)
     });
-
+    // eslint-disable-next-line max-len
     const res = await request(app).get('/api/countries/NonExistentCountry?startYear=2020&endYear=2021');
     expect(res.status).to.equal(404);
     expect(res.body.success).to.equal(false);

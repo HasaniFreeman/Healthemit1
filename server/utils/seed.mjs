@@ -5,39 +5,39 @@ import fs from 'fs/promises';
 const owidfilePath = './data/owid-co2-data.csv';
 const worldfilePath = './data/world_health_data.csv';
 
-const owid_headers = ['country', 'year', 'population', 'co2', 'co2_per_capita'];
-const world_headers = ['country', 'year', 'life_expect'];
+const owidHeaders = ['country', 'year', 'population', 'co2', 'co2_per_capita'];
+const worldHeaders = ['country', 'year', 'life_expect'];
 
-function createEntry(country,year,population,co2,co2_per_capita,life_expectancy) {
+function createEntry(country, year, population, co2, co2PerCapita, lifeExpectancy) {
   return {
     country,
     year,
     population,
     co2,
-    co2_per_capita,
-    life_expectancy
+    co2PerCapita,
+    lifeExpectancy
   };
 }
 
 function filterRecords(rows, headers){
-  const acceptedYear = 2000
+  const acceptedYear = 2000;
   return rows.filter(r => Number(r.year) >= acceptedYear)
   .map(r =>{
-    const filteredRecord = {};
-    for (const header of headers){
-      filteredRecord[header] = (header in r) ? r[header] : '';
-    }
+      const filteredRecord = {};
+      for (const header of headers){
+        filteredRecord[header] = (header in r) ? r[header] : '';
+      }
       return filteredRecord;
-    });
+  });
 }
 
 function combineFilteredRecords(filterRec1, filterRec2){
-  const combinedEntries = []
+  const combinedEntries = [];
   for (const entry of filterRec1) {
     const match = filterRec2.find(e =>
       e.country === entry.country && e.year === entry.year);
     if (match) {
-      const life_expectancy = match.life_expect
+      const lifeExpectancy = match.life_expect
         ? parseFloat(match.life_expect).toFixed(2)
         : null;
 
@@ -46,8 +46,8 @@ function combineFilteredRecords(filterRec1, filterRec2){
         Number(entry.year),
         Number(entry.population),
         Number(entry.co2),
-        Number(entry.co2_per_capita),
-        Number(life_expectancy)
+        Number(entry.co2PerCapita),
+        Number(lifeExpectancy)
       );
       combinedEntries.push(combinedEntry);
     }
@@ -58,13 +58,14 @@ function combineFilteredRecords(filterRec1, filterRec2){
 async function seed() {
   const owidRaw = await fs.readFile(owidfilePath, 'utf-8');
   const worldRaw = await fs.readFile(worldfilePath, 'utf-8');
-
+  /* eslint-disable-next-line camelcase */
   const owidRows = parse(owidRaw, { columns: true, skip_empty_lines: true });
+  /* eslint-disable-next-line camelcase */
   const worldRows = parse(worldRaw, { columns: true, skip_empty_lines: true });
 
-  const owidFiltered = filterRecords(owidRows, owid_headers);
+  const owidFiltered = filterRecords(owidRows, owidHeaders);
 
-  const worldFiltered = filterRecords(worldRows, world_headers);
+  const worldFiltered = filterRecords(worldRows, worldHeaders);
 
   const combinedfilterdEntries = combineFilteredRecords(owidFiltered, worldFiltered);
 
