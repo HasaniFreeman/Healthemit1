@@ -67,5 +67,3 @@ class DB {
 }
 
 export const db = new DB();
-
-export { DB };

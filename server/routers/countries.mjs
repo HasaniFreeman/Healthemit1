@@ -1,9 +1,8 @@
 import express from 'express';
-import { DB } from '../db/db.mjs';
+import { db } from '../db/db.mjs';
 
-const dbInstance = new DB();
-await dbInstance.connect('web2025');
-await dbInstance.setCollection('country_stats');
+await db.connect('web2025');
+await db.setCollection('country_stats');
 
 const router = express.Router();
 
@@ -15,7 +14,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     try {
         // Queries the latest year 2022 for all countries
-        const countries = await dbInstance.collection.find(
+        const countries = await db.collection.find(
             { year: 2022 },
             { 
                 projection: { 
@@ -78,7 +77,7 @@ router.get('/:country', async (req, res, next) => {
       population: 1
     };
     
-    const trends = await dbInstance.collection.find(query, { projection })
+    const trends = await db.collection.find(query, { projection })
       .sort({ year: 1 })
       .toArray();
     
@@ -112,7 +111,7 @@ router.get('/:country/:year', async (req, res, next) => {
             co2: 1,
             life_expectancy: 1
         };
-        const result = await dbInstance.findByCountryYear(country, year, projection);
+        const result = await db.findByCountryYear(country, year, projection);
 
         if (!result) {
         return res.status(404).json({
