@@ -4,43 +4,44 @@ import { DB } from '../db/db.mjs';
 const dbInstance = new DB();
 await dbInstance.connect('web2025');
 await dbInstance.setCollection('country_stats');
-const db = dbInstance.db;
 
 const router = express.Router();
 
+
 /**
  * GET /api/countries
- * Returns a list of all countries with basic stats.
+ * Returns a list of all countries with latest year 2022
  */
-
 router.get('/', async (req, res) => {
     try {
-        // TODO: We're gonna have to replace this with an actual MongoDB query
-
-        // Sample response 
-        const mockCountries = [
-            {
-                country: 'Afghanistan',
-                countryCode: 'AFG',
-                latestYear: 2022,
-                popualtion: 40578846,
-                co2PerCapita: 0.260,
-                lifeExpectancy: 64.8,
-                healthExpenditurePercent: null,
+        // Queries the latest year 2022 for all countries
+        const countries = await dbInstance.collection.find(
+            { year: 2022 },
+            { 
+                projection: { 
+                    _id: 0,  
+                    country: 1,
+                    year: 1,
+                    population: 1,
+                    co2: 1,
+                    co2_per_capita: 1,
+                    life_expectancy: 1
+                } 
             }
-        ];
+        ).toArray();
+
 
         res.json({
             success: true,
-            count: mockCountries.length,
-            data: mockCountries
+            count: countries.length,
+            data: countries
         });
-        
+
     } catch (error) {
-        console.errorr('Error in GET /api/countries', error);
+        console.error('Error in GET /api/countries', error);
         res.status(500).json({
-            sucess: false,
-            error: 'Failed to fetch countrries data',
+            success: false,
+            error: 'Failed to fetch countries data',
             message: error.message
         });
     }
