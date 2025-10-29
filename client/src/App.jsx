@@ -1,7 +1,7 @@
-import reactLogo from './assets/react.svg'
-import healthLogo from '/healthicon.svg'
-import './App.css'
-import CountryData from './CountryData'
+import reactLogo from './assets/react.svg';
+import healthLogo from '/healthicon.svg';
+import './App.css';
+import CountryData from './CountryData';
 
 function App() {
   return (
@@ -25,7 +25,7 @@ function App() {
       {/* Stub component to demonstrate full-stack connection */}
       <CountryData />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
