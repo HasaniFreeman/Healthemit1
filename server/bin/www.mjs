@@ -2,7 +2,7 @@ import app from '../server.mjs';
 import { db } from '../db/db.mjs';
 import process from 'node:process';
 
-process.loadEnvFile('./server/.env');
+process.loadEnvFile('./.env');
 
 
 const PORT = process.env.PORT || 3000;
