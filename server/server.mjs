@@ -1,5 +1,4 @@
 import express from 'express';
-import process from 'node:process';
 
 // Routers
 import countriesRouter from './routers/countries.mjs';
@@ -15,7 +14,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Static files to be served
-app.use(express.static('../client/dist'));
+app.use(express.static('./client/dist'));
 
 // CORS middleware 
 app.use((req, res, next) => {
