@@ -65,13 +65,10 @@ class DB {
 
   //close the connection when gracefully shutting down
   async close() {
-    if (instance?.mongoClient) {
-      await instance.mongoClient.close(); 
-    }
-    instance.mongoClient = null;
-    instance.db = null;
-    instance.collection = null;
-    console.log('Closed connection to MongoDB database');
+    await instance.mongoClient.close();
+    this.db = null;
+    this.collection = null;
+    console.log('Closed connection to MongoDB database ');
   }
 }
 
