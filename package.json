@@ -15,7 +15,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "node ./server/bin/www.mjs",
+    "start": "node ./server/bin/www",
     "dev": "node --watch ./server/bin/www",
     "build": "cd client && npm install && npm run build && cd ../server && npm install"
   },
