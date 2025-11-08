@@ -8,3 +8,5 @@ markdown_tools/
 .ssh
 .bash_history
 deploy.zip
+client/dist/
+
