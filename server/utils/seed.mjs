@@ -1,4 +1,6 @@
 import {db} from '../db/db.mjs';
+
+// Using csv-parse/sync library to parse out csv files
 import { parse } from 'csv-parse/sync';
 import fs from 'fs/promises';
 

@@ -41,7 +41,7 @@ app.get('/', (req, res) => {
   res.json({
     message: 'World Data API, CO2, Health Statistics',
     database: process.env.DB_NAME || 'web2025',
-    collection: process.env.DB_COLLECTION || 'countries_stats'
+    collection: process.env.DB_COLLECTION || 'country_stats'
   });  
 });    
 
