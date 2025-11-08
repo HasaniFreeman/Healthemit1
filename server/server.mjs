@@ -3,8 +3,7 @@ import process from 'node:process';
 
 // Routers
 import countriesRouter from './routers/countries.mjs';
-//import combinedRouter from './routers/combined.mjs';
-//import countryTrendsRouter from './routers/countryTrends.mjs';
+
 
 // Load my .env file 
 if (process.env.NODE_ENV !== 'test') {
@@ -31,10 +30,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// Mount routers for API requests 
+// Mount router for API requests 
 app.use('/api/countries', countriesRouter);
-//app.use('/api/combined', combinedRouter);
-//app.use('/api/country-trends', countryTrendsRouter);
 
 // Root end point, shows basic API info 
 app.get('/', (req, res) => {

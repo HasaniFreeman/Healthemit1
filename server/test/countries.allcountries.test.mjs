@@ -6,13 +6,10 @@ import { db } from '../db/db.mjs';
 
 describe('GET /api/countries', function() {
   let findStub;
-  let toArrayStub;
   
-
   beforeEach(function() {
-    toArrayStub = sinon.stub();
     findStub = sinon.stub(db.collection, 'find').returns({
-      toArray: toArrayStub
+      toArray: sinon.stub()
     });
   });
   
@@ -52,29 +49,32 @@ describe('GET /api/countries', function() {
       }
     ];
     
-    toArrayStub.resolves(mockData);
+    // Properly stub the toArray method
+    findStub.returns({
+      toArray: sinon.stub().resolves(mockData)
+    });
     
     const res = await request(app)
       .get('/api/countries')
       .expect(200)
       .expect('Content-Type', /json/);
     
-
     expect(res.body).to.have.property('success', true);
     expect(res.body).to.have.property('count', 3);
     expect(res.body).to.have.property('data').that.is.an('array');
     expect(res.body.data).to.have.lengthOf(3);
     
-
     expect(findStub.calledOnce).to.be.true;
     expect(findStub.firstCall.args[0]).to.deep.equal({ year: 2022 });
     expect(findStub.firstCall.args[1]).to.have.property('projection');
   });
 
-
   it('should return 500 error when database query fails', async function() {
     const dbError = new Error('Database connection failed');
-    toArrayStub.rejects(dbError);
+    
+    findStub.returns({
+      toArray: sinon.stub().rejects(dbError)
+    });
     
     const res = await request(app)
       .get('/api/countries')
@@ -84,6 +84,4 @@ describe('GET /api/countries', function() {
     expect(res.body).to.have.property('error', 'Failed to fetch countries data');
     expect(res.body).to.have.property('message', 'Database connection failed');
   });
-
 });
-
