@@ -1,8 +1,7 @@
 import express from 'express';
 import { db } from '../db/db.mjs';
 
-await db.connect('web2025');
-await db.setCollection('country_stats');
+
 
 const router = express.Router();
 
@@ -107,7 +106,7 @@ router.get('/:country/:year', async (req, res, next) => {
     const country = req.params.country;
     const year = Number(req.params.year);
     const projection = {
-      id: 0,
+      _id: 0,
       country: 1,
       year: 1,
       co2: 1,
