@@ -61,6 +61,23 @@ function HomePage() {
     }
   };
 
+  // Sorting logic defined here which takes in a key 
+  // Logic here, can sort by population, CO2 and so on using metrics our endpoint returns
+  // If user clicks Population and the key is currently population
+  // Switches the directional sort from asc -> desc or vice-versa
+  // Depending on the state of direction in the if bracket
+  // If the key selected is different like CO2, resets key to a new value
+  // And a new view using that filter is shown
+  const handleSort = (key) => {
+    // Default direction is ascending for sorting fpr the year 
+    let direction = 'asc';
+
+    if (sortConfig.key === key && sortConfig.direction === 'asc' {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction }); 
+  };
+
 }
 
 export default HomePage;
