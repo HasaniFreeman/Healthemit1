@@ -20,14 +20,14 @@ describe('seed.mjs helper functions test', () => {
   const unfilteredRows2 = [
     { country: 'Canada', year: '1999', },
     { country: 'Canada', year: '2000', population: '1234', lifeExpectancy: '79.5', 
-      extra1: 'filler', extra2: 'filler' },
+      extra1: 'filler', extra2: 'filler', healthExpend: '10' },
     { country: 'Canada', year: '2001',  population: '1234', lifeExpectancy: '79.8', 
-      extra1: 'filler', extra2: 'filler' }
+      extra1: 'filler', extra2: 'filler', healthExpend: '10' }
   ];
   const allowedHeaders = ['country', 'year', 'population', 'co2', 'co2PerCapita'];
-  const allowedHeaders2 = ['country', 'year', 'lifeExpectancy'];
+  const allowedHeaders2 = ['country', 'year', 'lifeExpectancy', 'healthExpend'];
   const combinedHeaders = ['country', 'year', 'population', 'co2', 
-    'co2PerCapita', 'lifeExpectancy'];
+    'co2PerCapita', 'lifeExpectancy', 'healthExpend'];
 
   const filtered = seedFuncs.filterRecords(unfilteredRows, allowedHeaders);
   const filtered2 = seedFuncs.filterRecords(unfilteredRows2, allowedHeaders2);
@@ -54,13 +54,14 @@ describe('seed.mjs helper functions test', () => {
       for(const key of Object.keys(rec)){
         expect(combinedHeaders.includes(key)).to.be.true;
       }
-      expect(Object.keys(rec)).to.have.length(6);
+      expect(Object.keys(rec)).to.have.length(7);
     }
   });
   it('test createEntry test, should return entry obj', () =>{
     const src = combinedRecords[0];
     const entry = seedFuncs.createEntry(
-      src.country, src.year, src.population, src.co2, src.co2PerCapita, src.lifeExpectancy
+      // eslint-disable-next-line max-len
+      src.country, src.year, src.population, src.co2, src.co2PerCapita, src.lifeExpectancy, src.healthExpend
     );
     expect(entry).to.deep.equal(src);
   });
@@ -68,7 +69,9 @@ describe('seed.mjs helper functions test', () => {
 
 describe('test for seed method and verifying load', () => {
   let connectStub, collectionStub, createManyStub, closeStub;
-
+  const mockdbName = 'web2025';
+  const mockUrl = 'abc';
+  const mockCollection = 'countries_stats';
   beforeEach(() => {
     connectStub = sinon.stub(db, 'connect').resolves();
     collectionStub = sinon.stub(db, 'setCollection').resolves();
@@ -81,7 +84,7 @@ describe('test for seed method and verifying load', () => {
   });
 
   it('checks to see if seed properly insert in db', async () => {
-    await seedFuncs.seed();
+    await seedFuncs.seed(mockdbName, mockUrl, mockCollection);
     expect(connectStub.calledOnceWith('web2025')).to.be.true;
     expect(collectionStub.calledOnceWith('countries_stats')).to.be.true;
     expect(createManyStub.calledOnce).to.be.true;

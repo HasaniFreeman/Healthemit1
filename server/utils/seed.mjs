@@ -93,7 +93,7 @@ function combineFilteredRecords(filterRec1, filterRec2){
  * @async
  * @returns {Promise<void>}
  */
-async function seed() {
+async function seed(DB_NAME, DB_URL, COLLECTION_NAME) {
   const owidRaw = await fs.readFile(owidfilePath, 'utf-8');
   const worldRaw = await fs.readFile(worldfilePath, 'utf-8');
   /* eslint-disable-next-line camelcase */
@@ -108,9 +108,8 @@ async function seed() {
   const combinedfilterdEntries = combineFilteredRecords(owidFiltered, worldFiltered);
 
   try {
-    // eslint-disable-next-line max-len
-    await db.connect('web2025', 'mongodb+srv://radin:123@cluster520web2025.viejgd4.mongodb.net/?appName=Cluster520Web2025');
-    await db.setCollection('countries_stats');
+    await db.connect(DB_NAME, DB_URL);
+    await db.setCollection(COLLECTION_NAME);
     const inserted = await db.createMany(combinedfilterdEntries);
     console.log(`Inserted ${inserted} entries`);
   } catch (e) {
@@ -127,7 +126,5 @@ const seedFuncs = {
   createEntry,
   seed
 };
-if (process.env.NODE_ENV !== 'test'){
-  seed();
-}
+
 export default seedFuncs;
