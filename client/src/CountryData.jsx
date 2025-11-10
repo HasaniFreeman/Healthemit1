@@ -41,7 +41,7 @@ function CountryData() {
       <p><strong>Country:</strong> {data.data.country}</p>
       <p><strong>Year:</strong> {data.data.year}</p>
       <p><strong>CO2:</strong> {data.data.co2}</p>
-      <p><strong>Life Expectancy:</strong> {data.data.life_expectancy}</p>
+      <p><strong>Life Expectancy:</strong> {data.data.lifeExpectancy}</p>
     </div>
   );
 }

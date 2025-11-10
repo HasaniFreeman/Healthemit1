@@ -55,13 +55,6 @@ test-server:
   script:
     - echo "Running server tests"
     - cd server && npm run test
-  artifacts:
-    when: always
-    reports:
-      junit: server/test-results.xml
-    paths:
-      - server/coverage/
-    expire_in: 1 days
   allow_failure: false
 
 

@@ -7,14 +7,16 @@ const router = express.Router();
 
 
 /**
- * GET /api/countries
- * Returns a list of all countries with latest year 2022
+ * GET /api/countries?year=2022
+ * Returns a list of all countries for a specified year
+ * Query params: year, defaults to 2022
  */
 router.get('/', async (req, res) => {
   try {
-    // Queries the latest year 2022 for all countries
+    const year = parseInt(req.query.year) || 2022;
+    
     const countries = await db.collection.find(
-      { year: 2022 },
+      { year: year },
       { 
         projection: { 
           _id: 0,  
@@ -23,12 +25,10 @@ router.get('/', async (req, res) => {
           population: 1,
           co2: 1,
           co2PerCapita: 1,
-          
           lifeExpectancy: 1
         } 
       }
     ).toArray();
-
 
     res.json({
       success: true,
