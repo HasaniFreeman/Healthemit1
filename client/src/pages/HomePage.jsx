@@ -24,6 +24,23 @@ function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
 
 
+  // Data fetching of countires with useEffect, which triggers fetchCountries 
+  // Once the year changes
+  // When the component loads, fetchCountries runs
+  // When year changes fetchCountries runs again
+  useEffect(() => {
+    fetchCountries();
+  }, [year]);
+
+  const fetchCountries = async() => {
+    try {
+    
+    } catch (error) {
+
+    } finally {
+
+    }
+  };
 
 }
 
