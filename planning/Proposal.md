@@ -7,7 +7,7 @@ https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasan
 
 We are using 2 datasets joined on country and year (2000-2022) 
 
-1.CO2 Emissions by Country/Year - OWID dataset with emissions, populations, GDP Data 
+1. CO2 Emissions by Country/Year - OWID dataset with emissions, populations, GDP Data 
 2. Global Health Indicators by Country/Year - Health outcomes, life expectancy, health expenditure data 
 
 These datasets allows us to analyze environmental impact vs health outcomes globally. 
@@ -16,7 +16,7 @@ These datasets allows us to analyze environmental impact vs health outcomes glob
 
 1. GET /api/countries - Returns a list of all countries with basic stats (population, latest CO2 Emission, life expectancy etc.). This would be used for selection of country 
 
-2. GET /api/correlations?year=year&region=region - Returns the correlation data between CO2 per capita and health metrics, filtered by year/region. We could use scatterplots to do correlation analysis for that 
+2. GET /api/combined?year=year&region=region - Returns the correlation data between CO2 per capita and health metrics, filtered by year/region. We could use scatterplots to do correlation analysis for that 
 
 3. GET /api/country-trends/:countryCode - Returns data (2000-2022) for selected country showing CO2 emissions, life expectancy, health expenditure trends. This could be used for a detailed country view
 

@@ -1,0 +1,32 @@
+{
+  "name": "520-project-yang-freeman-democri",
+  "version": "1.0.0",
+  "description": "Description of the project here",
+  "homepage": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri#readme",
+  "bugs": {
+    "url": "https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri.git"
+  },
+  "license": "ISC",
+  "author": "Byron Hasani Radin",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node ./server/bin/www",
+    "dev": "node --watch ./server/bin/www",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "mongodb": "^6.20.0"
+  },
+  "devDependencies": {
+    "chai": "^6.2.0",
+    "mocha": "^11.7.5",
+    "sinon": "^21.0.0",
+    "supertest": "^7.1.4"
+  }
+}
