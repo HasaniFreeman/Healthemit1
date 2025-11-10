@@ -1,10 +1,6 @@
 // class based on provided code from /lectures/08_2_express_with_mongo.html
 import { MongoClient, ServerApiVersion } from 'mongodb';
-import process from 'node:process';
 
-process.loadEnvFile();
-
-const dbUrl = process.env.ATLAS_URI_DEV;
 
 //holds the singleton
 let instance = null;
@@ -21,7 +17,7 @@ class DB {
     return instance;
   }
   //method to connect, only done once
-  async connect(dbname) {
+  async connect(dbname, dbUrl) {
     if (instance.db){
       return;
     }
