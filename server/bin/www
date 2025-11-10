@@ -2,7 +2,16 @@ import app from '../server.mjs';
 import { db } from '../db/db.mjs';
 import process from 'node:process';
 
-process.loadEnvFile('./.env');
+// Load .env file if it exists and not in test environment like CI/CD
+// Only by doing this can I avoid the CI/CD error due to missing .env file
+// NODE_ENV is defined to test in my .yml file
+try {
+  if (process.env.NODE_ENV !== 'test') {
+    process.loadEnvFile('./.env');
+  }
+} catch {
+  // Ignore missing .env file which prevents a CI/CD crash 
+}
 
 
 const PORT = process.env.PORT || 3000;
