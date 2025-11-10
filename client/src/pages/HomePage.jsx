@@ -205,7 +205,37 @@ function HomePage() {
       );
     }
 
-    
+    return (
+      <div className="home-page">
+        {/* App Description Section */}
+        <div className="hero-section">
+          <h1> HealthEmit: CO2 Emissions vs Global Health </h1>
+          <p className="subtitle">Exploring environmental impacts of CO2 emissions on
+            human health and outcomes worldwide
+          </p>
+        </div>
+
+        {/* Introduction Section */}
+        <section className="intro-section">
+          <h2>About This Visualization</h2>
+          <div className="intro-content">
+            <p>
+              <strong>HealthEmit</strong> is an interactive data visualization platform that
+              explores the relationship between carbon dioxide emossions and global health
+              indicators worldwide. Our goal is to help you understand how environmental factors
+              correlate with health outcomes.
+            </p>
+            <p>
+              This visualization combines CO2 emission data with health metrics for you
+              to explore patterns and possible correlations between global environmental
+              statistics and our health landscape.s
+            </p>
+          </div>
+        </section>
+      </div>
+    );
+
+
   };
 
 }
