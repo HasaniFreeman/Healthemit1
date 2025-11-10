@@ -1,7 +1,7 @@
 import seedFuncs from './seed.mjs';
 import process from 'node:process';
 
-process.loadEnvFile('../../.env');
+process.loadEnvFile('../.env');
 
 const DB_NAME = process.env.DB_NAME;
 const COLLECTION_NAME = process.env.DB_COLLECTION;
