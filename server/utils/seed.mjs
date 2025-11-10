@@ -5,8 +5,6 @@ import {db} from '../db/db.mjs';
 */
 import { parse } from 'csv-parse/sync';
 import fs from 'fs/promises';
-import process from 'process';
-
 
 
 const owidfilePath = './data/owid-co2-data.csv';
