@@ -86,6 +86,8 @@ function HomePage() {
   // sortConfig.key is set to let's say population (desc)
   // Algeria (100), Albania (50).... 
   // Returns it to display 
+  // Done using this reference and help of AI: 
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
   const getProcessedCountries = () => {
 
     // Copies the original countries array after handleSort sets the sort config 
@@ -150,7 +152,38 @@ function HomePage() {
       return processed;
     }
 
+    // Gets the processedCountries in a variable
     const processedCountries = getProcessedCountries();
+
+    // Statistics Calculation 
+    // Uses reduce to get a single value
+    // Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+    // /Reference/Global_Objects/Array/reduce 
+    const globalStats = {
+      // Average Life Expectancy, checks for countries length if it's > 0
+      avgLifeExpectancy: countries.length > 0 
+        ? (countries.reduce((sum, c) => sum + (c.lifeExpectancy || 0), 0) / 
+        countries.filter(c => c.lifeExpectancy > 0).length).toFixed(1)
+
+        // If none just displays 0
+        : '0',
+
+
+      avgCo2PerCapita: countries.length > 0
+        ? (countries.reduce((sum, c) => sum + (c.co2PerCapita || 0), 0) / 
+        countries.filter(c => c.co2PerCapita > 0).length).toFixed(2)
+
+        // If none just displays 0
+        : '0',
+
+      // Gets the total population using .reduce ub tge array if population is undefined just adds 0
+      // Initial value 0
+      totalPopulation: countries.reduce((sum, c) => sum + (c.population || 0), 0),
+
+      //  Uses .reduce of co2 is null adds 0
+      // Initial value , 2 decimals 
+      totalCo2: countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2)
+    };
 
 
   };
