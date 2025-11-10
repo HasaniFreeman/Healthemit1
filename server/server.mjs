@@ -7,11 +7,6 @@ import countriesRouter from './routers/countries.mjs';
 // Initializes the express app 
 const app = express();
 
-// Middleware
-app.use(express.json());
-
-// For URL-encoded data 
-app.use(express.urlencoded({ extended: true }));
 
 // Static files to be served
 app.use(express.static('./client/dist'));
