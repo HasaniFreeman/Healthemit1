@@ -34,9 +34,6 @@ describe('seed.mjs helper functions test', () => {
 
   const combinedRecords = seedFuncs.combineFilteredRecords(filtered, filtered2);
   
-  after(async () => {
-    await db.close();
-  });
 
   it('tests filterRecord method', () => {
     expect(filtered).to.have.length(2);
@@ -81,10 +78,6 @@ describe('test for seed method and verifying load', () => {
     
   afterEach(() => {
     sinon.restore();
-  });
-
-  after(async () => {
-    await db.close();
   });
 
   it('checks to see if seed properly insert in db', async () => {
