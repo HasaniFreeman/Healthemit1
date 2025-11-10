@@ -3,8 +3,6 @@ import * as chai from 'chai';
 import { db } from '../db/db.mjs';
 import seedFuncs from '../utils/seed.mjs';
 
-
-
 const expect = chai.expect;
 
 
