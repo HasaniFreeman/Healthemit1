@@ -2,17 +2,7 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 
-
-// Load .env file if it exists and not in test environment like CI/CD
-// Only by doing this can I avoid the CI/CD error due to missing .env file
-// NODE_ENV is defined to test in my .yml file
-try {
-  if (process.env.NODE_ENV !== 'test') {
-    process.loadEnvFile('./.env');
-  }
-} catch {
-  // Ignore missing .env file which prevents a CI/CD crash 
-}
+process.loadEnvFile();
 
 const dbUrl = process.env.ATLAS_URI_DEV;
 
