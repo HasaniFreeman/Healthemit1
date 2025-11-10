@@ -30,10 +30,6 @@ describe('GET /api/countries', function() {
     sinon.restore();
   });
 
-  // Remove the after hook that calls db.close() since we're not connecting
-  // after(async () => {
-  //   await db.close();
-  // });
 
   it('should return all countries for year 2022 with correct structure', async function() {
     const mockData = [
