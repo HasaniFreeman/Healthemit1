@@ -6,9 +6,22 @@ import { db } from '../db/db.mjs';
 
 describe('GET /api/countries', function() {
   let findStub;
+  let mockCollection;
   
   beforeEach(function() {
-    findStub = sinon.stub(db.collection, 'find').returns({
+    
+    // Create a mock collection with stubbed methods since we aren't supposed to connect to
+    // a real database
+    mockCollection = {
+      find: sinon.stub(),
+      findOne: sinon.stub()
+    };
+    
+    // Stubs db.collection to return our mock
+    sinon.stub(db, 'collection').value(mockCollection);
+    
+    // Stubs our find method in the mock collection
+    findStub = mockCollection.find.returns({
       toArray: sinon.stub()
     });
   });
@@ -17,9 +30,10 @@ describe('GET /api/countries', function() {
     sinon.restore();
   });
 
-  after(async () => {
-    await db.close();
-  });
+  // Remove the after hook that calls db.close() since we're not connecting
+  // after(async () => {
+  //   await db.close();
+  // });
 
   it('should return all countries for year 2022 with correct structure', async function() {
     const mockData = [
@@ -49,7 +63,7 @@ describe('GET /api/countries', function() {
       }
     ];
     
-    // Properly stub the toArray method
+    // Configure the stub to return mock data
     findStub.returns({
       toArray: sinon.stub().resolves(mockData)
     });
