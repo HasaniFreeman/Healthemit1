@@ -119,12 +119,12 @@ function HomePage() {
         
         // if aVal is missing return 1, a > b pushes a to the end of the list 
         // makes sure countries with valid data are grouped together at the top
-        if (aVal == null || aVal == undefined) {
+        if (aVal === null || aVal === undefined) {
           return 1;
         }
         
         // if bVal is missing, returns -1 a < b, keeps a higher on the list
-        if (bVal == null || bVal == undefined) {
+        if (bVal === null || bVal === undefined) {
           return -1;
         }
         
@@ -160,6 +160,7 @@ function HomePage() {
     // Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
     // /Reference/Global_Objects/Array/reduce 
     const globalStats = {
+
       // Average Life Expectancy, checks for countries length if it's > 0
       avgLifeExpectancy: countries.length > 0 
         ? (countries.reduce((sum, c) => sum + (c.lifeExpectancy || 0), 0) / 
@@ -185,7 +186,26 @@ function HomePage() {
       totalCo2: countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2)
     };
 
+    if (loading) {
+      return (
+        <div className="home-page">
+          <div className="loading"> Loading countries data... </div>
+        </div>
+      );
+    };
 
+    if (error) {
+      return (
+        <div className="home-page">
+          <div className="error">
+            <h2>Error</h2>
+            <p>{error}</p>
+          </div>
+        </div>
+      );
+    }
+
+    
   };
 
 }
