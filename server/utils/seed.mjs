@@ -7,10 +7,7 @@ import { parse } from 'csv-parse/sync';
 import fs from 'fs/promises';
 import process from 'process';
 
-process.loadEnvFile('../.env');
-const DB_NAME = process.env.DB_NAME;
-const COLLECTION_NAME = process.env.DB_COLLECTION;
-const DB_URL = process.env.ATLAS_URI_DEV;
+
 
 const owidfilePath = './data/owid-co2-data.csv';
 const worldfilePath = './data/world_health_data.csv';
@@ -113,8 +110,9 @@ async function seed() {
   const combinedfilterdEntries = combineFilteredRecords(owidFiltered, worldFiltered);
 
   try {
-    await db.connect(DB_NAME, DB_URL);
-    await db.setCollection(COLLECTION_NAME);
+    // eslint-disable-next-line max-len
+    await db.connect('web2025', 'mongodb+srv://radin:123@cluster520web2025.viejgd4.mongodb.net/?appName=Cluster520Web2025');
+    await db.setCollection('countries_stats');
     const inserted = await db.createMany(combinedfilterdEntries);
     console.log(`Inserted ${inserted} entries`);
   } catch (e) {

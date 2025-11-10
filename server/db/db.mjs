@@ -23,8 +23,6 @@ class DB {
     }
     //initialize the mongoClient
     this.mongoClient = new MongoClient(dbUrl, {
-      ssl: true,
-      tlsAllowInvalidCertificates: process.env.NODE_ENV === 'test',
       serverApi: {
         version: ServerApiVersion.v1,
         deprecationErrors: true,
