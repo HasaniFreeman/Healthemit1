@@ -1,12 +1,30 @@
 import express from 'express';
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
 
 // Routers
 import countriesRouter from './routers/countries.mjs';
 
+const swaggerDefinition = {
+  openapi: '3.0.0',
+  info: {
+    title: 'HealthEmit API Documentation',
+    version: '1.0.0',
+  },
+};
+
+const options = {
+  swaggerDefinition,
+  // Paths to files containing OpenAPI definitions
+  apis: ['./routers/*.mjs'],
+};
+
+const swaggerSpec = swaggerJSDoc(options);
 
 // Initializes the express app 
 const app = express();
 
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Static files to be served
 app.use(express.static('./client/dist'));
