@@ -322,9 +322,18 @@ function HomePage() {
             </select>
           </div>
 
-          <div>
-            
+          <div className="filter-group">
+            <label htmlFor="search">Search Country: </label>
+            <input
+              id="search"
+              type="text"
+              placeholder="Type to search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
+
+          
         </div>
       </section>
     </div>
