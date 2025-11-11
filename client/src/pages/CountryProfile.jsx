@@ -69,6 +69,21 @@ export default function CountryProfile() {
   const hasTrendData = Array.isArray(trends) && trends.length > 0;
   const years = hasTrendData ? trends.map(point => point.year) : [];
   const co2Series = hasTrendData ? trends.map(point => point.co2 ?? null) : [];
+  const co2PerCapitaSeries = hasTrendData
+    ? trends.map(point => point.co2PerCapita ?? null)
+    : [];
+  const populationSeries = hasTrendData
+    ? trends.map(point => point.population ?? null)
+    : [];
+  const lifeExpectancySeries = hasTrendData
+    ? trends.map(point => point.lifeExpectancy ?? null)
+    : [];
+  const healthExpenditureSeries = hasTrendData
+    ? trends.map(point => point.healthExpend ?? null)
+    : [];
+  const periodLabel = hasTrendData
+    ? `${years[0]} – ${years[years.length - 1]}`
+    : undefined;
 
   return (
     <main className="country-profile">
@@ -149,20 +164,18 @@ export default function CountryProfile() {
               layout={{
                 margin: { t: 40, r: 20, b: 50, l: 60 },
                 title: {
-                  text: `CO₂ emissions (${startYear || '–'} – ${endYear || '–'})`,
+                  text: `CO₂ emissions (${periodLabel ?? '—'})`,
                   font: { size: 16 }
                 },
                 xaxis: {
                   title: 'Year',
                   tickformat: 'd',
-                  zeroline: false,
-                 
+                  zeroline: false
                 },
                 yaxis: {
                   title: 'Metric tons',
                   zeroline: false,
                   rangemode: 'tozero'
-                  
                 },
                 paper_bgcolor: 'transparent',
                 plot_bgcolor: 'transparent',
