@@ -344,36 +344,59 @@ function HomePage() {
           <div className="results-count">
             Showing {processedCountries.length} of {countries.length} countries
           </div>
+        </div>
           
-          <div>
-            <table className="table-wrapper">
-              <thead>
-                <tr>
-                  <th onClick={() => handleSort('country')} className="sortable">
-                    Country{getSortIndicator('country')}
-                  </th>
-
-                  <th onClick={() => handleSort('population')} className="sortable">
+        {/* Table that gives option to sort by different metrics, just using table for now
+        might use something else later on
+        Reference: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table*/}
+        <div>
+          <table className="table-wrapper">
+            <thead>
+              <tr>
+                <th onClick={() => handleSort('country')} className="sortable">
+                  Country{getSortIndicator('country')}
+                </th>
+                <th onClick={() => handleSort('population')} className="sortable">
                   Population{getSortIndicator('population')}
-                  </th>
+                </th>
 
-                  <th onClick={() => handleSort('co2')} className="sortable">
+                <th onClick={() => handleSort('co2')} className="sortable">
                   Total CO2 (Mt){getSortIndicator('co2')}
-                  </th>
+                </th>
 
-                  <th onClick={() => handleSort('co2PerCapita')} className="sortable">
+                <th onClick={() => handleSort('co2PerCapita')} className="sortable">
                   CO2 per Capita (t){getSortIndicator('co2PerCapita')}
-                  </th>
+                </th>
 
-                  <th onClick={() => handleSort('lifeExpectancy')} className="sortable">
+                <th onClick={() => handleSort('lifeExpectancy')} className="sortable">
                   Life Expectancy{getSortIndicator('lifeExpectancy')}
-                  </th>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {processedCountries.length === 0 ? (
+                <tr>
+                  <td className="no-results">
+                    No Countries found matching "{searchTerm}"
+                  </td>
                 </tr>
-              </thead>
-            </table>
-          </div>
-
-
+              ) : (
+                processedCountries.map((country, index) => (
+                  <tr key={`${country.country}-${index}`}>
+                    <td className="country-name">{country.country}</td>
+                    <td>{country.population}</td>
+                    <td>{country.co2}</td>
+                    <td>{country.co2PerCapita}</td>
+                    <td>
+                      {country.lifeExpectancy > 0
+                        ? `${country.lifeExpectancy} years` : 'N/A'}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>
