@@ -7,7 +7,7 @@ export default function CountryYearSelector({ onSelectionChange }) {
   const [startYear, setStartYear] = useState('');
   const [endYear, setEndYear] = useState('');
 
-  const [error, setError] = useState(null);
+  // const [error, setError] = useState(null);
 
   const validYears = [];
   for(var i = 2000; i <= 2022; i++){
@@ -24,11 +24,11 @@ export default function CountryYearSelector({ onSelectionChange }) {
       }).
       then(data => {
         setAllCountries(data);
-        setError(null);
+        // setError(null);
       }).
       catch(err => {
         console.error('Failed to fetch countries:', err);
-        setError(err.message);
+        // setError(err.message);
       });
   }, []);
 
@@ -66,7 +66,7 @@ export default function CountryYearSelector({ onSelectionChange }) {
   return (
     <div className="country-year-selector">
       <label htmlFor="country-select">Select a country:</label>
-      <select id="country-select"value={selectedCountry} onChange={handleCountryChange}>
+      <select id="country-select"value={selectedCountry || ''} onChange={handleCountryChange}>
         <option>-- Choose a country --</option>
         {allCountries.map(c =>
           <option key = {c} value={c}>

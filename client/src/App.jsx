@@ -1,8 +1,7 @@
-import reactLogo from './assets/react.svg';
-import healthLogo from '/healthicon.svg';
 import './App.css';
-import CountryData from './CountryData';
 import { useState, useEffect } from 'react';
+import ComparisonChart from './ComparisonChart';
+import CountryYearSelector from './CountryYearSelector';
 function App() {
   const [selection, setSelection] = useState({
     selectedCountry: '',
@@ -15,29 +14,27 @@ function App() {
   // Fetch data when selection changes
   useEffect(() => {
     const { selectedCountry, startYear, endYear } = selection;
-    if (!selectedCountry || !startYear) return; // not enough info yet
+
+    if (!selectedCountry || !startYear) return;
 
     const fetchData = async () => {
       try {
         let response;
         if (!endYear) {
           // Single year → fetch one document
-          response = await fetch(`/api/${selectedCountry}/${startYear}`);
+          response = await fetch(`/api/countries/${selectedCountry}/${startYear}`);
           const json = await response.json();
           if (json.success) {
-            setChartData([
-              {
-                year: json.data.year,
-                lifeExpectancy: json.data.lifeExpectancy,
-                co2: json.data.co2
-              }
-            ]);
+            setChartData([json.data]);
           }
         } else {
           // Year range → fetch multiple
-          response = await fetch(`/api/${selectedCountry}/${startYear}-${endYear}`);
+          // eslint-disable-next-line max-len
+          response = await fetch(`/api/countries/${selectedCountry}?startYear=${startYear}&endYear=${endYear}`);
           const json = await response.json();
-          if (json.success) setChartData(json.data);
+          if (json.success){
+            setChartData(json.data);
+          }
         }
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -47,26 +44,10 @@ function App() {
     fetchData();
   }, [selection]);
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={healthLogo} className="logo" alt="Health logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Health Emit</h1>
-      <div className="card">
-      
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-      
-      {/* Stub component to demonstrate full-stack connection */}
-      <CountryData />
-    </>
+    <div>
+      <CountryYearSelector onSelectionChange={setSelection} />
+      <ComparisonChart data={chartData}/>
+    </div>
   );
 }
 
