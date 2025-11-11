@@ -16,29 +16,27 @@ function App() {
   // Fetch data when selection changes
   useEffect(() => {
     const { selectedCountry, startYear, endYear } = selection;
-    if (!selectedCountry || !startYear) return; // not enough info yet
+
+    if (!selectedCountry || !startYear) return;
 
     const fetchData = async () => {
       try {
         let response;
         if (!endYear) {
           // Single year → fetch one document
-          response = await fetch(`/api/${selectedCountry}/${startYear}`);
+          response = await fetch(`/api/countries/${selectedCountry}/${startYear}`);
           const json = await response.json();
           if (json.success) {
-            setChartData([
-              {
-                year: json.data.year,
-                lifeExpectancy: json.data.lifeExpectancy,
-                co2: json.data.co2
-              }
-            ]);
+            setChartData([json.data]);
           }
         } else {
           // Year range → fetch multiple
-          response = await fetch(`/api/${selectedCountry}/${startYear}-${endYear}`);
+          // eslint-disable-next-line max-len
+          response = await fetch(`/api/countries/${selectedCountry}?startYear=${startYear}&endYear=${endYear}`);
           const json = await response.json();
-          if (json.success) setChartData(json.data);
+          if (json.success){
+            setChartData(json.data);
+          }
         }
       } catch (error) {
         console.error('Error fetching data:', error);
