@@ -366,10 +366,34 @@ function HomePage() {
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">
               OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            >
+            />
 
+            <MapUpdater countries={countriesWithCoords} />
 
-            </TileLayer>
+            {countriesWithCoords.map((country, index) => {
+              const coordinates = countryCoordinates[country.country];
+              return (
+                <Marker
+                  key={`${country.country}-${index}`}
+                  position={coordinates}
+                  icon={customIcon}
+                >
+                  <Popup>
+                    <div className="map-popup">
+                      <h3>{country.country}</h3>
+                      <div className="popup-stats">
+                        <p><strong>Year:</strong> {year}</p>
+                        <p><strong>Population:</strong> {country.population}</p>
+                        <p><strong>Total CO2:</strong> {country.co2} Mt</p>
+                        <p><strong>CO2 per Capita:</strong> {country.co2PerCapita} tons</p>
+                        <p><strong>Life Expectancy:</strong> {country.lifeExpectancy > 0 
+                          ? `${country.lifeExpectancy} years` : 'N/A'}</p>
+                      </div>
+                    </div>
+                  </Popup>
+                </Marker>
+              ); 
+            })}
 
           </MapContainer>
         </div>
