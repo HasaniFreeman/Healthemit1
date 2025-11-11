@@ -11,12 +11,18 @@ const swaggerDefinition = {
     title: 'HealthEmit API Documentation',
     version: '1.0.0',
   },
+  servers: [
+    {
+      url: 'http://localhost:5000',
+      description: 'Development server',
+    },
+  ],
 };
 
 const options = {
   swaggerDefinition,
   // Paths to files containing OpenAPI definitions
-  apis: ['./routers/*.mjs'],
+  apis: ['./server/routers/countries.mjs'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
