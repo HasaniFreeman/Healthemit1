@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import './HomePage.css';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import markerImage from '../assets/marker-icon.png';
@@ -46,7 +46,7 @@ function HomePage() {
   const [sortConfig, setSortConfig] = useState({key: null, direction: 'asc'});
   
   // Stores what the user will type in the search box to be used by sortConfig later on
-  // const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
 
   // Global stats variable to display each time the year changes
   const [globalStats, setGlobalStats] = useState({
@@ -80,19 +80,22 @@ function HomePage() {
   }, [searchTerm]);
 
 
+  // Each time the component re-renders it creates a "new" fetchCountries function
+  // Should wrap it in a useCallback function that returns a cached version of the function
+  // that only changes if its dependencies change
   // Fetches countries when year, search, or sort changes
   useEffect(() => {
     fetchCountries();
-  }, [year, debouncedSearch, sortConfig]);
+  }, [fetchCountries]);
 
   // Fetch statistics whenever year changes
   useEffect(() => {
     fetchStatistics();
-  }, [year]);
+  }, [fetchStatistics]);
 
 
   // Define an async function fetchStatistics when year changes
-  const fetchStatistics = async() => {
+  const fetchStatistics = useCallback(async() => {
     try {
       const response = await fetch (`/api/couuntries/stats?year=${year}`);
       const result = await response.json();
@@ -103,10 +106,10 @@ function HomePage() {
     } catch (error) {
       console.error('Error fetching statistics ', error);
     }
-  };
+  }, [year]);
 
 
-  const fetchCountries = async() => {
+  const fetchCountries = useCallback(async() => {
     try {
       // Year changes, start loading the data
       setLoading(true);
@@ -160,7 +163,7 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [year, debouncedSearch, sortConfig.key, sortConfig.direction]);
 
   
   // Sorting logic, just updates the state, the server does the actual sorting 
@@ -386,9 +389,6 @@ function HomePage() {
             </select>
           </div>
           
-          {/* Commented out for now each time the search country changes causes a re-render
-          even with a debouncedSearch because the search term always changes the value of
-          sortConfig, TO BE ADDED BACK REFACTORED }
           <div className="filter-group">
             <label htmlFor="search">Search Country: </label>
             <input
@@ -399,7 +399,6 @@ function HomePage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          */}
           
           <div className="results-count">
             Showing {countries.length} of {totalCount} countries
