@@ -2,8 +2,50 @@ import reactLogo from './assets/react.svg';
 import healthLogo from '/healthicon.svg';
 import './App.css';
 import CountryData from './CountryData';
-
+import { useState, useEffect } from 'react';
 function App() {
+  const [selection, setSelection] = useState({
+    selectedCountry: '',
+    startYear: '',
+    endYear: ''
+  });
+
+  const [chartData, setChartData] = useState([]);
+
+  // Fetch data when selection changes
+  useEffect(() => {
+    const { selectedCountry, startYear, endYear } = selection;
+    if (!selectedCountry || !startYear) return; // not enough info yet
+
+    const fetchData = async () => {
+      try {
+        let response;
+        if (!endYear) {
+          // Single year → fetch one document
+          response = await fetch(`/api/${selectedCountry}/${startYear}`);
+          const json = await response.json();
+          if (json.success) {
+            setChartData([
+              {
+                year: json.data.year,
+                lifeExpectancy: json.data.lifeExpectancy,
+                co2: json.data.co2
+              }
+            ]);
+          }
+        } else {
+          // Year range → fetch multiple
+          response = await fetch(`/api/${selectedCountry}/${startYear}-${endYear}`);
+          const json = await response.json();
+          if (json.success) setChartData(json.data);
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    };
+
+    fetchData();
+  }, [selection]);
   return (
     <>
       <div>
