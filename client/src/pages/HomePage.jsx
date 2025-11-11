@@ -50,7 +50,7 @@ function HomePage() {
 
         // Our API response contain an entry for World which combines all the countries
         const countriesOnly = result.data.filter(c => c.country !== 'World');
-
+    
         // Returned JSON has a data attribute containing countries
         setCountries(countriesOnly);
         setError(null);
@@ -58,7 +58,7 @@ function HomePage() {
         setError('Failed to load countries data');
       }
     } catch (error) {
-      setError('Error conneting to server');
+      setError('Error connecting to server');
       console.error(error);
     } finally {
       setLoading(false);
