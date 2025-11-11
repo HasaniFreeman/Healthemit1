@@ -59,16 +59,31 @@ function HomePage() {
   // Each time I change the country search it calls my API so I use debounce search for optimization
   // Refenrece: https://www.developerway.com/posts/debouncing-in-react
   // Note that I'm using manual debouncing
+  // Avoid too many API calls
   const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  // total count of coutnries before filtering 
   const [totalCount, setTotalCount] = useState(0);
 
-  // Data fetching of countires with useEffect, which triggers fetchCountries 
-  // Once the year changes
-  // When the component loads, fetchCountries runs
-  // When year changes fetchCountries runs again
+
+  // Debounce search term 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+    }, 300);
+
+    return () => clearTimeout(timer);
+
+    // Depends on search term each time that changes a debounce
+    // is triggered waits 3 seconds then sets the debounced search using the
+    // search term
+  }, [searchTerm]);
+
+
+  // Fetches countries when year, search, or sort changes
   useEffect(() => {
     fetchCountries();
-  }, [year]);
+  }, [year, debouncedSearch, sortConfig]);
 
   const fetchCountries = async() => {
     try {
