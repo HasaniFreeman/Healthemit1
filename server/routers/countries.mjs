@@ -25,7 +25,8 @@ router.get('/', async (req, res) => {
           population: 1,
           co2: 1,
           co2PerCapita: 1,
-          lifeExpectancy: 1
+          lifeExpectancy: 1,
+          healthExpend: 1,
         } 
       }
     ).toArray();
