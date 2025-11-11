@@ -46,7 +46,7 @@ function HomePage() {
 
       // The returned json has a success attribute
       // If TRUE, setCountries called for countries
-      if (result.sucess) {
+      if (result.success) {
         // Returned JSON has a data attribute containing countries
         setCountries(result.data);
         setError(null);
