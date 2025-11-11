@@ -3,6 +3,7 @@ import './HomePage.css';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { Icon } from 'leaflet';
+import countryCoordinates from '../utils/countryCoordinates';
 
 // Custom Marker Icon, inspired by A2 MetroMarkers
 const customIcon = new Icon({
@@ -416,9 +417,9 @@ function HomePage() {
             >
               {[2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 
                 2012, 2011, 2010, 2009, 2008, 2007, 2006, 
-                2005, 2004, 2003, 2002, 2001, 2000].map(y => (
+                2005, 2004, 2003, 2002, 2001, 2000].map(y => 
                 <option key={y} value={y}>{y}</option>
-              ))}
+              )}
             </select>
           </div>
 
@@ -467,14 +468,14 @@ function HomePage() {
             </thead>
 
             <tbody>
-              {processedCountries.length === 0 ? (
+              {processedCountries.length === 0 ? 
                 <tr>
                   <td className="no-results">
                     No Countries found matching {searchTerm}
                   </td>
                 </tr>
-              ) : (
-                processedCountries.map((country, index) => (
+                : 
+                processedCountries.map((country, index) => 
                   <tr key={`${country.country}-${index}`}>
                     <td className="country-name">{country.country}</td>
                     <td>{country.population}</td>
@@ -485,8 +486,8 @@ function HomePage() {
                         ? `${country.lifeExpectancy} years` : 'N/A'}
                     </td>
                   </tr>
-                ))
-              )}
+                )
+              }
             </tbody>
           </table>
         </div>
