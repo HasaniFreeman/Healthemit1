@@ -25,7 +25,8 @@ router.get('/', async (req, res) => {
           population: 1,
           co2: 1,
           co2PerCapita: 1,
-          lifeExpectancy: 1
+          lifeExpectancy: 1,
+          healthExpend: 1
         } 
       }
     ).toArray();
@@ -74,7 +75,8 @@ router.get('/:country', async (req, res, next) => {
       co2: 1,
       co2PerCapita: 1,
       lifeExpectancy: 1,
-      population: 1
+      population: 1,
+      healthExpend: 1
     };
     
     const trends = await db.collection.find(query, { projection }).
@@ -110,7 +112,8 @@ router.get('/:country/:year', async (req, res, next) => {
       country: 1,
       year: 1,
       co2: 1,
-      lifeExpectancy: 1
+      lifeExpectancy: 1,
+      healthExpend: 1
     };
     const result = await db.findByCountryYear(country, year, projection);
 
