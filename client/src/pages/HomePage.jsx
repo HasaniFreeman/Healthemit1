@@ -46,7 +46,7 @@ function HomePage() {
   const [sortConfig, setSortConfig] = useState({key: null, direction: 'asc'});
   
   // Stores what the user will type in the search box to be used by sortConfig later on
-  const [searchTerm, setSearchTerm] = useState('');
+  // const [searchTerm, setSearchTerm] = useState('');
 
   // Global stats variable to display each time the year changes
   const [globalStats, setGlobalStats] = useState({
@@ -94,7 +94,7 @@ function HomePage() {
   // Define an async function fetchStatistics when year changes
   const fetchStatistics = async() => {
     try {
-      const response = await fetch (`/api/countries/stats?year=${year}`);
+      const response = await fetch (`/api/couuntries/stats?year=${year}`);
       const result = await response.json();
 
       if (result.success) {
@@ -385,7 +385,10 @@ function HomePage() {
               )}
             </select>
           </div>
-
+          
+          {/* Commented out for now each time the search country changes causes a re-render
+          even with a debouncedSearch because the search term always changes the value of
+          sortConfig, TO BE ADDED BACK REFACTORED }
           <div className="filter-group">
             <label htmlFor="search">Search Country: </label>
             <input
@@ -396,6 +399,7 @@ function HomePage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
+          */}
           
           <div className="results-count">
             Showing {countries.length} of {totalCount} countries
