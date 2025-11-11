@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 /* usingapexcharts to create comparison bar chart
  * & double axis line chart for life expectancy & CO2 data.
  * guides used to aid me: 
@@ -15,15 +16,15 @@ export default function ComparisonChart({ data = [] }) {
   if (items.length === 1) {
     const r = items[0];
     const series = [
-      { name: 'Life Expectancy (yrs)', type: 'column', data: [Number(r.lifeExpectancy)] },
-      { name: 'CO₂',                   type: 'column', data: [Number(r.co2)] },
+      { name: 'Life Expectancy (yrs)', type: 'column', data: [Number(r.lifeExpectancy).toFixed(2)] },
+      { name: 'CO₂ Emission (million tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
     ];
     const options = {
       chart: { type: 'line', stacked: false },
       xaxis: { categories: [String(r.year)] },
       yaxis: [
-        { title: { text: 'Life Expectancy (yrs)' } },
-        { opposite: true, title: { text: 'CO₂' } },
+        { title: { text: 'Life Expectancy' } },
+        { opposite: true, title: { text: 'CO₂ Emission' } },
       ],
       legend: { position: 'top' },
       title: { text: `${r.country} — ${r.year}` },
@@ -34,15 +35,15 @@ export default function ComparisonChart({ data = [] }) {
   // YEAR RANGE → two lines
   const categories = items.map(x => String(x.year));
   const series = [
-    { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy)) },
-    { name: 'CO₂',                   type: 'line', data: items.map(x => Number(x.co2)) },
+    { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy).toFixed(2)) },
+    { name: 'CO₂ Emission (million tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
   ];
   const options = {
     chart: { type: 'line' },
     xaxis: { categories },
     yaxis: [
-      { title: { text: 'Life Expectancy (yrs)' } },
-      { opposite: true, title: { text: 'CO₂' } },
+      { title: { text: 'Life Expectancy' } },
+      { opposite: true, title: { text: 'CO₂ Emission' } },
     ],
     legend: { position: 'top' },
     title: { text: `${items[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
