@@ -97,7 +97,7 @@ function HomePage() {
   // Define an async function fetchStatistics when year changes
   const fetchStatistics = useCallback(async() => {
     try {
-      const response = await fetch (`/api/couuntries/stats?year=${year}`);
+      const response = await fetch (`/api/countries/stats?year=${year}`);
       const result = await response.json();
 
       if (result.success) {
@@ -144,10 +144,10 @@ function HomePage() {
         // Remember we have a search parameter which will make debounce search true
         // If true the count is the total response  
         if (debouncedSearch) {
-          const totalResponse = await fetch(`/api/countires/?year=$year`);
+          const totalResponse = await fetch(`/api/countries/?year=$year`);
           const totalResult = await totalResponse.json();
 
-          if (totalResponse.success) {
+          if (totalResult.success) {
             setTotalCount(totalResult.count);
           }
         } else {
