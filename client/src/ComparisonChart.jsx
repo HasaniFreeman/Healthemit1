@@ -31,6 +31,23 @@ export default function ComparisonChart({ data = [] }) {
     };
     return <ReactApexChart options={options} series={series} type="line" height={340} width={520}/>;
   }
-
+  // YEAR RANGE → two lines
+  const categories = items.map(x => String(x.year));
+  const series = [
+    { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy)) },
+    { name: 'CO₂',                   type: 'line', data: items.map(x => Number(x.co2)) },
+  ];
+  const options = {
+    chart: { type: 'line' },
+    xaxis: { categories },
+    yaxis: [
+      { title: { text: 'Life Expectancy (yrs)' } },
+      { opposite: true, title: { text: 'CO₂' } },
+    ],
+    legend: { position: 'top' },
+    title: { text: `${items[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
+    dataLabels: { enabled: false },
+  };
+  return <ReactApexChart options={options} series={series} type="line" height={340} width={520} />;
 
 }
