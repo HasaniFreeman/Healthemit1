@@ -27,12 +27,48 @@ export default function CountryProfile() {
     fetchCountries();
   }, []);
 
+  const fetchCountryTrends = async (selectedCountry, selectedStart, selectedEnd) => {
+    if (!selectedCountry || !selectedStart || !selectedEnd) {
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const queryParams =
+        `startYear=${encodeURIComponent(selectedStart)}` +
+        `&endYear=${encodeURIComponent(selectedEnd)}`;
+
+      const response = await fetch(
+        `/api/countries/${encodeURIComponent(selectedCountry)}?${queryParams}`
+      );
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const body = await response.json();
+      setTrends(Array.isArray(body.data) ? body.data : []);
+    } catch (err) {
+      setTrends(null);
+      setError(err.message || 'Failed to load country trends.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchCountryTrends(country, startYear, endYear);
+  }, [country, startYear, endYear]);
+
+ 
+
   return (
     <main>
       <h1>Country Profile</h1>
       <section>
         <p>getting started...</p>
-        <p>Countries loaded: {countries.length}</p>
       </section>
     </main>
   );
