@@ -1,5 +1,29 @@
 import { useState, useEffect } from 'react';
 import './HomePage.css';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import markerImage from '../assets/marker-icon.png';
+import { Icon } from 'leaflet';
+
+// Custom Marker Icon, inspired by A2 MetroMarkers
+const customIcon = new Icon({
+  iconUrl: markerImage,
+  iconSize: [38, 38,],
+  iconAnchor: [19, 38],
+  popupAnchor: [0, -38]
+});
+
+// Component to update map view when data changes
+function MapUpdater({ countries }) {
+  const map = useMap();
+  
+  useEffect(() => {
+    if (countries.length > 0) {
+      map.setView([20, 0], 2);
+    }
+  }, [countries, map]);
+  
+  return null;
+}
 
 function HomePage() {
   
@@ -49,7 +73,9 @@ function HomePage() {
       if (result.success) {
 
         // Our API response contain an entry for World which combines all the countries
-        const countriesOnly = result.data.filter(c => c.country !== 'World');
+        const countriesOnly = result.data.filter(c => c.country !== 'World' &&
+          c.country !== 'North America'
+        );
     
         // Returned JSON has a data attribute containing countries
         setCountries(countriesOnly);
@@ -314,6 +340,9 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* World Map Section */}
+
 
       {/* Data Explorer Section */}
       <section>
