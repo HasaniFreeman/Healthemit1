@@ -304,9 +304,28 @@ function HomePage() {
       </section>
 
       {/* Data Explorer Section */}
-        
       <section>
+        <h2>Country data Explorer</h2>
+        <div className="filters">
+          <div className="filter-group">
+            <label htmlFor="year-select">Year:</label>
+            <select
+              id="year-select"
+              value={year}
+              onChange={(e) => setYear(parseInt(e.target.value))}
+            >
+              {[2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 
+                2012, 2011, 2010, 2009, 2008, 2007, 2006, 
+                2005, 2004, 2003, 2002, 2001, 2000].map(y => (
+                <option key={y} value={y}></option>
+              ))}
+            </select>
+          </div>
 
+          <div>
+            
+          </div>
+        </div>
       </section>
     </div>
   );
