@@ -3,7 +3,7 @@ import './HomePage.css';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { Icon } from 'leaflet';
-import countryCoordinates from '../utils/countryCoordinates';
+import { countryCoordinates } from '../utils/countryCoordinates';
 
 // Custom Marker Icon, inspired by A2 MetroMarkers
 const customIcon = new Icon({
@@ -400,7 +400,12 @@ function HomePage() {
         </div>
 
         <div className="map-legend">
-          <p> Each marker represents a country with data vaiable for {year}</p>
+          <p> 
+            Each marker represents a country with data for {year}
+          </p>
+          <p>
+            TO CHANGE YEAR PLEASE SELECT ANOTHER YEAR IN DATA EXPLORER
+          </p>
         </div>
       </section>
 
@@ -492,7 +497,6 @@ function HomePage() {
           </table>
         </div>
       </section>
-      
       {/* Footer */}
       <footer className="footer">
         <div className="footer-content">
