@@ -94,14 +94,14 @@ function HomePage() {
   // Define an async function fetchStatistics when year changes
   const fetchStatistics = async() => {
     try {
-      const response = await fetch (`/api/couuntries/stats?year={year}`);
+      const response = await fetch (`/api/countries/stats?year=${year}`);
       const result = await response.json();
 
       if (result.success) {
         setGlobalStats(result.data);
       }
     } catch (error) {
-      console.error('Error fetcjomg statistics: ', error);
+      console.error('Error fetching statistics ', error);
     }
   };
 
