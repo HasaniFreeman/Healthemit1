@@ -111,24 +111,45 @@ function HomePage() {
       // Year changes, start loading the data
       setLoading(true);
 
-      // Waits for a year parameter from the api endpoint, if none given
-      // server defaults to 2022
-      const response = await fetch(`/api/countries/?year=${year}`);
+      // Builds the query parameters
+      // Reference: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams 
+      // Need that to build our parameters since we have a lot of query params
+      // We will be appending key, value pairds using .append()
+      const params = new URLSearchParams({
+        year: year.toString()
+      });
 
-      // Result given in JSON
+      if (debouncedSearch) {
+        params.append('search', debouncedSearch);
+      }
+
+      if (sortConfig.key) {
+        params.append('sortBy', sortConfig.key);
+        params.append('sortOrder', sortConfig.direction);
+      }
+
+      // toString() will convert the key paid to a string joining the pairs with &
+      const response = await fetch(`/api/countries/?${params.toString()}`);
       const result = await response.json();
 
       // The returned json has a success attribute
       // If TRUE, setCountries called for countries
       if (result.success) {
 
-        // Our API response contain an entry for World which combines all the countries
-        const countriesOnly = result.data.filter(c => c.country !== 'World' &&
-          c.country !== 'North America'
-        );
-    
-        // Returned JSON has a data attribute containing countries
-        setCountries(countriesOnly);
+        setCountries(result.data);
+        
+        // Remember we have a search parameter which will make debounce search true
+        // If true the count is the total response  
+        if (debouncedSearch) {
+          const totalResponse = await fetch(`/api/countires/?year=$year`);
+          const totalResult = await totalResponse.json();
+
+          if (totalResponse.success) {
+            setTotalCount(totalResult.count);
+          }
+        } else {
+          setTotalCount(result.count);
+        }
         setError(null);
       } else {
         setError('Failed to load countries data');
@@ -141,15 +162,10 @@ function HomePage() {
     }
   };
 
-  // Sorting logic defined here which takes in a key 
-  // Logic here, can sort by population, CO2 and so on using metrics our endpoint returns
-  // If user clicks Population and the key is currently population
-  // Switches the directional sort from asc -> desc or vice-versa
-  // Depending on the state of direction in the if bracket
-  // If the key selected is different like CO2, resets key to a new value
-  // And a new view using that filter is shown
+  
+  // Sorting logic, just updates the state, the server does the actual sorting 
   const handleSort = (key) => {
-    // Default direction is ascending for sorting fpr the year 
+    // Default direction is ascending for sorting
     let direction = 'asc';
 
     if (sortConfig.key === key && sortConfig.direction === 'asc') {
@@ -157,11 +173,6 @@ function HomePage() {
     }
     setSortConfig({ key, direction }); 
   };
-
-
-  // Gets the processedCountries in a variable
-  const processedCountries = getProcessedCountries();
-
   
   // Quick Callback function to get sort indicator of whether to show sort by asc or desc 
   // Defined by AI 
@@ -172,7 +183,7 @@ function HomePage() {
 
   // Get countries with coordinates for world map mapping
   // Uses the countryCoordinates util file created to get the coordinates of countries
-  const countriesWithCoords = processedCountries.filter(country => 
+  const countriesWithCoords = countries.filter(country => 
     countryCoordinates[country.country]
   );
 
