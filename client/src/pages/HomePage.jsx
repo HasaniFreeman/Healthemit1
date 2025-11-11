@@ -378,7 +378,7 @@ function HomePage() {
               {processedCountries.length === 0 ? (
                 <tr>
                   <td className="no-results">
-                    No Countries found matching "{searchTerm}"
+                    No Countries found matching {searchTerm}
                   </td>
                 </tr>
               ) : (
