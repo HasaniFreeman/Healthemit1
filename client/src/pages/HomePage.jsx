@@ -397,6 +397,10 @@ function HomePage() {
 
           </MapContainer>
         </div>
+
+        <div className="map-legend">
+          <p> Each marker represents a country with data vaiable for {year}</p>
+        </div>
       </section>
 
       {/* Data Explorer Section */}
