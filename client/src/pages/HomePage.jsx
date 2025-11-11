@@ -48,6 +48,19 @@ function HomePage() {
   // Stores what the user will type in the search box to be used by sortConfig later on
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Global stats variable to display each time the year changes
+  const [globalStats, setGlobalStats] = useState({
+    avgLifeExpectancy: '0',
+    avgCo2PerCapita: '0',
+    totalPopulation: 0,
+    totalCo2: '0'
+  });
+
+  // Each time I change the country search it calls my API so I use debounce search for optimization
+  // Refenrece: https://www.developerway.com/posts/debouncing-in-react
+  // Note that I'm using manual debouncing
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [totalCount, setTotalCount] = useState(0);
 
   // Data fetching of countires with useEffect, which triggers fetchCountries 
   // Once the year changes
