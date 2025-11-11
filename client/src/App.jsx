@@ -2,6 +2,7 @@ import reactLogo from './assets/react.svg';
 import healthLogo from '/healthicon.svg';
 import './App.css';
 import CountryData from './CountryData';
+import CountryProfile from './pages/CountryProfile.jsx';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
       
       {/* Stub component to demonstrate full-stack connection */}
       <CountryData />
+      <CountryProfile />
     </>
   );
 }

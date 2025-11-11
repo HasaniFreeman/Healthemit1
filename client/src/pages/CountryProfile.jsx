@@ -16,8 +16,8 @@ export default function CountryProfile() {
         throw new Error(`Request failed with status ${response.status}`);
       }
 
-      const data = await response.json();
-      setCountries(data);
+      const body = await response.json();
+      setCountries(Array.isArray(body.data) ? body.data : []);
     } catch (err) {
       setError(err.message || 'Failed to load countries.');
     }
