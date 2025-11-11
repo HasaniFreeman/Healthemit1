@@ -398,7 +398,7 @@ function HomePage() {
           </div>
           
           <div className="results-count">
-            Showing {processedCountries.length} of {countries.length} countries
+            Showing {countries.length} of {totalCount} countries
           </div>
         </div>
           
@@ -431,14 +431,14 @@ function HomePage() {
             </thead>
 
             <tbody>
-              {processedCountries.length === 0 ? 
+              {countries.length === 0 ? 
                 <tr>
                   <td className="no-results">
                     No Countries found matching {searchTerm}
                   </td>
                 </tr>
                 : 
-                processedCountries.map((country, index) => 
+                countries.map((country, index) => 
                   <tr key={`${country.country}-${index}`}>
                     <td className="country-name">{country.country}</td>
                     <td>{country.population}</td>
