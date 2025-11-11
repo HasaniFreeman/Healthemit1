@@ -222,6 +222,12 @@ function HomePage() {
     return sortConfig.direction === 'asc' ? '↑' : ' ↓';
   };
 
+  // Get countries with coordinates for world map mapping
+  // Uses the countryCoordinates util file created to get the coordinates of countries
+  const countriesWithCoords = processedCountries.filter(country => 
+    countryCoordinates[country.country]
+  );
+
   if (loading) {
     return (
       <div className="home-page">
@@ -342,7 +348,32 @@ function HomePage() {
       </section>
 
       {/* World Map Section */}
+      <section className="map-section">
+        <h2> World Map</h2>
+        <p className="map-description">
+          Click on any country marker to view statistics for {year}
+        </p>
 
+        <div className="map-container">
+          <MapContainer
+            center={[20, 0]}
+            zoom={2}
+            style={{ height: '600px', width: '100%', borderRadius: '20px' }}
+            minZoom={2}
+            maxBounds={[[-90, -180], [90, 180]]}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">
+              OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            >
+
+
+            </TileLayer>
+
+          </MapContainer>
+        </div>
+      </section>
 
       {/* Data Explorer Section */}
       <section>
