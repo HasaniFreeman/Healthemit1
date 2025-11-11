@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Plot from 'react-plotly.js';
 
 export default function CountryProfile() {
   const [country, setCountry] = useState('');
@@ -65,6 +66,9 @@ export default function CountryProfile() {
   const countryOptions = Array.from(
     new Set(countries.map(countryRecord => countryRecord.country))
   );
+  const hasTrendData = Array.isArray(trends) && trends.length > 0;
+  const years = hasTrendData ? trends.map(point => point.year) : [];
+  const co2Series = hasTrendData ? trends.map(point => point.co2 ?? null) : [];
 
   return (
     <main className="country-profile">
@@ -124,6 +128,57 @@ export default function CountryProfile() {
         </p>
         {loading && <p>Loading trends…</p>}
         {error && <p role="alert">Error: {error}</p>}
+      </section>
+
+      <section className="country-profile__charts">
+        <article className="country-profile__card">
+          <h2 className="country-profile__card-title">CO₂ Emissions Trend</h2>
+          {hasTrendData ? (
+            <Plot
+              data={[
+                {
+                  x: years,
+                  y: co2Series,
+                  type: 'scatter',
+                  mode: 'lines+markers',
+                  name: 'CO₂ emissions',
+                  line: { color: '#ef4444', width: 3 },
+                  marker: { size: 6 }
+                }
+              ]}
+              layout={{
+                margin: { t: 40, r: 20, b: 50, l: 60 },
+                title: {
+                  text: `CO₂ emissions (${startYear || '–'} – ${endYear || '–'})`,
+                  font: { size: 16 }
+                },
+                xaxis: {
+                  title: 'Year',
+                  tickformat: 'd',
+                  zeroline: false,
+                 
+                },
+                yaxis: {
+                  title: 'Metric tons',
+                  zeroline: false,
+                  rangemode: 'tozero'
+                  
+                },
+                paper_bgcolor: 'transparent',
+                plot_bgcolor: 'transparent',
+                font: { family: 'inherit' },
+                height: 360
+              }}
+              config={{ responsive: true, displaylogo: false, displayModeBar: false }}
+              style={{ width: '100%', height: '100%' }}
+              useResizeHandler
+            />
+          ) : (
+            <p className="country-profile__empty">
+              Select a country and year range to view CO₂ emissions.
+            </p>
+          )}
+        </article>
       </section>
     </main>
   );
