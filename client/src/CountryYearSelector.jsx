@@ -40,13 +40,19 @@ export default function CountryYearSelector({ onSelectionChange }) {
 
   const handleYearChange = (event) => {
     const { name, value } = event.target;
+    let newStart = startYear;
+    let newEnd = endYear;
 
     if (name === 'start') {
-      setStartYear(value);
-    } else if (name === 'end') {
-      setEndYear(value);
+      newStart = value;
     }
-    updateParent(selectedCountry, startYear, endYear);
+    if (name === 'end'){
+      newEnd = value;
+    }
+
+    setStartYear(newStart);
+    setEndYear(newEnd);
+    updateParent(selectedCountry, newStart, newEnd);
   };
 
   const updateParent = (country, start, end) => {
