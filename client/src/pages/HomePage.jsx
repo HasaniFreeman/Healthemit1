@@ -99,9 +99,9 @@ function HomePage() {
       
       // Goes into the processed array for each country, converts it to lowercase
       // Only returns those that contain the searchTerm
-      processed = processed.filter(country => {
-        country.country.toLowerCase().includes(searchTerm.toLowerCase());
-      });
+      processed = processed.filter(country =>
+        country.country.toLowerCase().includes(searchTerm.toLowerCase())
+      );
     }
 
     // Sorts by selected column if defined
@@ -146,151 +146,171 @@ function HomePage() {
         // the order does not change relative to each other 
         return 0;
       });
-      
-
-      // Returns the filtered & sorted array
-      return processed;
     }
+    // Returns the filtered & sorted array
+    return processed;
+  };
 
-    // Gets the processedCountries in a variable
-    const processedCountries = getProcessedCountries();
+  // Gets the processedCountries in a variable
+  const processedCountries = getProcessedCountries();
 
-    // Statistics Calculation 
-    // Uses reduce to get a single value
-    // Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-    // /Reference/Global_Objects/Array/reduce 
-    const globalStats = {
+  // Statistics Calculation 
+  // Uses reduce to get a single value
+  // Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  // /Reference/Global_Objects/Array/reduce 
+  const globalStats = {
 
-      // Average Life Expectancy, checks for countries length if it's > 0
-      avgLifeExpectancy: countries.length > 0 
-        ? (countries.reduce((sum, c) => sum + (c.lifeExpectancy || 0), 0) / 
-        countries.filter(c => c.lifeExpectancy > 0).length).toFixed(1)
+    // Average Life Expectancy, checks for countries length if it's > 0
+    avgLifeExpectancy: countries.length > 0 
+      ? (countries.reduce((sum, c) => sum + (c.lifeExpectancy || 0), 0) / 
+      countries.filter(c => c.lifeExpectancy > 0).length).toFixed(1)
 
-        // If none just displays 0
-        : '0',
+      // If none just displays 0
+      : '0',
 
 
-      avgCo2PerCapita: countries.length > 0
-        ? (countries.reduce((sum, c) => sum + (c.co2PerCapita || 0), 0) / 
-        countries.filter(c => c.co2PerCapita > 0).length).toFixed(2)
+    avgCo2PerCapita: countries.length > 0
+      ? (countries.reduce((sum, c) => sum + (c.co2PerCapita || 0), 0) / 
+      countries.filter(c => c.co2PerCapita > 0).length).toFixed(2)
 
-        // If none just displays 0
-        : '0',
+      // If none just displays 0
+      : '0',
 
-      // Gets the total population using .reduce ub tge array if population is undefined just adds 0
-      // Initial value 0
-      totalPopulation: countries.reduce((sum, c) => sum + (c.population || 0), 0),
+    // Gets the total population using .reduce ub tge array if population is undefined just adds 0
+    // Initial value 0
+    totalPopulation: countries.reduce((sum, c) => sum + (c.population || 0), 0),
+    //  Uses .reduce of co2 is null adds 0
+    // Initial value , 2 decimals 
+    totalCo2: countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2)
+  };
 
-      //  Uses .reduce of co2 is null adds 0
-      // Initial value , 2 decimals 
-      totalCo2: countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2)
-    };
-
-    if (loading) {
-      return (
-        <div className="home-page">
-          <div className="loading"> Loading countries data... </div>
-        </div>
-      );
-    };
-
-    if (error) {
-      return (
-        <div className="home-page">
-          <div className="error">
-            <h2>Error</h2>
-            <p>{error}</p>
-          </div>
-        </div>
-      );
-    }
-
+  if (loading) {
     return (
       <div className="home-page">
-        {/* App Description Section */}
-        <div className="hero-section">
-          <h1> HealthEmit: CO2 Emissions vs Global Health </h1>
-          <p className="subtitle">Exploring environmental impacts of CO2 emissions on
-            human health and outcomes worldwide
-          </p>
-        </div>
-
-        {/* Introduction Section */}
-        <section className="intro-section">
-          <h2>About This Visualization</h2>
-          <div className="intro-content">
-            <p>
-              <strong>HealthEmit</strong> is an interactive data visualization platform that
-              explores the relationship between carbon dioxide emossions and global health
-              indicators worldwide. Our goal is to help you understand how environmental factors
-              correlate with health outcomes.
-            </p>
-            <p>
-              This visualization combines CO2 emission data with health metrics for you
-              to explore patterns and possible correlations between global environmental
-              statistics and our health landscape.
-            </p>
-          </div>
-          <div className="how-to-use">
-            <h3>How to Use This App</h3>
-            <ul>
-              <li><strong>Select a Year:</strong> Use the year dropdown to view data from
-              different time periods (2019-2022)</li>
-              <li><strong>Search Countries:</strong> Type in the search box to filter and
-              find specific countries</li>
-              <li><strong>Sort Data:</strong> Click on any column header to sort countries by
-              that metric</li>
-              <li><strong>View Statistics:</strong> Check the global average displayed in the
-              cards below</li>
-              <li><strong>Explore Patterns:</strong> Compare CO2 emissions per capita with 
-              life expectancy across nations</li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Data Attribution Section */}
-        <section className="attribution-section">
-          <h3>Data Sources</h3>
-          <div className="data-sources">
-            <div className="source-card">
-              <h4>CO2 Emissions Data</h4>
-              <p> Our World in Data - CO2 and Greenhouse Gas Emissions Dataset</p>
-              <a
-                href="https://github.com/owid/co2-data"
-                target="_blank"
-                className="source-link"
-              >
-                View Source
-              </a>
-            </div>
-            <div className="source-card">
-              <h4>Global Health Data</h4>
-              <p>World Health Indicators Dataset</p>
-              <a
-                href="https://www.kaggle.com/datasets/bushraqurban
-                /world-health-indicators-dataset"
-                target="_blank"
-                className="source-link"
-              >
-                View Source
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Global Stats */}
-        <section className="stats-section">
-          <h2>Global Overview ({year})</h2>
-          <div className="stats-grid">
-            <div className="stat-card"> 
-              <div className="stat-label">Global Average Life Expectancy</div>
-              <div className="stat-value">{globalStats.avgLifeExpectancy} years</div>
-            </div>
-          </div>
-        </section>
+        <div className="loading"> Loading countries data... </div>
       </div>
     );
   };
+
+  if (error) {
+    return (
+      <div className="home-page">
+        <div className="error">
+          <h2>Error</h2>
+          <p>{error}</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="home-page">
+      {/* App Description Section */}
+      <div className="hero-section">
+        <h1> HealthEmit: CO2 Emissions vs Global Health </h1>
+        <p className="subtitle">Exploring environmental impacts of CO2 emissions on
+          human health and outcomes worldwide
+        </p>
+      </div>
+
+      {/* Introduction Section */}
+      <section className="intro-section">
+        <h2>About This Visualization</h2>
+        <div className="intro-content">
+          <p>
+            <strong>HealthEmit</strong> is an interactive data visualization platform that
+            explores the relationship between carbon dioxide emossions and global health
+            indicators worldwide. Our goal is to help you understand how environmental factors
+            correlate with health outcomes.
+          </p>
+          <p>
+            This visualization combines CO2 emission data with health metrics for you
+            to explore patterns and possible correlations between global environmental
+            statistics and our health landscape.
+          </p>
+        </div>
+        <div className="how-to-use">
+          <h3>How to Use This App</h3>
+          <ul>
+            <li><strong>Select a Year:</strong> Use the year dropdown to view data from
+            different time periods (2019-2022)</li>
+            <li><strong>Search Countries:</strong> Type in the search box to filter and
+            find specific countries</li>
+            <li><strong>Sort Data:</strong> Click on any column header to sort countries by
+            that metric</li>
+            <li><strong>View Statistics:</strong> Check the global average displayed in the
+            cards below</li>
+            <li><strong>Explore Patterns:</strong> Compare CO2 emissions per capita with 
+            life expectancy across nations</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Data Attribution Section */}
+      <section className="attribution-section">
+        <h3>Data Sources</h3>
+        <div className="data-sources">
+          <div className="source-card">
+            <h4>CO2 Emissions Data</h4>
+            <p> Our World in Data - CO2 and Greenhouse Gas Emissions Dataset</p>
+            <a
+              href="https://github.com/owid/co2-data"
+              target="_blank"
+              className="source-link"
+            >
+              View Source
+            </a>
+          </div>
+          <div className="source-card">
+            <h4>Global Health Data</h4>
+            <p>World Health Indicators Dataset</p>
+            <a
+              href="https://www.kaggle.com/datasets/bushraqurban
+              /world-health-indicators-dataset"
+              target="_blank"
+              className="source-link"
+            >
+              View Source
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Global Stats */}
+      <section className="stats-section">
+        <h2>Global Overview ({year})</h2>
+        <div className="stats-grid">
+
+          <div className="stat-card"> 
+            <div className="stat-label">Global Average Life Expectancy</div>
+            <div className="stat-value">{globalStats.avgLifeExpectancy} years</div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-label">Global Avg CO2 per Capita</div>
+            <div className="stat-value">{globalStats.avgCo2PerCapita} tons</div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-label">Total Global Population</div>
+            <div className="stat-value">{globalStats.totalPopulation}</div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-label">Total Global CO2</div>
+            <div className="stat-value">{globalStats.totalCo2} Mt</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Data Explorer Section */}
+        
+      <section>
+
+      </section>
+    </div>
+  );
 }
+
 
 export default HomePage;
