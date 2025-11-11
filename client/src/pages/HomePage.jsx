@@ -497,6 +497,7 @@ function HomePage() {
           </table>
         </div>
       </section>
+      
       {/* Footer */}
       <footer className="footer">
         <div className="footer-content">
