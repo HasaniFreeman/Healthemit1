@@ -85,6 +85,27 @@ function HomePage() {
     fetchCountries();
   }, [year, debouncedSearch, sortConfig]);
 
+  // Fetch statistics whenever year changes
+  useEffect(() => {
+    fetchStatistics();
+  }, [year]);
+
+
+  // Define an async function fetchStatistics when year changes
+  const fetchStatistics = async() => {
+    try {
+      const response = await fetch (`/api/couuntries/stats?year={year}`);
+      const result = await response.json();
+
+      if (result.success) {
+        setGlobalStats(result.data);
+      }
+    } catch (error) {
+      console.error('Error fetcjomg statistics: ', error);
+    }
+  };
+
+
   const fetchCountries = async() => {
     try {
       // Year changes, start loading the data
