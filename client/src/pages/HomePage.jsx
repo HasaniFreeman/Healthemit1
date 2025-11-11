@@ -184,6 +184,14 @@ function HomePage() {
     totalCo2: countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2)
   };
 
+
+  // Quick Callback function to get sort indicator of whether to show sort by asc or desc 
+  // Defined by AI 
+  const getSortIndicator = (key) => {
+    if (sortConfig.key !== key) return ' ↕';
+    return sortConfig.direction === 'asc' ? '↑' : ' ↓';
+  };
+
   if (loading) {
     return (
       <div className="home-page">
@@ -332,8 +340,40 @@ function HomePage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-
           
+          <div className="results-count">
+            Showing {processedCountries.length} of {countries.length} countries
+          </div>
+          
+          <div>
+            <table className="table-wrapper">
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort('country')} className="sortable">
+                    Country{getSortIndicator('country')}
+                  </th>
+
+                  <th onClick={() => handleSort('population')} className="sortable">
+                  Population{getSortIndicator('population')}
+                  </th>
+
+                  <th onClick={() => handleSort('co2')} className="sortable">
+                  Total CO2 (Mt){getSortIndicator('co2')}
+                  </th>
+
+                  <th onClick={() => handleSort('co2PerCapita')} className="sortable">
+                  CO2 per Capita (t){getSortIndicator('co2PerCapita')}
+                  </th>
+
+                  <th onClick={() => handleSort('lifeExpectancy')} className="sortable">
+                  Life Expectancy{getSortIndicator('lifeExpectancy')}
+                  </th>
+                </tr>
+              </thead>
+            </table>
+          </div>
+
+
         </div>
       </section>
     </div>
