@@ -7,34 +7,59 @@ const router = express.Router();
 
 
 /**
- * GET /api/countries?year=2022
- * Returns a list of all countries for a specified year
+ * GET /api/countries/stats?year=2022
+ * Returns global statistics for a specificed year
  * Query params: year, defaults to 2022
  */
-router.get('/', async (req, res) => {
+router.get('/stats', async (req, res) => {
   try {
     const year = parseInt(req.query.year) || 2022;
     
+    // Our seed when parsing returns World and North America which aren't countries 
+    // $nin removes them, stands for not in [values]
+    // Reference: https://www.mongodb.com/docs/manual/reference/operator/query/nin
     const countries = await db.collection.find(
-      { year: year },
+      { year: year,
+        country: {
+          $nin: ['World', 'North America']
+        }
+      },
       { 
         projection: { 
-          _id: 0,  
-          country: 1,
-          year: 1,
           population: 1,
           co2: 1,
           co2PerCapita: 1,
-          lifeExpectancy: 1,
-          healthExpend: 1,
+          lifeExpectancy: 1
         } 
       }
     ).toArray();
 
+    // Calculate global average statistics for a given year
+    const validLifeExp = countries.filter(c => c.lifeExpectancy > 0);
+    const validCo2PerCapita = countries.filter(c => c.co2PerCapita > 0);
+    
+    const avgLifeExpectancy = validLifeExp.length > 0
+      ? (validLifeExp.reduce((sum, c) => sum + c.lifeExpectancy, 0) / 
+      validLifeExp.length).toFixed(1)
+      : '0';
+    
+    const avgCo2PerCapita = validCo2PerCapita.length > 0
+      ? (validCo2PerCapita.reduce((sum, c) => sum + c.co2PerCapita, 0) / 
+      validCo2PerCapita.length).toFixed(2)
+      : '0';
+    
+    const totalPopulation = countries.reduce((sum, c) => sum + (c.population || 0), 0);
+    const totalCo2 = countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2);
+
     res.json({
       success: true,
-      count: countries.length,
-      data: countries
+      year: year,
+      data: {
+        avgLifeExpectancy,
+        avgCo2PerCapita,
+        totalPopulation,
+        totalCo2
+      }
     });
 
   } catch (error) {
@@ -46,6 +71,10 @@ router.get('/', async (req, res) => {
     });
   }
 });
+
+
+
+
 
 /**
  * GET /api/countries/:country?startYear=2000&endYear=2022
