@@ -256,5 +256,23 @@ router.get('/:country/:year', async (req, res, next) => {
     next(error);
   }
 });
+router.get('/years', async (req, res, next) => {
+  try {
+    const years = await db.collection.distinct('year');
+
+    const numericYears = years.map(year => Number(year));
+    const filteredYears = numericYears.filter(year => Number.isFinite(year));
+    const sortedYears = filteredYears.sort((a, b) => a - b);
+
+    res.json({
+      success: true,
+      count: sortedYears.length,
+      data: sortedYears
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 
 export default router; 
