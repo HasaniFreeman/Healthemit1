@@ -1,5 +1,3 @@
-import PropTypes from 'prop-types';
-
 function SearchBar({ searchTerm, onSearchChange }) {
   return (
     <div className="filter-group">
@@ -14,10 +12,5 @@ function SearchBar({ searchTerm, onSearchChange }) {
     </div>
   );
 }
-
-SearchBar.propTypes = {
-  searchTerm: PropTypes.string.isRequired,
-  onSearchChange: PropTypes.func.isRequired
-};
 
 export default SearchBar;

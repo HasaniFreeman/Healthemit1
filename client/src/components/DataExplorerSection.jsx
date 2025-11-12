@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import YearSelector from './YearSelector';
 import SearchBar from './SearchBar';
 import CountriesTable from './CountriesTable';
@@ -42,19 +41,5 @@ function DataExplorerSection({
     </section>
   );
 }
-
-DataExplorerSection.propTypes = {
-  year: PropTypes.number.isRequired,
-  countries: PropTypes.array.isRequired,
-  totalCount: PropTypes.number.isRequired,
-  searchTerm: PropTypes.string.isRequired,
-  sortConfig: PropTypes.shape({
-    key: PropTypes.string,
-    direction: PropTypes.string
-  }).isRequired,
-  onYearChange: PropTypes.func.isRequired,
-  onSearchChange: PropTypes.func.isRequired,
-  onSort: PropTypes.func.isRequired
-};
 
 export default DataExplorerSection;
