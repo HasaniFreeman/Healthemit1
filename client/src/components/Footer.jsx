@@ -1,3 +1,17 @@
+/**
+ * Footer Component
+ * 
+ * Displays the footer with project title, team member names, and project description.
+ * This is a static presentational component with no props or state.
+ * 
+ * @component
+ * @returns {JSX.Element} Footer with project information and credits
+ * 
+ * @example
+ * return (
+ *   <Footer />
+ * )
+ */
 function Footer() {
   return (
     <footer className="footer">

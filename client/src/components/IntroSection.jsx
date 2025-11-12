@@ -1,3 +1,17 @@
+/**
+ * IntroSection Component
+ * 
+ * Displays the "About This Visualization" section with introductory content
+ * and instructions on how to use the application.
+ * 
+ * @component
+ * @returns {JSX.Element} Introduction section with app description and usage instructions
+ * 
+ * @example
+ * return (
+ *   <IntroSection />
+ * )
+ */
 function IntroSection() {
   return (
     <section className="intro-section">

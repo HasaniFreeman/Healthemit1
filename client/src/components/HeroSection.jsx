@@ -1,3 +1,17 @@
+/**
+ * HeroSection Component
+ * 
+ * Displays the main title and subtitle banner at the top of the page.
+ * This is a static presentational component with no state or props.
+ * 
+ * @component
+ * @returns {JSX.Element} Hero section with title and subtitle
+ * 
+ * @example
+ * return (
+ *   <HeroSection />
+ * )
+ */
 function HeroSection() {
   return (
     <div className="hero-section">

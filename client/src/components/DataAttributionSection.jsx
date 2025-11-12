@@ -1,3 +1,18 @@
+/**
+ * DataAttributionSection Component
+ * 
+ * Displays data source attribution with links to the original datasets.
+ * Shows CO2 emissions data from Our World in Data and health data from Kaggle.
+ * This is a static component with no props or state.
+ * 
+ * @component
+ * @returns {JSX.Element} Data attribution section with source links
+ * 
+ * @example
+ * return (
+ *   <DataAttributionSection />
+ * )
+ */
 function DataAttributionSection() {
   return (
     <section className="attribution-section">

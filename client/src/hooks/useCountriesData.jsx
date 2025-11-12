@@ -2,7 +2,41 @@ import { useState, useEffect, useCallback } from 'react';
 
 /**
  * Custom hook for managing countries data, filters, and statistics
- * Handles all API calls, state management, and user interactions
+ * 
+ * Handles all API calls for my view, state management, and user interactions for the countries
+ * data visualization. Provides debounced search, sorting, filtering by year, and
+ * fetches both individual country data and global statistics.
+ * 
+ * Features:
+ * - Fetches countries data with filtering and sorting
+ * - Fetches global statistics (averages and totals)
+ * - Debounced search input (300ms delay), doesn't work right now, I know why, to be optimized
+ * in Phase 3
+ * - Year selection (2000-2022)
+ * - Column sorting (ascending/descending)
+ * - Loading and error states
+ * 
+ * @hook
+ * @returns {Object} Countries data and control functions
+ * @returns {Array<Object>} countries - Array of country data objects
+ * @returns {boolean} loading - Loading state indicator
+ * @returns {string|null} error - Error message if fetch fails, null otherwise
+ * @returns {number} year - Currently selected year
+ * @returns {string} searchTerm - Current search input value
+ * @returns {Object} sortConfig - Current sort configuration
+ * @returns {string} sortConfig.key - Column being sorted (e.g., 'population', 'co2')
+ * @returns {string} sortConfig.direction - Sort direction ('asc' or 'desc')
+ * @returns {Object} globalStats - Global statistics object
+ * @returns {string} globalStats.avgLifeExpectancy - Average life expectancy
+ * @returns {string} globalStats.avgCo2PerCapita - Average CO2 per capita
+ * @returns {number} globalStats.totalPopulation - Total global population
+ * @returns {string} globalStats.totalCo2 - Total CO2 emissions
+ * @returns {number} totalCount - Total number of countries (before filtering)
+ * @returns {Function} handleSort - Function to handle column sort: (columnKey: string) => void
+ * @returns {Function} handleYearChange - Function to 
+ * handle year change: (year: number|string) => void
+ * @returns {Function} handleSearchChange - Function to handle search input: (term: string) => void
+ * 
  */
 export function useCountriesData() {
   // State

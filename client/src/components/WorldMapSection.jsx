@@ -12,7 +12,18 @@ const customIcon = new Icon({
   popupAnchor: [0, -38]
 });
 
-// Component to update map view when data changes
+
+/**
+ * MapUpdater Component
+ * 
+ * Helper component that updates the Leaflet map view when countries data changes.
+ * Must be used inside a MapContainer component.
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {Array} props.countries - Array of countries with coordinate data
+ * @returns {null} This component doesn't render anything visible
+ */
 function MapUpdater({ countries }) {
   const map = useMap();
   
@@ -25,6 +36,39 @@ function MapUpdater({ countries }) {
   return null;
 }
 
+/**
+ * WorldMapSection Component
+ * 
+ * Displays an interactive world map with markers for each country showing
+ * population, CO2 emissions, and health data. Clicking a marker shows
+ * detailed statistics in a popup.
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {number} props.year - The selected year for displayed data
+ * @param {Array<Object>} props.countries - Array of country data objects
+ * @param {string} props.countries[].country - Country name
+ * @param {number} props.countries[].population - Country population
+ * @param {number} props.countries[].co2 - Total CO2 emissions in megatons
+ * @param {number} props.countries[].co2PerCapita - CO2 per capita in tons
+ * @param {number} props.countries[].lifeExpectancy - Average life expectancy
+ * @returns {JSX.Element} Interactive world map section with country markers
+ * 
+ * @example
+ * const countries = [
+ *   {
+ *     country: "Canada",
+ *     population: 38000000,
+ *     co2: 550.3,
+ *     co2PerCapita: 14.2,
+ *     lifeExpectancy: 82.9
+ *   }
+ * ];
+ * 
+ * return (
+ *   <WorldMapSection year={2022} countries={countries} />
+ * )
+ */
 function WorldMapSection({ year, countries }) {
   // Filter countries that have coordinates
   const countriesWithCoords = countries.filter(country => 
