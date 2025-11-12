@@ -1,4 +1,6 @@
 function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
+  
+  
   const getSortIndicator = (key) => {
     if (sortConfig.key !== key) return ' ↕';
     return sortConfig.direction === 'asc' ? ' ↑' : ' ↓';
