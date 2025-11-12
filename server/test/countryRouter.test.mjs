@@ -5,7 +5,7 @@ const expect = chai.expect;
 import { db } from '../db/db.mjs';
 import app from '../server.mjs';
 
-describe('GET api/countries/names',() => {
+describe('GET api/countries/names', () => {
   let mockCollection;
   
   beforeEach(() => {
