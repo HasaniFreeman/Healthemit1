@@ -15,13 +15,14 @@ export default function CountryProfile() {
 
   const fetchCountries = async () => {
     try {
-      const response = await fetch('/api/countries');
+      const response = await fetch('/api/countries/names');
       if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
       }
 
       const body = await response.json();
-      setCountries(Array.isArray(body.data) ? body.data : []);
+      const countryData = Array.isArray(body.data) ? body.data : Array.isArray(body) ? body.map(name => ({ country: name })) : [];
+      setCountries(countryData);
     } catch (err) {
       setError(err.message || 'Failed to load countries.');
     }
@@ -104,7 +105,7 @@ export default function CountryProfile() {
           >
             <option value="">Select a country</option>
             {countryOptions.map(optionName => (
-              <option key={optionName} value={optionName}>
+              <option key={`${optionName}`} value={optionName}>
                 {optionName}
               </option>
             ))}

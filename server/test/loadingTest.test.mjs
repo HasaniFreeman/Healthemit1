@@ -68,7 +68,11 @@ describe('seed.mjs helper functions test', () => {
 });
 
 describe('test for seed method and verifying load', () => {
-  let connectStub, collectionStub, createManyStub, closeStub;
+  let connectStub;
+  let collectionStub;
+  let createManyStub;
+  let closeStub;
+  
   const mockdbName = 'web2025';
   const mockUrl = 'abc';
   const mockCollection = 'countries_stats';
