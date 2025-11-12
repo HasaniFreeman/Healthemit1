@@ -168,9 +168,6 @@ router.get('/', async (req, res) => {
 });
 
 
-
-
-
 /**
  * GET /api/countries/:country?startYear=2000&endYear=2022
  * Returns time series data for a country over a range of years
