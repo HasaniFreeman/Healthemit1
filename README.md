@@ -49,8 +49,13 @@ Sinon - Test mocking and stubbing
 Client/src folder with: 
 
 pages/HomePage.jsx 
+pages/CountryProfile.jsx 
+pages/TrendCard.jsx
+pages/SnapshotCard.jsx
 
-components/(our components)
+
+components/
+
 
 hooks/useCountriesData.js (State management hook)
 
@@ -116,3 +121,4 @@ Our World in Data for CO₂ emissions dataset
 Kaggle community for health indicators dataset
 OpenStreetMap contributors for map tiles
 React Leaflet community for mapping components
+Plotly.js and react-plotly.js community for interactive charting components
