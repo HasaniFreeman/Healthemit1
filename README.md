@@ -6,7 +6,11 @@ HealthEmit combines CO2 emissions data from Our Wourld in Data with global healt
 
 Current Features: (Please add your features Hasani, and Radin): 
 
--Data visualization: Interactive World Map (Byron): Leaflet-vased map displaying country markers with population, CO2 emissions, and life expectancy data 
+-Data visualization: 
+    Interactive World Map (Byron): Leaflet-vased map displaying country markers with population, CO2 emissions, and life expectancy data 
+
+    Comparison Graph (Radin): Comparison of a country's c02 emission against it's citizens life expectancy in one year(double y-axis column graph)
+    or a range of years (double y-axis line graph)
 
 -Global Statistics Dashboard (Byron): Calculated Averages and totals for life expectancy, CO2 per capita, population and total emissions
 
@@ -30,6 +34,7 @@ React Leaflet - Interactive map visualization
 Custom Hooks - useCountriesData for centralized state management
 Debounced Search - Optimized API calls with 300ms delay
 CSS Modules - Scoped component styling
+ApexChart - Comparison charts
 
 
 Backend
