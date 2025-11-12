@@ -50,12 +50,20 @@ export default function TrendCard({
         layout={{
           margin: { t: 10, r: 20, b: 50, l: 60 },
           xaxis: {
-            title: 'Year',
+            title: {
+              text: 'Year',
+              font: { color: '#111827', size: 12 }
+            },
             tickformat: 'd',
+            tickfont: { color: '#1f2937', size: 11 },
             zeroline: false
           },
           yaxis: {
-            title: yLabel,
+            title: {
+              text: yLabel,
+              font: { color: '#111827', size: 12 }
+            },
+            tickfont: { color: '#1f2937', size: 11 },
             zeroline: false,
             rangemode: 'tozero'
           },
@@ -86,4 +94,5 @@ export default function TrendCard({
     </article>
   );
 }
+
 
