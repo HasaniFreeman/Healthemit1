@@ -1,5 +1,3 @@
-import PropTypes from 'prop-types';
-
 function GlobalStatsSection({ year, globalStats }) {
   return (
     <section className="stats-section">
@@ -30,15 +28,5 @@ function GlobalStatsSection({ year, globalStats }) {
     </section>
   );
 }
-
-GlobalStatsSection.propTypes = {
-  year: PropTypes.number.isRequired,
-  globalStats: PropTypes.shape({
-    avgLifeExpectancy: PropTypes.string,
-    avgCo2PerCapita: PropTypes.string,
-    totalPopulation: PropTypes.number,
-    totalCo2: PropTypes.string
-  }).isRequired
-};
 
 export default GlobalStatsSection;
