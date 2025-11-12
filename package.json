@@ -22,7 +22,9 @@
   "dependencies": {
     "dotenv": "^17.2.3",
     "mongodb": "^6.20.0",
-    "recharts": "^3.4.1"
+    "recharts": "^3.4.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "chai": "^6.2.0",
