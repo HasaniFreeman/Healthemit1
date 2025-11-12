@@ -35,10 +35,12 @@ router.get('/stats', async (req, res) => {
     const validCo2PerCapita = countries.filter((c) => c.co2PerCapita && c.co2PerCapita > 0);
 
     const avgLifeExpectancy = validLifeExp.length > 0
+      // eslint-disable-next-line max-len
       ? (validLifeExp.reduce((sum, c) => sum + c.lifeExpectancy, 0) / validLifeExp.length).toFixed(1)
       : '0';
 
     const avgCo2PerCapita = validCo2PerCapita.length > 0
+      // eslint-disable-next-line max-len
       ? (validCo2PerCapita.reduce((sum, c) => sum + c.co2PerCapita, 0) / validCo2PerCapita.length).toFixed(2)
       : '0';
 

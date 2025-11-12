@@ -21,6 +21,7 @@ export default function CountryProfile() {
       }
 
       const body = await response.json();
+      // eslint-disable-next-line max-len
       const countryData = Array.isArray(body.data) ? body.data : Array.isArray(body) ? body.map(name => ({ country: name })) : [];
       setCountries(countryData);
     } catch (err) {
