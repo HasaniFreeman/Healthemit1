@@ -2,6 +2,7 @@ import YearSelector from './YearSelector';
 import SearchBar from './SearchBar';
 import CountriesTable from './CountriesTable';
 
+<<<<<<< HEAD
 
 /**
  * DataExplorerSection Component
@@ -38,6 +39,8 @@ import CountriesTable from './CountriesTable';
  *   />
  * )
  */
+=======
+>>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function DataExplorerSection({
   year,
   countries,

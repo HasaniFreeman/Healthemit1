@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**
  * DataAttributionSection Component
  * 
@@ -13,6 +14,8 @@
  *   <DataAttributionSection />
  * )
  */
+=======
+>>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function DataAttributionSection() {
   return (
     <section className="attribution-section">
