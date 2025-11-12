@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * CountriesTable Component
  * 
@@ -37,8 +36,6 @@
  *   />
  * )
  */
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
   
   

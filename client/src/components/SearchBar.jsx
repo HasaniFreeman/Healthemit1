@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * SearchBar Component
  * 
@@ -20,8 +19,6 @@
  *   />
  * )
  */
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function SearchBar({ searchTerm, onSearchChange }) {
   return (
     <div className="filter-group">

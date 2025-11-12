@@ -12,7 +12,6 @@ const customIcon = new Icon({
   popupAnchor: [0, -38]
 });
 
-<<<<<<< HEAD
 
 /**
  * MapUpdater Component
@@ -25,9 +24,6 @@ const customIcon = new Icon({
  * @param {Array} props.countries - Array of countries with coordinate data
  * @returns {null} This component doesn't render anything visible
  */
-=======
-// Component to update map view when data changes
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function MapUpdater({ countries }) {
   const map = useMap();
   
@@ -40,7 +36,6 @@ function MapUpdater({ countries }) {
   return null;
 }
 
-<<<<<<< HEAD
 /**
  * WorldMapSection Component
  * 
@@ -74,8 +69,6 @@ function MapUpdater({ countries }) {
  *   <WorldMapSection year={2022} countries={countries} />
  * )
  */
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function WorldMapSection({ year, countries }) {
   // Filter countries that have coordinates
   const countriesWithCoords = countries.filter(country => 

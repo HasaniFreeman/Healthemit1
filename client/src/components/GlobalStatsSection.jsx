@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * GlobalStatsSection Component
  * 
@@ -29,8 +28,6 @@
  * )
  */
 
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function GlobalStatsSection({ year, globalStats }) {
   return (
     <section className="stats-section">

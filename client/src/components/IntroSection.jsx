@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * IntroSection Component
  * 
@@ -13,8 +12,6 @@
  *   <IntroSection />
  * )
  */
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function IntroSection() {
   return (
     <section className="intro-section">

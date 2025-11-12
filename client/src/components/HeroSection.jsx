@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * HeroSection Component
  * 
@@ -13,8 +12,6 @@
  *   <HeroSection />
  * )
  */
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function HeroSection() {
   return (
     <div className="hero-section">
