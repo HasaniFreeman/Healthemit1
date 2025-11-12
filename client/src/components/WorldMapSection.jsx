@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import PropTypes from 'prop-types';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Icon } from 'leaflet';
-import markerImage from '../../assets/marker-icon.png';
-import { countryCoordinates } from '../../utils/countryCoordinates';
+import markerImage from '../assets/marker-icon.png';
+import { countryCoordinates } from '../utils/countryCoordinates';
 
 // Custom Marker Icon
 const customIcon = new Icon({
@@ -25,10 +24,6 @@ function MapUpdater({ countries }) {
   
   return null;
 }
-
-MapUpdater.propTypes = {
-  countries: PropTypes.array.isRequired
-};
 
 function WorldMapSection({ year, countries }) {
   // Filter countries that have coordinates
@@ -102,16 +97,5 @@ function WorldMapSection({ year, countries }) {
     </section>
   );
 }
-
-WorldMapSection.propTypes = {
-  year: PropTypes.number.isRequired,
-  countries: PropTypes.arrayOf(PropTypes.shape({
-    country: PropTypes.string,
-    population: PropTypes.number,
-    co2: PropTypes.number,
-    co2PerCapita: PropTypes.number,
-    lifeExpectancy: PropTypes.number
-  })).isRequired
-};
 
 export default WorldMapSection;
