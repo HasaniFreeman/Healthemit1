@@ -1,4 +1,5 @@
 import './HomePage.css';
+import { useState, useEffect } from 'react';
 import { useCountriesData } from '../hooks/useCountriesData';
 import HeroSection from '../components/HeroSection';
 import IntroSection from '../components/IntroSection';
@@ -6,20 +7,17 @@ import DataAttributionSection from '../components/DataAttributionSection';
 import GlobalStatsSection from '../components/GlobalStatsSection';
 import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
-import Footer from '../components/Footer';
-import { useState, useEffect } from 'react';
+import CountryProfile from './CountryProfile.jsx';
 import CountryYearSelector from '../components/CountryYearSelector';
 import ComparisonChart from '../components/ComparisonChart';
+import Footer from '../components/Footer';
+
 /**
  * HomePage Component
  * 
  * Main landing page for the HealthEmit application. Displays CO2 emissions
  * and global health data visualization with interactive filtering, sorting,
  * and searching capabilities.
- * 
- * This component has ZERO state variables - all state management and logic
- * is handled by the useCountriesData custom hook. HomePage is purely
- * presentational, composing various section components.
  * 
  * Features:
  * - Hero banner with app title
@@ -29,25 +27,19 @@ import ComparisonChart from '../components/ComparisonChart';
  * - Interactive world map with country markers
  * - Searchable and sortable country data table
  * - Year selection (2000-2022)
+ * - Country profile view
+ * - Country comparison chart
  * 
  * @component
  * @returns {JSX.Element} Complete home page with all sections
- * 
- * @example
- * // In App.jsx 
- * return (
- *   <HomePage />
- * )
  */
 function HomePage() {
-  // Get all data and handlers from custom hook
   const data = useCountriesData();
   const [selection, setSelection] = useState({
     selectedCountry: '',
     startYear: '',
     endYear: ''
   });
-
   const [chartData, setChartData] = useState([]);
 
   // Fetch data when selection changes
@@ -82,7 +74,6 @@ function HomePage() {
 
     fetchData();
   }, [selection]);
-  // Loading state
   if (data.loading) {
     return (
       <div className="home-page">
@@ -91,7 +82,6 @@ function HomePage() {
     );
   }
 
-  // Error state
   if (data.error) {
     return (
       <div className="home-page">
@@ -103,25 +93,24 @@ function HomePage() {
     );
   }
 
-  // Main content
   return (
     <div className="home-page">
       <HeroSection />
-      
+
       <IntroSection />
-      
+
       <DataAttributionSection />
-      
-      <GlobalStatsSection 
-        year={data.year} 
-        globalStats={data.globalStats} 
+
+      <GlobalStatsSection
+        year={data.year}
+        globalStats={data.globalStats}
       />
-      
-      <WorldMapSection 
-        year={data.year} 
-        countries={data.countries} 
+
+      <WorldMapSection
+        year={data.year}
+        countries={data.countries}
       />
-      
+
       <DataExplorerSection
         year={data.year}
         countries={data.countries}
@@ -132,8 +121,12 @@ function HomePage() {
         onSearchChange={data.handleSearchChange}
         onSort={data.handleSort}
       />
+
+      <CountryProfile />
+
       <CountryYearSelector onSelectionChange={setSelection} />
       <ComparisonChart data={chartData}/>
+
       <Footer />
     </div>
   );

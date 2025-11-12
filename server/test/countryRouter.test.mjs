@@ -194,3 +194,43 @@ describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
     expect(res.body.error).to.equal('Endpoint not found');
   });
 });
+
+describe('GET api/countries/years', () => {
+  let collectionStub;
+
+  beforeEach(() => {
+    collectionStub = sinon.stub(db, 'collection');
+  });
+
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('returns sorted numeric years', async () => {
+    const distinctStub = sinon.stub().resolves([2022, '2020', 'invalid', Infinity]);
+    collectionStub.value({
+      distinct: distinctStub
+    });
+
+    const res = await request(app).get('/api/countries/years');
+
+    expect(distinctStub.calledOnceWithExactly('year')).to.equal(true);
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.count).to.equal(2);
+    expect(res.body.data).to.deep.equal([2020, 2022]);
+  });
+
+  it('returns 500 when distinct throws', async () => {
+    const distinctStub = sinon.stub().rejects(new Error('DB failure'));
+    collectionStub.value({
+      distinct: distinctStub
+    });
+
+    const res = await request(app).get('/api/countries/years');
+
+    expect(res.status).to.equal(500);
+    expect(res.body.success).to.equal(false);
+    expect(res.body.error).to.equal('Internal server error');
+  });
+});
