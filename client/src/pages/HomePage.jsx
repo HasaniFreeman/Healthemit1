@@ -60,6 +60,7 @@ function HomePage() {
   // Refenrece: https://www.developerway.com/posts/debouncing-in-react
   // Note that I'm using manual debouncing
   // Avoid too many API calls
+  // This doesn't work right now, need to debug in Phase 3
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
   // total count of coutnries before filtering 
@@ -78,20 +79,6 @@ function HomePage() {
     // is triggered waits 3 seconds then sets the debounced search using the
     // search term
   }, [searchTerm]);
-
-
-  // Each time the component re-renders it creates a "new" fetchCountries function
-  // Should wrap it in a useCallback function that returns a cached version of the function
-  // that only changes if its dependencies change
-  // Fetches countries when year, search, or sort changes
-  useEffect(() => {
-    fetchCountries();
-  }, [fetchCountries]);
-
-  // Fetch statistics whenever year changes
-  useEffect(() => {
-    fetchStatistics();
-  }, [fetchStatistics]);
 
 
   // Define an async function fetchStatistics when year changes
@@ -165,7 +152,20 @@ function HomePage() {
     }
   }, [year, debouncedSearch, sortConfig.key, sortConfig.direction]);
 
-  
+  // Each time the component re-renders it creates a "new" fetchCountries function
+  // Should wrap it in a useCallback function that returns a cached version of the function
+  // that only changes if its dependencies change
+  // Fetches countries when year, search, or sort changes
+  useEffect(() => {
+    fetchCountries();
+  }, [fetchCountries]);
+
+  // Fetch statistics whenever year changes
+  useEffect(() => {
+    fetchStatistics();
+  }, [fetchStatistics]);
+
+
   // Sorting logic, just updates the state, the server does the actual sorting 
   const handleSort = (key) => {
     // Default direction is ascending for sorting
