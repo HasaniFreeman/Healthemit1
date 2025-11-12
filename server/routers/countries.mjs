@@ -275,4 +275,17 @@ router.get('/years', async (req, res, next) => {
 });
 
 
+router.get('/names', async (req, res, next) => {
+  try {
+    const countries = await db.collection.distinct('country');
+
+    const filteredCountries = countries.filter(country => 
+      country !== 'North America' && country !== 'World'
+    );
+    res.json(filteredCountries);
+  } catch (error) {
+    next(error);
+  }
+});
+
 export default router; 

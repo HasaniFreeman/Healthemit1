@@ -5,6 +5,51 @@ const expect = chai.expect;
 import { db } from '../db/db.mjs';
 import app from '../server.mjs';
 
+describe('GET api/countries/names', () => {
+  let mockCollection;
+  
+  beforeEach(() => {
+    mockCollection = {
+      distinct: sinon.stub()
+    };
+    // Stubs db.collection to return our mock
+    sinon.stub(db, 'collection').value(mockCollection);
+  });
+    
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('returns 200 and list of country names', async () => {
+    mockCollection.distinct.resolves([
+      'Afghanistan',
+      'Canada',
+      'World',
+      'North America',
+      'Algeria'
+    ]);
+
+    const res = await request(app).get('/api/countries/names');
+
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    // Ensure blacklist removed:
+    expect(res.body).to.not.include('World');
+    expect(res.body).to.not.include('North America');
+    // Ensure others present:
+    expect(res.body).to.have.length(3);
+  });
+  it('returns 500 on DB error', async () => {
+    mockCollection.distinct.rejects(new Error('DB down'));
+
+    const res = await request(app).get('/api/countries/names');
+
+    expect(res.status).to.equal(500);
+    expect(res.body.error).to.equal('Internal server error');
+  });
+});
+
+
 describe('GET api/countries/:country/:year ', () => {
   let findStub;
 
