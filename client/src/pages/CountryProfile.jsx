@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import TrendCard from './TrendCard.jsx';
-
+import SnapshotCard from './SnapshotCard.jsx';
+import './CountryProfile.css';
 
 export default function CountryProfile() {
   const [country, setCountry] = useState('');
@@ -10,6 +11,7 @@ export default function CountryProfile() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [countries, setCountries] = useState([]);
+  const [selectedYear, setSelectedYear] = useState('');
 
   const fetchCountries = async () => {
     try {
@@ -85,7 +87,9 @@ export default function CountryProfile() {
   const periodLabel = hasTrendData
     ? `${years[0]} – ${years[years.length - 1]}`
     : undefined;
-
+  const selectedSnapshot = selectedYear
+    ? trends?.find(point => point.year === Number(selectedYear))
+    : null;
   return (
     <main className="country-profile">
       <h1 className="country-profile__title">Country Profile</h1>
@@ -203,6 +207,13 @@ export default function CountryProfile() {
           emptyMessage="Select a country and year range to view health expenditure trends."
         />
       </section>
+      <SnapshotCard
+        years={years}
+        selectedYear={selectedYear}
+        onYearChange={setSelectedYear}
+        snapshot={selectedSnapshot}
+        hasData={hasTrendData}
+      />
     </main>
   );
 }
