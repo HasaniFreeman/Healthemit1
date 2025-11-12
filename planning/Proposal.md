@@ -14,11 +14,80 @@ These datasets allows us to analyze environmental impact vs health outcomes glob
 
 ## API (three endpoints you will create; describe their function and data flow)
 
-1. GET /api/countries - Returns a list of all countries with basic stats (population, latest CO2 Emission, life expectancy etc.). This would be used for selection of country 
+#### 1. `GET /api/countries`
 
-2. GET /api/combined?year=year&region=region - Returns the correlation data between CO2 per capita and health metrics, filtered by year/region. We could use scatterplots to do correlation analysis for that 
+Returns a filtered and sorted list of all countries with comprehensive statistics.
 
-3. GET /api/country-trends/:countryCode - Returns data (2000-2022) for selected country showing CO2 emissions, life expectancy, health expenditure trends. This could be used for a detailed country view
+**Features:**
+- Year filtering (2000-2022)
+- Case-insensitive country search with regex matching
+- Multi-column sorting (ascending/descending)
+- Automatic exclusion of aggregate entries (World, North America)
+- Server-side processing for optimal performance
+
+**Query Parameters:**
+- `year` (optional, default: 2022) - Year to fetch data for
+- `search` (optional) - Country name filter
+- `sortBy` (optional) - Column to sort by (country, population, co2, co2PerCapita, lifeExpectancy)
+- `sortOrder` (optional, default: 'asc') - Sort direction ('asc' or 'desc')
+
+**Response:**
+```json
+{
+  "success": true,
+  "count": 195,
+  "filters": {
+    "year": 2022,
+    "search": "",
+    "sortBy": "population",
+    "sortOrder": "desc"
+  },
+  "data": [
+    {
+      "country": "United States",
+      "year": 2022,
+      "population": 333287557,
+      "co2": 5000.1,
+      "co2PerCapita": 15.0,
+      "lifeExpectancy": 76.4,
+      "healthExpend": 8000
+    }
+  ]
+}
+```
+
+**Use Case:** Powers the main data explorer table, country search, and map markers
+
+#### 2. `GET /api/countries/stats`
+
+Returns aggregated global statistics for a specified year.
+
+**Features:**
+- Calculates global averages (life expectancy, CO2 per capita)
+- Computes totals (population, CO2 emissions)
+- Filters out countries with missing data (lifeExpectancy = 0)
+- Excludes aggregate entries for accurate calculations
+
+**Query Parameters:**
+- `year` (optional, default: 2022) - Year to calculate statistics for
+
+**Response:**
+```json
+{
+  "success": true,
+  "year": 2022,
+  "data": {
+    "avgLifeExpectancy": "72.5",
+    "avgCo2PerCapita": "4.79",
+    "totalPopulation": 7900000000,
+    "totalCo2": "35000.50"
+  }
+}
+```
+
+**Use Case:** Powers the global statistics dashboard cards
+
+
 
 ## Visualizations (what visualizations, main story/message, and insights for users)
 
@@ -48,7 +117,6 @@ Views:
 -Filters: Year slider (2000-2022), region selector, population size 
 -Comparison: We can select multiple countries for side-by-side analysis
 -Metric switching: Toggle between life expectancy, health expenditure, infant mortality 
--Exports (if wanted?): Download charts as PNG, export filtered data as CSV 
 
 
 ## Features and Priorities (must-haves for MVP, extras to cut if behind schedule)

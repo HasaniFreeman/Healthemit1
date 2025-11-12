@@ -111,9 +111,8 @@ Source: Our World in Data - CO2 and Greenhouse Gas Emissions Dataset
 Link: https://github.com/owid/co2-data
 Coverage: Country-level emissions data from 2000-2022
 
-
--Global Health Data
-Source: World Health Indicators Dataset
-Link: https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset
-Coverage: Health metrics including life expectancy, health expenditure, and infant mortality
-
+Acknowledgments:
+Our World in Data for CO₂ emissions dataset
+Kaggle community for health indicators dataset
+OpenStreetMap contributors for map tiles
+React Leaflet community for mapping components
