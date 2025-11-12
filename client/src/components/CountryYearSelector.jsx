@@ -1,4 +1,4 @@
-import './CountryYearSelector.css';
+import '../CountryYearSelector.css';
 import { useState, useEffect } from 'react';
 
 export default function CountryYearSelector({ onSelectionChange }) {

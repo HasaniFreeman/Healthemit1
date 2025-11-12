@@ -7,7 +7,9 @@ import GlobalStatsSection from '../components/GlobalStatsSection';
 import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
 import Footer from '../components/Footer';
-
+import { useState, useEffect } from 'react';
+import CountryYearSelector from '../components/CountryYearSelector';
+import ComparisonChart from '../components/ComparisonChart';
 /**
  * HomePage Component
  * 
@@ -40,7 +42,46 @@ import Footer from '../components/Footer';
 function HomePage() {
   // Get all data and handlers from custom hook
   const data = useCountriesData();
+  const [selection, setSelection] = useState({
+    selectedCountry: '',
+    startYear: '',
+    endYear: ''
+  });
 
+  const [chartData, setChartData] = useState([]);
+
+  // Fetch data when selection changes
+  useEffect(() => {
+    const { selectedCountry, startYear, endYear } = selection;
+
+    if (!selectedCountry || !startYear) return;
+
+    const fetchData = async () => {
+      try {
+        let response;
+        if (!endYear) {
+          // Single year → fetch one document
+          response = await fetch(`/api/countries/${selectedCountry}/${startYear}`);
+          const json = await response.json();
+          if (json.success) {
+            setChartData([json.data]);
+          }
+        } else {
+          // Year range → fetch multiple
+          // eslint-disable-next-line max-len
+          response = await fetch(`/api/countries/${selectedCountry}?startYear=${startYear}&endYear=${endYear}`);
+          const json = await response.json();
+          if (json.success){
+            setChartData(json.data);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    };
+
+    fetchData();
+  }, [selection]);
   // Loading state
   if (data.loading) {
     return (
@@ -91,7 +132,8 @@ function HomePage() {
         onSearchChange={data.handleSearchChange}
         onSort={data.handleSort}
       />
-      
+      <CountryYearSelector onSelectionChange={setSelection} />
+      <ComparisonChart data={chartData}/>
       <Footer />
     </div>
   );
