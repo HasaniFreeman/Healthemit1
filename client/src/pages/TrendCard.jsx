@@ -68,7 +68,9 @@ export default function TrendCard({
             rangemode: 'tozero'
           },
           hovermode: 'x unified',
+          // eslint-disable-next-line camelcase
           paper_bgcolor: 'transparent',
+          // eslint-disable-next-line camelcase
           plot_bgcolor: 'transparent',
           font: { family: 'inherit' },
           height: 320
