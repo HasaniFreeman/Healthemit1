@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * Footer Component
  * 
@@ -13,8 +12,6 @@
  *   <Footer />
  * )
  */
-=======
->>>>>>> 9605ae27eb5905082af7ddac0c583c6fabbe7a3c
 function Footer() {
   return (
     <footer className="footer">
