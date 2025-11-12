@@ -1,5 +1,3 @@
-import PropTypes from 'prop-types';
-
 function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
   const getSortIndicator = (key) => {
     if (sortConfig.key !== key) return ' ↕';
@@ -56,21 +54,5 @@ function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
     </div>
   );
 }
-
-CountriesTable.propTypes = {
-  countries: PropTypes.arrayOf(PropTypes.shape({
-    country: PropTypes.string,
-    population: PropTypes.number,
-    co2: PropTypes.number,
-    co2PerCapita: PropTypes.number,
-    lifeExpectancy: PropTypes.number
-  })).isRequired,
-  searchTerm: PropTypes.string.isRequired,
-  sortConfig: PropTypes.shape({
-    key: PropTypes.string,
-    direction: PropTypes.string
-  }).isRequired,
-  onSort: PropTypes.func.isRequired
-};
 
 export default CountriesTable;
