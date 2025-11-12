@@ -22,7 +22,22 @@ These datasets allows us to analyze environmental impact vs health outcomes glob
 
 4. GET /api/countries/names - Returns a list of all distinct country names (excluding regions like "World" and "North America"). This endpoint is used in the Country Profile view to populate the country selection dropdown, allowing users to choose which country's data to analyze.
 
-5. GET /api/countries/:country?startYear=2000&endYear=2022 - Returns time series data for a specific country over a range of years (2000-2022). The endpoint accepts query parameters for startYear and endYear to filter the data range. Returns CO2 emissions, CO2 per capita, population, life expectancy, and health expenditure data for each year in the specified range. 
+5. GET /api/countries/:country?startYear=2000&endYear=2022 - Returns time series data for a specific country over a range of years (2000-2022). The endpoint accepts query parameters for startYear and endYear to filter the data range. Returns CO2 emissions, CO2 per capita, population, life expectancy, and health expenditure data for each year in the specified range. #### 2. `GET /api/countries/names`
+
+Returns arrya of country names.
+
+
+**Response:**
+```json
+{
+  "success": true,
+  "year": 2022,
+  "data": ["Canada","USA","Russia"]
+}
+```
+
+**Use Case:** Populates country selector
+
 
 ## Visualizations (what visualizations, main story/message, and insights for users)
 
@@ -45,14 +60,16 @@ Below fold: Correlation scatterplot, quick stat cards, country search/selector
 Views:
 -Country profile page with full time series trends 
 -Regional comparison view with bar/line charts 
+-Comparison of a country's c02 emission against it's citizens life expectancy
 
 ## Functionality (what user can do—click, filter, detail views, etc.)
 
 -Map Interaction: Clicking a country leads to a detailed profile, you can hover for quick stats 
 -Filters: Year slider (2000-2022), region selector, population size 
--Comparison: We can select multiple countries for side-by-side analysis
--Metric switching: Toggle between life expectancy, health expenditure, infant mortality 
+-Metric switching: Toggle between life expectancy, health expenditure, infant mortality
 -Exports (if wanted?): Download charts as PNG, export filtered data as CSV 
+-Comparison a country's c02 emission against it's citizens life expectancy in one year(double y-axis column graph)
+  or a range of years (double y-axis line graph)
 
 
 ## Features and Priorities (must-haves for MVP, extras to cut if behind schedule)
@@ -67,19 +84,21 @@ Nice to have:
 -Animated time series
 -Advanced correlation analysis (multiple metrics)
 -Country comparison dashboard (side-by-side)
--Data export functionality 
+-Data export functionality
+-Comparison between countries
 
 Cut if behind: 
 -Regional deep-dive views 
 -Mobile responsiveness optimization 
 -Any advanced statistical analysis features
+-Any nice to haves features
 
 ## Dependencies (which visualization libraries? why chosen? what others considered?)
 
 Primart visualization libraries: D3.js + React 
 -Why?: Provides maximum flexibility for custom maps and correlation visualizations
 -Map Component: React-leflet for world map base layer
--Charts: D3.js for scatterplots, custom correlations 
+-Charts: D3.js for scatterplots, custom correlations , ApexChart for Comparison charts (double y-axis column & line graph).
 
 Alternatives: 
 -Chart.js: For charts but less customizable for complex correlations 
