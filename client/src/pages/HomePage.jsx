@@ -1,15 +1,17 @@
+
+// Homepage was separated into multiple components to faciliate integration
 import { useState, useEffect, useCallback } from 'react';
 import './HomePage.css';
-import HeroSection from './components/HeroSection';
-import IntroSection from './components/IntroSection';
-import DataAttributionSection from './components/DataAttributionSection';
-import GlobalStatsSection from './components/GlobalStatsSection';
-import WorldMapSection from './components/WorldMapSection';
-import DataExplorerSection from './components/DataExplorerSection';
-import Footer from './components/Footer';
+import HeroSection from '../components/HeroSection';
+import IntroSection from '../components/IntroSection';
+import DataAttributionSection from '../components/DataAttributionSection';
+import GlobalStatsSection from '../components/GlobalStatsSection';
+import WorldMapSection from '../components/WorldMapSection';
+import DataExplorerSection from '../components/DataExplorerSection';
+import Footer from '../components/Footer';
 
 function HomePage() {
-  
+
   // States
   const [countries, setCountries] = useState([]);
   const [loading, setLoading] = useState(true);
