@@ -9,8 +9,33 @@ import DataExplorerSection from '../components/DataExplorerSection';
 import Footer from '../components/Footer';
 
 /**
- * HomePage zero state variables
- * All state and logic is handled by the useCountriesData custom hook
+ * HomePage Component
+ * 
+ * Main landing page for the HealthEmit application. Displays CO2 emissions
+ * and global health data visualization with interactive filtering, sorting,
+ * and searching capabilities.
+ * 
+ * This component has ZERO state variables - all state management and logic
+ * is handled by the useCountriesData custom hook. HomePage is purely
+ * presentational, composing various section components.
+ * 
+ * Features:
+ * - Hero banner with app title
+ * - Introduction and usage instructions
+ * - Data source attribution
+ * - Global statistics overview
+ * - Interactive world map with country markers
+ * - Searchable and sortable country data table
+ * - Year selection (2000-2022)
+ * 
+ * @component
+ * @returns {JSX.Element} Complete home page with all sections
+ * 
+ * @example
+ * // In App.jsx 
+ * return (
+ *   <HomePage />
+ * )
  */
 function HomePage() {
   // Get all data and handlers from custom hook
