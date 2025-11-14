@@ -5,6 +5,7 @@ import swaggerUi from 'swagger-ui-express';
 // Routers
 import countriesRouter from './routers/countries.mjs';
 
+
 const swaggerDefinition = {
   openapi: '3.0.0',
   info: {
@@ -16,11 +17,10 @@ const swaggerDefinition = {
 const options = {
   swaggerDefinition,
   // Paths to files containing OpenAPI definitions
-  apis: ['./routers/*.mjs'],
+  apis: ['./server/routers/countries.mjs'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
-
 
 // Initializes the express app 
 const app = express();

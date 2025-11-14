@@ -5,9 +5,71 @@ const router = express.Router();
 const EXCLUDED_REGIONS = ['World', 'North America'];
 
 /**
- * GET /api/countries/stats?year=2022
- * Returns global statistics for a specified year
- * Query params: year, defaults to 2022
+ * @swagger
+ * /api/countries/stats:
+ *   get:
+ *     summary: Get global statistics for a specified year
+ *     description: Returns aggregated statistics including average 
+ *       life expectancy, average CO2 per capita, total population, 
+ *       and total CO2 emissions for all countries (excluding World and North America aggregates)
+ *     tags:
+ *       - Statistics
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: integer
+ *           default: 2022
+ *         description: Year to fetch statistics for (defaults to 2022)
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved global statistics
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 year:
+ *                   type: integer
+ *                   example: 2022
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     avgLifeExpectancy:
+ *                       type: string
+ *                       description: Average life expectancy in years (1 decimal)
+ *                       example: "72.5"
+ *                     avgCo2PerCapita:
+ *                       type: string
+ *                       description: Average CO2 per capita in tons (2 decimals)
+ *                       example: "4.79"
+ *                     totalPopulation:
+ *                       type: number
+ *                       description: Total global population
+ *                       example: 7900000000
+ *                     totalCo2:
+ *                       type: string
+ *                       description: Total CO2 emissions in megatons (2 decimals)
+ *                       example: "35000.50"
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Failed to fetch global statistics for a given year"
+ *                 message:
+ *                   type: string
+ *                   example: "Database connection error"
  */
 router.get('/stats', async (req, res) => {
   try {
@@ -68,8 +130,114 @@ router.get('/stats', async (req, res) => {
 });
 
 /**
- * GET /api/countries?year=2022&search=&sortBy=&sortOrder=asc
- * Returns a filtered and sorted list of countries
+ * @swagger
+ * /api/countries:
+ *   get:
+ *     summary: Get filtered and sorted list of countries
+ *     description: Returns a list of countries with filtering by year 
+ *       and search term, and sorting capabilities. Excludes World and North America aggregates.
+ *     tags:
+ *       - Countries
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: integer
+ *           default: 2022
+ *         description: Year to fetch data for (defaults to 2022)
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         description: Country name filter (case-insensitive partial match)
+ *       - in: query
+ *         name: sortBy
+ *         schema:
+ *           type: string
+ *           enum: [country, population, co2, co2PerCapita, lifeExpectancy]
+ *         description: Field to sort by
+ *       - in: query
+ *         name: sortOrder
+ *         schema:
+ *           type: string
+ *           enum: [asc, desc]
+ *           default: asc
+ *         description: Sort order (asc or desc, defaults to asc)
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved countries list
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 count:
+ *                   type: integer
+ *                   description: Number of countries returned
+ *                   example: 195
+ *                 filters:
+ *                   type: object
+ *                   properties:
+ *                     year:
+ *                       type: integer
+ *                       example: 2022
+ *                     search:
+ *                       type: string
+ *                       example: "united"
+ *                     sortBy:
+ *                       type: string
+ *                       example: "population"
+ *                     sortOrder:
+ *                       type: string
+ *                       example: "desc"
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       country:
+ *                         type: string
+ *                         example: "United States"
+ *                       year:
+ *                         type: integer
+ *                         example: 2022
+ *                       population:
+ *                         type: number
+ *                         example: 333287557
+ *                       co2:
+ *                         type: number
+ *                         description: Total CO2 emissions in megatons
+ *                         example: 5000.1
+ *                       co2PerCapita:
+ *                         type: number
+ *                         description: CO2 per capita in tons
+ *                         example: 15.0
+ *                       lifeExpectancy:
+ *                         type: number
+ *                         description: Average life expectancy in years
+ *                         example: 76.4
+ *                       healthExpend:
+ *                         type: number
+ *                         description: Health expenditure
+ *                         example: 8000
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Failed to fetch countries data"
+ *                 message:
+ *                   type: string
  */
 router.get('/', async (req, res) => {
   try {
@@ -149,6 +317,39 @@ router.get('/', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/countries/years:
+ *   get:
+ *     summary: Get all available years in the dataset
+ *     description: Returns a sorted list of all distinct years available in the database
+ *     tags:
+ *       - Metadata
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved years list
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 count:
+ *                   type: integer
+ *                   description: Number of years available
+ *                   example: 23
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: integer
+ *                   example: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 
+ *                     2008, 2009, 2010, 2011, 2012, 2013, 2014, 
+ *                     2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022]
+ *       500:
+ *         description: Server error
+ */
 router.get('/years', async (req, res, next) => {
   try {
     const years = await db.collection.distinct('year');
@@ -169,6 +370,28 @@ router.get('/years', async (req, res, next) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/countries/names:
+ *   get:
+ *     summary: Get all country names
+ *     description: Returns a list of all distinct country 
+ *       names in the database (excludes World and North America aggregates)
+ *     tags:
+ *       - Metadata
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved country names
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: string
+ *               example: ["Afghanistan", "Albania", "Algeria", "Andorra", "Angola"]
+ *       500:
+ *         description: Server error
+ */
 router.get('/names', async (req, res, next) => {
   try {
     const countries = await db.collection.distinct('country');
@@ -184,8 +407,102 @@ router.get('/names', async (req, res, next) => {
 });
 
 /**
- * GET /api/countries/:country?startYear=2000&endYear=2022
- * Returns time series data for a country over a range of years
+ * @swagger
+ * /api/countries/{country}:
+ *   get:
+ *     summary: Get time series data for a specific country
+ *     description: Returns historical data for a country over 
+ *       a specified year range (requires both startYear and endYear query parameters)
+ *     tags:
+ *       - Country Details
+ *     parameters:
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Country name (case-sensitive)
+ *         example: "Canada"
+ *       - in: query
+ *         name: startYear
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: Start year of the range
+ *         example: 2000
+ *       - in: query
+ *         name: endYear
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: End year of the range
+ *         example: 2022
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved time series data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 country:
+ *                   type: string
+ *                   example: "Canada"
+ *                 period:
+ *                   type: string
+ *                   example: "2000-2022"
+ *                 count:
+ *                   type: integer
+ *                   description: Number of data points returned
+ *                   example: 23
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       country:
+ *                         type: string
+ *                         example: "Canada"
+ *                       year:
+ *                         type: integer
+ *                         example: 2000
+ *                       co2:
+ *                         type: number
+ *                         description: Total CO2 emissions in megatons
+ *                         example: 550.3
+ *                       co2PerCapita:
+ *                         type: number
+ *                         description: CO2 per capita in tons
+ *                         example: 14.2
+ *                       lifeExpectancy:
+ *                         type: number
+ *                         description: Average life expectancy in years
+ *                         example: 79.2
+ *                       population:
+ *                         type: number
+ *                         example: 30685730
+ *                       healthExpend:
+ *                         type: number
+ *                         description: Health expenditure
+ *                         example: 3000
+ *       404:
+ *         description: No data found for specified country and year range
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "No data found for the specified country and year range"
+ *       500:
+ *         description: Server error
  */
 router.get('/:country', async (req, res, next) => {
   try {
@@ -234,6 +551,77 @@ router.get('/:country', async (req, res, next) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/countries/{country}/{year}:
+ *   get:
+ *     summary: Get data for a specific country and year
+ *     description: Returns detailed data for a single country in a specific year
+ *     tags:
+ *       - Country Details
+ *     parameters:
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Country name (case-sensitive)
+ *         example: "Canada"
+ *       - in: path
+ *         name: year
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: Year to fetch data for
+ *         example: 2022
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved country data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     country:
+ *                       type: string
+ *                       example: "Canada"
+ *                     year:
+ *                       type: integer
+ *                       example: 2022
+ *                     co2:
+ *                       type: number
+ *                       description: Total CO2 emissions in megatons
+ *                       example: 550.3
+ *                     lifeExpectancy:
+ *                       type: number
+ *                       description: Average life expectancy in years
+ *                       example: 82.9
+ *                     healthExpend:
+ *                       type: number
+ *                       description: Health expenditure
+ *                       example: 5000
+ *       404:
+ *         description: Data not found for specified country and year
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Data not found for specified country and year"
+ *       500:
+ *         description: Server error
+ */
 router.get('/:country/:year', async (req, res, next) => {
   try {
     const country = req.params.country;
@@ -263,4 +651,4 @@ router.get('/:country/:year', async (req, res, next) => {
   }
 });
 
-export default router; 
+export default router;
