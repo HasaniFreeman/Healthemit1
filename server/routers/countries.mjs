@@ -234,6 +234,44 @@ router.get('/:country', async (req, res, next) => {
   }
 });
 
+router.get('/:country/:year/totals', async (req, res, next) => {
+  try {
+    const country = req.params.country;
+    const year = Number(req.params.year);
+    if (isNaN(year)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid year'
+      });
+    }
+    const countryData = await db.collection.find(
+      {
+        country: country,
+        year: year,
+      },
+      {
+        projection: {
+          co2: 1,
+          population: 1,
+        }
+      }
+    ).toArray();
+    if (countryData.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'No data found for the specified country and year'
+      });
+    }
+    res.json({
+      success: true,
+      data: countryData[0]
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+
 router.get('/:country/:year', async (req, res, next) => {
   try {
     const country = req.params.country;
