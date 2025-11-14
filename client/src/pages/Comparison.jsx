@@ -2,17 +2,16 @@ import { useState, useEffect } from 'react';
 import { useCountriesData } from '../hooks/useCountriesData';
 
 function Comparison({ country1, year }) {
-  //Hook to get total population and CO2 emissions for the current year
   const { globalStats, year: currentYear } = useCountriesData();
   // State for selected countries - initialize from props or defaults
   const [selectedCountry1, setSelectedCountry1] = useState(country1 || '');
   const [selectedCountry2, setSelectedCountry2] = useState('');
   const [selectedYear, setSelectedYear] = useState(year || currentYear);
 
-  // UI state
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [allCountries, setAllCountries] = useState([]);
+// UI state
+const [loading, setLoading] = useState(false);
+const [error, setError] = useState(null);
+const [allCountries, setAllCountries] = useState([]);
 
 
 
@@ -29,6 +28,4 @@ useEffect(() => {
   };
   fetchCountries();
 }, []);
-
-
 }
