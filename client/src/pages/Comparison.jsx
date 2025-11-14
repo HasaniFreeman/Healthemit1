@@ -20,7 +20,11 @@ function Comparison({ country1, year }) {
   const [allCountries, setAllCountries] = useState([]);
   // Global stats for the year 
   const globalTotalPopulation = globalStats.totalPopulation;
-  const globalTotalCo2PerCapita = parseFloat(globalStats.totalCo2PerCapita);
+  const globalTotalCo2 = parseFloat(globalStats.totalCo2);
+
+  const calculatePopShare = (countryPopulation) => {
+    return ((countryPopulation / globalTotalPopulation) * 100).toFixed(2);
+  };
 
 
 
@@ -39,24 +43,28 @@ function Comparison({ country1, year }) {
   }, []);
 
   useEffect(() => {
+    
     const fetchCountryData = async (country, setData, setHealth) => {
-                  
-      const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
-      const totalsData = await totalsResponse.json();
-      if (totalsData.success) {
-        setData(totalsData.data);
-      }else{
-        throw new Error('No data for ${country}}');
+      try {
+        const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
+        const totalsData = await totalsResponse.json();
+        if (totalsData.success) {
+          setData(totalsData.data);
+        }else{
+          throw new Error(`No data for ${country}`);
+        }
+        const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
+        const healthData = await healthResponse.json();
+        if (healthData.success) {
+          setHealth(healthData.data);
+        }else{
+          throw new Error(`No data Health Data for ${country}`);
+        }
+      } catch (err) {
+        throw err;
       }
-      const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
-      const healthData = await healthResponse.json();
-      if (healthData.success) {
-        setHealth(healthData.data);
-      }else{
-        throw new Error(`No data Health Data for ${country}`);
-      }
-      
     };
+
     if(selectedCountry1 && selectedCountry2){
       setLoading(true);
       setError(null);
