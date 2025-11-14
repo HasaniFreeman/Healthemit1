@@ -28,4 +28,29 @@ useEffect(() => {
   };
   fetchCountries();
 }, []);
-}
+
+useEffect(() => {
+    const fetchCountryData = async (country, setData, setHealth) => {
+        try {
+            const totalsResposnse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
+            const totalsData = await totalsResponse.json();
+            if (totalsData.sucess) {
+                setData(totalsData.data);
+            }else{
+                throw new Error('No data for ${country}}');
+            }
+            const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
+            const healthData = await healthResponse.json();
+            if (healthData.sucess) {
+                setHealth(healthData.data);
+            }else{
+                throw new Error('No data for ${country}}');
+            }
+        } catch (e) {
+            // em
+        }
+    };
+        
+        })
+    }
+    
