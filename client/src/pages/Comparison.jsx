@@ -36,18 +36,28 @@ function Comparison({ country1, year }) {
     const popShareNum = parseFloat(popShare);
     return popShareNum > 0 ? (parseFloat(co2Share) / popShareNum).toFixed(2) : 0;
   };
-    // Get responsibility ratio description
-    const getResponsibilityDescription = (ratio) => {
-      const ratioNum = parseFloat(ratio);
-      if (ratioNum === 1.0) {
-        return 'Emits proportionally to population';
-      } else if (ratioNum > 1.0) {
-        return `Emits ${ratioNum}x MORE than population share suggests (higher responsibility)`;
-      } else {
-        return `Emits ${ratioNum}x LESS than population sharesuggests (lower responsibility)`;
-      }
-    };
-  
+  // Get responsibility ratio description
+  const getResponsibilityDescription = (ratio) => {
+    const ratioNum = parseFloat(ratio);
+    if (ratioNum === 1.0) {
+      return 'Emits proportionally to population';
+    } else if (ratioNum > 1.0) {
+      return `Emits ${ratioNum}x MORE than population share suggests (higher responsibility)`;
+    } else {
+      return `Emits ${ratioNum}x LESS than population share suggests (lower responsibility)`;
+    }
+  };
+  // Get responsibility ratio status (above/below proportional)
+  const getResponsibilityStatus = (ratio) => {
+    const ratioNum = parseFloat(ratio);
+    if (ratioNum > 1.0) {
+      return 'Above Proportional';
+    } else if (ratioNum < 1.0) {
+      return 'Below Proportional';
+    } else {
+      return 'Proportional';
+    }
+  };
 
   // Fetch list of available countries
   useEffect(() => {
