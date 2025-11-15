@@ -17,6 +17,8 @@ const VALIDATION = {
 
 
 // Vallidation of middleware functions BELOW: 
+
+// YEAR MUST BE BETWEEN 2000 and 2022
 const validateYear = (year, fieldName = 'year') => {
   const parsed = parsedInt(year, 10);
   if (isNaN(parsed)) {
@@ -30,6 +32,56 @@ const validateYear = (year, fieldName = 'year') => {
   }
   return { valid: true, value: parsed };
 };
+
+// SEARCH VALUE MUST BE BELOW MAX LENGTH 
+const validateSearch = (search) => {
+  if (!search) return { valid: true, value: '' };
+  
+  if (typeof search !== 'string') {
+    return { valid: false, error: 'Search value must be a string' };
+  }
+  
+  if (search.length > VALIDATION.SEARCH_MAX_LENGTH) {
+    return { 
+      valid: false, 
+      error: `Search term cannot exceed ${VALIDATION.SEARCH_MAX_LENGTH} characters` 
+    };
+  }
+  
+  return { valid: true, value: search.trim() };
+};
+
+// VALIDATES SORT BY MUST BE ONE OF THE SORT FIELDS IN VALIDATION 
+const validateSortBy = (sortBy) => {
+  if (!sortBy) return { valid: true, value: null };
+  
+  if (!VALIDATION.SORT_FIELDS.includes(sortBy)) {
+    return { 
+      valid: false, 
+      error: `sortBy must be one of: ${VALIDATION.SORT_FIELDS.join(', ')}` 
+    };
+  }
+  
+  return { valid: true, value: sortBy };
+};
+
+// VALIDATES THE SORT ORDER MUST BE ASC OR DESC
+const validateSortOrder = (sortOrder) => {
+  if (!sortOrder) return { valid: true, value: 'asc' };
+  
+  const normalized = sortOrder.toLowerCase();
+  if (!VALIDATION.SORT_ORDERS.includes(normalized)) {
+    return { 
+      valid: false, 
+      error: `sortOrder must be one of: ${VALIDATION.SORT_ORDERS.join(', ')}` 
+    };
+  }
+  
+  return { valid: true, value: normalized };
+};
+
+
+
 
 
 /**
