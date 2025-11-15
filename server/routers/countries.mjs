@@ -70,6 +70,8 @@ const validateSortOrder = (sortOrder) => {
   if (!sortOrder) return { valid: true, value: 'asc' };
   
   const normalized = sortOrder.toLowerCase();
+
+
   if (!VALIDATION.SORT_ORDERS.includes(normalized)) {
     return { 
       valid: false, 
@@ -390,7 +392,7 @@ router.get('/', async (req, res) => {
     const sortBy = sortByValidation.value;
     const sortOrder = sortOrderValidation.value === 'desc' ? -1 : 1;
 
-    
+
     const filter = {
       year,
       country: {
@@ -651,13 +653,56 @@ router.get('/names', async (req, res, next) => {
  */
 router.get('/:country', async (req, res, next) => {
   try {
-    const country = req.params.country;
-    const startYear = parseInt(req.query.startYear, 10);
-    const endYear = parseInt(req.query.endYear, 10);
 
-    if (!startYear || !endYear) {
+    // Validation country name
+    const countryValidation = validateCountryName(req.params.country);
+
+
+    if (!countryValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { country: countryValidation.error }
+      });
+    }
+
+    const country = countryValidation.value;
+
+    // Check if query parameters exist
+    if (!req.query.startYear || !req.query.endYear) {
       return next();
     }
+
+    // Validate the years 
+    const validationErrors = {};
+    
+    const startYearValidation = validateYear(req.query.startYear, 'startYear');
+    if (!startYearValidation.valid) {
+      validationErrors.startYear = startYearValidation.error;
+    }
+    
+    const endYearValidation = validateYear(req.query.endYear, 'endYear');
+    if (!endYearValidation.valid) {
+      validationErrors.endYear = endYearValidation.error;
+    }
+    
+    // Check if startYear <= endYear
+    if (startYearValidation.valid && endYearValidation.valid) {
+      if (startYearValidation.value > endYearValidation.value) {
+        validationErrors.yearRange = 'startYear must be less than or equal to endYear';
+      }
+    }
+    
+    if (Object.keys(validationErrors).length > 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: validationErrors
+      });
+    }
+
+    const startYear = startYearValidation.value;
+    const endYear = endYearValidation.value;
 
     const query = {
       country,
@@ -769,8 +814,35 @@ router.get('/:country', async (req, res, next) => {
  */
 router.get('/:country/:year', async (req, res, next) => {
   try {
-    const country = req.params.country;
-    const year = Number(req.params.year);
+
+    // Validate the country name
+    const countryValidation = validateCountryName(req.params.country);
+    
+    if (!countryValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { country: countryValidation.error }
+      });
+    }
+
+
+    const country = countryValidation.value;
+
+    // Year validation
+    const yearValidation = validateYear(req.params.year);
+    
+    if (!yearValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { year: yearValidation.error }
+      });
+    }
+    
+    const year = yearValidation.value;
+
+    
     const projection = {
       _id: 0,
       country: 1,
