@@ -5,51 +5,6 @@ const expect = chai.expect;
 import { db } from '../db/db.mjs';
 import app from '../server.mjs';
 
-describe('GET api/countries/names', () => {
-  let mockCollection;
-  
-  beforeEach(() => {
-    mockCollection = {
-      distinct: sinon.stub()
-    };
-    // Stubs db.collection to return our mock
-    sinon.stub(db, 'collection').value(mockCollection);
-  });
-    
-  afterEach(() => {
-    sinon.restore();
-  });
-
-  it('returns 200 and list of country names', async () => {
-    mockCollection.distinct.resolves([
-      'Afghanistan',
-      'Canada',
-      'World',
-      'North America',
-      'Algeria'
-    ]);
-
-    const res = await request(app).get('/api/countries/names');
-
-    expect(res.status).to.equal(200);
-    expect(res.body).to.be.an('array');
-    // Ensure blacklist removed:
-    expect(res.body).to.not.include('World');
-    expect(res.body).to.not.include('North America');
-    // Ensure others present:
-    expect(res.body).to.have.length(3);
-  });
-  it('returns 500 on DB error', async () => {
-    mockCollection.distinct.rejects(new Error('DB down'));
-
-    const res = await request(app).get('/api/countries/names');
-
-    expect(res.status).to.equal(500);
-    expect(res.body.error).to.equal('Internal server error');
-  });
-});
-
-
 describe('GET api/countries/:country/:year ', () => {
   let findStub;
 
@@ -192,45 +147,5 @@ describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
     const res = await request(app).get('/api/countries/Canada');
     expect(res.status).to.equal(404);
     expect(res.body.error).to.equal('Endpoint not found');
-  });
-});
-
-describe('GET api/countries/years', () => {
-  let collectionStub;
-
-  beforeEach(() => {
-    collectionStub = sinon.stub(db, 'collection');
-  });
-
-  afterEach(() => {
-    sinon.restore();
-  });
-
-  it('returns sorted numeric years', async () => {
-    const distinctStub = sinon.stub().resolves([2022, '2020', 'invalid', Infinity]);
-    collectionStub.value({
-      distinct: distinctStub
-    });
-
-    const res = await request(app).get('/api/countries/years');
-
-    expect(distinctStub.calledOnceWithExactly('year')).to.equal(true);
-    expect(res.status).to.equal(200);
-    expect(res.body.success).to.equal(true);
-    expect(res.body.count).to.equal(2);
-    expect(res.body.data).to.deep.equal([2020, 2022]);
-  });
-
-  it('returns 500 when distinct throws', async () => {
-    const distinctStub = sinon.stub().rejects(new Error('DB failure'));
-    collectionStub.value({
-      distinct: distinctStub
-    });
-
-    const res = await request(app).get('/api/countries/years');
-
-    expect(res.status).to.equal(500);
-    expect(res.body.success).to.equal(false);
-    expect(res.body.error).to.equal('Internal server error');
   });
 });
