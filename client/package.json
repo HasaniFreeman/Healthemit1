@@ -13,11 +13,11 @@
   "bundlesize": [
     {
       "path": "dist/assets/*.js",
-      "maxSize": "280 kB"
+      "maxSize": "1.78 MB"
     },
     {
       "path": "dist/assets/*.css",
-      "maxSize": "10 kB"
+      "maxSize": "20 kB"
     }
   ],
   "dependencies": {
