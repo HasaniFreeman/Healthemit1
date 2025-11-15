@@ -19,9 +19,9 @@ function Comparison({ country1, year }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [allCountries, setAllCountries] = useState([]);
-  // Global stats for the year - add safety check
-  const globalTotalPopulation = globalStats?.totalPopulation || 0;
-  const globalTotalCo2 = parseFloat(globalStats?.totalCo2 || 0);
+  // Global stats for the year 
+  const globalTotalPopulation = globalStats.totalPopulation;
+  const globalTotalCo2 = parseFloat(globalStats.totalCo2);
 
   const calculatePopShare = (countryPopulation) => {
     return ((countryPopulation / globalTotalPopulation) * 100).toFixed(2);
@@ -36,6 +36,17 @@ function Comparison({ country1, year }) {
     const popShareNum = parseFloat(popShare);
     return popShareNum > 0 ? (parseFloat(co2Share) / popShareNum).toFixed(2) : 0;
   };
+    // Get responsibility ratio description
+    const getResponsibilityDescription = (ratio) => {
+      const ratioNum = parseFloat(ratio);
+      if (ratioNum === 1.0) {
+        return 'Emits proportionally to population';
+      } else if (ratioNum > 1.0) {
+        return `Emits ${ratioNum}x MORE than population share suggests (higher responsibility)`;
+      } else {
+        return `Emits ${ratioNum}x LESS than population sharesuggests (lower responsibility)`;
+      }
+    };
   
 
   // Fetch list of available countries
