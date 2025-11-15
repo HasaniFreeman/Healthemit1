@@ -86,8 +86,9 @@ describe('GET api/countries/:country/:year ', () => {
     findStub.resolves(null);
 
     const res = await request(app).get('/api/countries/Afghanistan/1999');
-    expect(res.status).to.equal(404);
+    expect(res.status).to.equal(400);
     expect(res.body.success).to.equal(false);
+    expect(res.body.error).to.equal('Data not found for specified country and year');
   });
 
   it('returns 500 on DB error', async () => {
