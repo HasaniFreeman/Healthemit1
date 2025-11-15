@@ -59,6 +59,18 @@ function Comparison({ country1, year }) {
     }
   };
 
+  // Get responsibility ratio class (for styling)
+  const getResponsibilityClass = (ratio) => {
+    const ratioNum = parseFloat(ratio);
+    if (ratioNum > 1.0) {
+      return 'higher';
+    } else if (ratioNum < 1.0) {
+      return 'lower';
+    } else {
+      return 'balanced';
+    }
+  };
+
   // Fetch list of available countries
   useEffect(() => {
     const fetchCountries = async () => {
@@ -209,6 +221,12 @@ function Comparison({ country1, year }) {
                   )
                 )}
               </div>
+              <div className="responsibility-ratio-explanation">
+                <p>Ratio = (CO2 Share ÷ Population Share)</p>
+                <p>1.0 = Emits proportionally to population</p>
+                <p>&gt; 1.0 = Emits MORE than population suggests (higher responsibility)</p>
+                <p>&lt; 1.0 = Emits LESS than population suggests (lower responsibility)</p>
+              </div>
             </div>
           </div>
 
@@ -242,6 +260,12 @@ function Comparison({ country1, year }) {
                     calculatePopShare(country2Data.population)
                   )
                 )}
+              </div>
+              <div className="responsibility-ratio-explanation">
+                <p>Ratio = (CO2 Share ÷ Population Share)</p>
+                <p>1.0 = Emits proportionally to population</p>
+                <p>&gt; 1.0 = Emits MORE than population suggests (higher responsibility)</p>
+                <p>&lt; 1.0 = Emits LESS than population suggests (lower responsibility)</p>
               </div>
             </div>
           </div>
