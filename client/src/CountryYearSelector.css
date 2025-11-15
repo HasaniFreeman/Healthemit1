@@ -1,0 +1,80 @@
+.country-year-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #ffffff;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  width: fit-content;
+  margin: 2rem auto;
+  transition: all 0.3s ease;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .country-year-selector {
+    background: #1f1f1f;
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.08);
+    color: #f2f2f2;
+  }
+}
+
+.country-year-selector label {
+  font-weight: 600;
+  margin-right: 0.5rem;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .country-year-selector label {
+    color: #ddd;
+  }
+}
+
+.country-year-selector select {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid #bbb;
+  background-color: #f9f9f9;
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  min-width: 140px;
+  color: #222;
+  font-weight: 500;
+}
+
+/* Hover + Focus styles for clarity */
+.country-year-selector select:hover {
+  border-color: #007bff;
+  background-color: #fefefe;
+}
+
+
+/* For dark mode */
+@media (prefers-color-scheme: dark) {
+  .country-year-selector select {
+    background-color: #2b2b2b;
+    border: 1px solid #555;
+    color: #f2f2f2;
+  }
+
+
+  .country-year-selector select:hover {
+    border-color: #4da3ff;
+    background-color: #333;
+  }
+
+}
+
+.country-year-selector span {
+  font-weight: bold;
+  color: #666;
+  font-size: 1rem;
+}
+

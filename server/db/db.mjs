@@ -1,20 +1,6 @@
 // class based on provided code from /lectures/08_2_express_with_mongo.html
 import { MongoClient, ServerApiVersion } from 'mongodb';
-import process from 'node:process';
 
-
-// Load .env file if it exists and not in test environment like CI/CD
-// Only by doing this can I avoid the CI/CD error due to missing .env file
-// NODE_ENV is defined to test in my .yml file
-try {
-  if (process.env.NODE_ENV !== 'test') {
-    process.loadEnvFile('./.env');
-  }
-} catch {
-  // Ignore missing .env file which prevents a CI/CD crash 
-}
-
-const dbUrl = process.env.ATLAS_URI_DEV;
 
 //holds the singleton
 let instance = null;
@@ -31,14 +17,12 @@ class DB {
     return instance;
   }
   //method to connect, only done once
-  async connect(dbname) {
+  async connect(dbname, dbUrl) {
     if (instance.db){
       return;
     }
     //initialize the mongoClient
     this.mongoClient = new MongoClient(dbUrl, {
-      ssl: true,
-      tlsAllowInvalidCertificates: process.env.NODE_ENV === 'test',
       serverApi: {
         version: ServerApiVersion.v1,
         deprecationErrors: true,

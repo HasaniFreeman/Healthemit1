@@ -66,4 +66,13 @@ export default [
       'semi-spacing': 'error'
     }
   },
+  {
+    files: ['**/*.test.js', '**/*.test.mjs', '**/*.spec.js', '**/*.spec.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.mocha 
+      }
+    }
+  }
 ];
