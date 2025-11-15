@@ -2,28 +2,19 @@ import app from '../server.mjs';
 import { db } from '../db/db.mjs';
 import process from 'node:process';
 
-// Load .env file if it exists and not in test environment like CI/CD
-// Only by doing this can I avoid the CI/CD error due to missing .env file
-// NODE_ENV is defined to test in my .yml file
-try {
-  if (process.env.NODE_ENV !== 'test') {
-    process.loadEnvFile('./.env');
-  }
-} catch {
-  // Ignore missing .env file which prevents a CI/CD crash 
-}
+process.loadEnvFile();
 
-
-const PORT = process.env.PORT || 3000;
-const DB_NAME = process.env.DB_NAME || 'web2025';
-const COLLECTION_NAME = process.env.DB_COLLECTION || 'countries_stats';
+const PORT = process.env.PORT;
+const DB_NAME = process.env.DB_NAME;
+const COLLECTION_NAME = process.env.DB_COLLECTION;
+const DB_URL = process.env.ATLAS_URI_DEV;
 
 // async function starts the server 
 async function startServer() {
   try {
     // Connects to DATABASE
     console.log(`Connecting to database: ${DB_NAME}`);
-    await db.connect(DB_NAME);
+    await db.connect(DB_NAME,DB_URL);
     await db.setCollection(COLLECTION_NAME);
     console.log(`Connected to collection: ${COLLECTION_NAME}`);
 

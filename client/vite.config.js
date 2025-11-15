@@ -6,8 +6,8 @@ export default defineConfig({
   server: {
     proxy: {
       // Express routes must start with api for the proxy to work
-      'api': {
-        target: 'http://localhost:3000',
+      '/api': {
+        target: 'http://localhost:5000',
         changeOrigin: true,
       },
     },
