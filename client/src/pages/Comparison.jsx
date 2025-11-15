@@ -183,6 +183,23 @@ function Comparison({ country1, year }) {
               title="% of Global Population"
               color="#3b82f6"
             />
+            <div>
+              <h4>Responsibility Ratio</h4>
+              <div>
+                {calculateResponsibilityRatio(
+                  calculateCo2Share(country1Data.co2),
+                  calculatePopShare(country1Data.population)
+                )}
+              </div>
+              <div>
+                {getResponsibilityDescription(
+                  calculateResponsibilityRatio(
+                    calculateCo2Share(country1Data.co2),
+                    calculatePopShare(country1Data.population)
+                  )
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Country 2 Charts */}
@@ -200,6 +217,23 @@ function Comparison({ country1, year }) {
               title="% of Global Population"
               color="#3b82f6"
             />
+            <div>
+              <h4>Responsibility Ratio</h4>
+              <div>
+                {calculateResponsibilityRatio(
+                  calculateCo2Share(country2Data.co2),
+                  calculatePopShare(country2Data.population)
+                )}
+              </div>
+              <div>
+                {getResponsibilityDescription(
+                  calculateResponsibilityRatio(
+                    calculateCo2Share(country2Data.co2),
+                    calculatePopShare(country2Data.population)
+                  )
+                )}
+              </div>
+            </div>
           </div>
         </div>
       )}
