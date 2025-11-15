@@ -62,8 +62,9 @@ build-client:
   stage: build
   script:
     - echo "Building client"
-    - cd client && npm run build
-    - cd client && npm run bundlesize
+    - cd client 
+    - npm run build
+    - npm run bundlesize
   artifacts:
     expire_in: 1 days
     when: on_success
