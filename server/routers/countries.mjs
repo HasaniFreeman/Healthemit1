@@ -20,7 +20,7 @@ const VALIDATION = {
 
 // YEAR MUST BE BETWEEN 2000 and 2022
 const validateYear = (year, fieldName = 'year') => {
-  const parsed = parsedInt(year, 10);
+  const parsed = parseInt(year, 10);
   if (isNaN(parsed)) {
     return { valid: false, error: `{fieldName} must be a valid integer`}; 
   }
@@ -80,6 +80,23 @@ const validateSortOrder = (sortOrder) => {
   return { valid: true, value: normalized };
 };
 
+// VALIDATES THE COUNTRY NAME AS WEEK AS ITS LENGTH, CANNOT BE EMPTY OR TOO LONG 
+const validateCountryName = (country) => {
+  if (!country || typeof country !== 'string') {
+    return { valid: false, error: 'Country name is required and must be a string' };
+  }
+  
+  if (country.trim().length === 0) {
+    return { valid: false, error: 'Country name cannot be empty' };
+  }
+  
+  if (country.length > 30) {
+    return { valid: false, error: 'Country name is too long' };
+  }
+  
+  return { valid: true, value: country };
+};
+
 
 
 
@@ -100,6 +117,7 @@ const validateSortOrder = (sortOrder) => {
  *         schema:
  *           type: integer
  *           default: 2022
+ * 
  *         description: Year to fetch statistics for (defaults to 2022)
  *     responses:
  *       200:
@@ -153,7 +171,19 @@ const validateSortOrder = (sortOrder) => {
  */
 router.get('/stats', async (req, res) => {
   try {
-    const year = parseInt(req.query.year, 10) || 2022;
+
+    // Validate the year parameter
+    const yearValidation = validateYear(req.query.year || 2022);
+
+    if (!yearValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { year: yearValidation.error}
+      });
+    }
+
+    const year = yearValidation.value;
 
     const countries = await db.collection.find(
       {
