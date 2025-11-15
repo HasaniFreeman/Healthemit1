@@ -351,11 +351,46 @@ router.get('/stats', async (req, res) => {
  */
 router.get('/', async (req, res) => {
   try {
-    const year = parseInt(req.query.year, 10) || 2022;
-    const search = req.query.search || '';
-    const sortBy = req.query.sortBy || null;
-    const sortOrder = req.query.sortOrder === 'desc' ? -1 : 1;
 
+    // Validate query parameters
+    const validationErrors = {};
+    
+    const yearValidation = validateYear(req.query.year || 2022);
+    if (!yearValidation.valid) {
+      validationErrors.year = yearValidation.error;
+    }
+    
+    const searchValidation = validateSearch(req.query.search);
+    if (!searchValidation.valid) {
+      validationErrors.search = searchValidation.error;
+    }
+    
+    const sortByValidation = validateSortBy(req.query.sortBy);
+    if (!sortByValidation.valid) {
+      validationErrors.sortBy = sortByValidation.error;
+    }
+    
+    const sortOrderValidation = validateSortOrder(req.query.sortOrder);
+    if (!sortOrderValidation.valid) {
+      validationErrors.sortOrder = sortOrderValidation.error;
+    }
+
+    // If the validation fails, return the error 
+    if (Object.keys(validationErrors).length > 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: validationErrors 
+      });
+    }
+
+    // Extracted the values once validated
+    const year = yearValidation.value;
+    const search = searchValidation.value;
+    const sortBy = sortByValidation.value;
+    const sortOrder = sortOrderValidation.value === 'desc' ? -1 : 1;
+
+    
     const filter = {
       year,
       country: {
