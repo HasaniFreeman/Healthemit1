@@ -58,7 +58,7 @@ export default function ComparisonChart({ data = [] }) {
     const series = [
       { name: 'Life Expectancy (yrs)', type: 'column', data: [Number(r.lifeExpectancy).toFixed(2)] },
       { name: 'CO₂ Emission (Tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
-      { name: 'Population ', type: 'column', data: [Number(r.population/10000000).toFixed(2)]}
+      { name: 'Population ', type: 'column', data: [Number(r.population / 10000000).toFixed(2)]}
     ];
     const options = {
       chart: { type: 'line', stacked: false },
@@ -78,8 +78,8 @@ export default function ComparisonChart({ data = [] }) {
   const series = [
     { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy).toFixed(2)) },
     { name: 'CO₂ Emission (tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
-    { name: 'Population ', type: 'line', data: items.map(x => [Number(x.population/1000000).toFixed(2)])}
-  ];0
+    { name: 'Population ', type: 'line', data: items.map(x => [Number(x.population / 1000000).toFixed(2)])}
+  ];
   const options = {
     chart: { type: 'line' },
     xaxis: { categories },
