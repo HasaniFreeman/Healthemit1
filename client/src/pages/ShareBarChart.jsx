@@ -46,8 +46,7 @@ export default function ShareBarChart({
         }
       },
       range: [
-        0, 
-        Math.max(parseFloat(percentageValue) || 0, 10) * 1.2 
+        0, 100
       ],
       tickfont: { 
         size: 11, 
