@@ -11,6 +11,7 @@ import CountryProfile from './CountryProfile.jsx';
 import CountryYearSelector from '../components/CountryYearSelector';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
+import Comparison from './Comparison';
 
 /**
  * HomePage Component
@@ -126,6 +127,7 @@ function HomePage() {
 
       <CountryYearSelector onSelectionChange={setSelection} />
       <ComparisonChart data={chartData}/>
+      <Comparison />
 
       <Footer />
     </div>

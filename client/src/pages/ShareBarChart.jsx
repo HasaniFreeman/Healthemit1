@@ -6,45 +6,48 @@ export default function ShareBarChart({
   title,
   color = '#3b82f6'
 }) {
-  const data = [{
-    type: 'bar',
-    orientation: 'h',
-    x: [parseFloat(percentageValue) || 0],
-    y: [''], 
-    marker: {
-      color: color,
-      line: {
-        width: 0
-      }
+  const data = [
+    {
+      type: 'bar',
+      orientation: 'h',
+      x: [100],
+      y: [''], 
+      marker: {
+        color: '#e5e7eb',
+        line: {
+          width: 0
+        },
+      },
+      text: [],
+      textposition: 'none',
+      showlegend: false
     },
-    text: [`${percentageValue}%`],
-    textposition: 'auto',
-    showlegend: false
-  }];
+    {
+      type: 'bar',
+      orientation: 'h',
+      x: [parseFloat(percentageValue) || 0],
+      y: [''], 
+      marker: {
+        color: color,
+        line: {
+          width: 0
+        },
+      },
+      text: [],
+      textposition: 'none',
+      showlegend: false
+    }
+  ];
 
   const layout = {
-    title: {
-      text: `${title}: ${percentageValue}%`,
-      font: { 
-        size: 14, 
-        color: '#111827' 
-      }
-    },
     margin: {
-      t: 50,
+      t: 10,
       r: 20,
       b: 30,
       l: 0 
     },
-    height: 120,
+    height: 100,
     xaxis: {
-      title: {
-        text: 'Percentage (%)',
-        font: { 
-          size: 12, 
-          color: '#111827' 
-        }
-      },
       range: [
         0, 100
       ],
@@ -52,9 +55,10 @@ export default function ShareBarChart({
         size: 11, 
         color: '#1f2937' 
       },
-      showgrid: true,
-      gridcolor: '#e5e7eb',
-      zeroline: false
+      showgrid: false,
+      gridcolor: 'transparent',
+      zeroline: false,
+      showticklabels: false
     },
     yaxis: {
       showticklabels: false,
@@ -66,6 +70,7 @@ export default function ShareBarChart({
     paper_bgcolor: 'transparent',
     // eslint-disable-next-line camelcase
     plot_bgcolor: 'transparent',
+    barmode: 'overlay',
     font: { 
       family: 'inherit'
     },
@@ -81,6 +86,10 @@ export default function ShareBarChart({
 
   return (
     <div className="share-bar-chart">
+      <div className="share-bar-chart-header">
+        <div className="share-bar-chart-percentage">{percentageValue}%</div>
+        <div className="share-bar-chart-title">{title}</div>
+      </div>
       <Plot
         data={data}
         layout={layout}
