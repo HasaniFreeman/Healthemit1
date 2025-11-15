@@ -100,9 +100,6 @@ const validateCountryName = (country) => {
 };
 
 
-
-
-
 /**
  * @swagger
  * /api/countries/stats:
@@ -119,7 +116,8 @@ const validateCountryName = (country) => {
  *         schema:
  *           type: integer
  *           default: 2022
- * 
+ *           minimum: 1800
+ *           maximum: 2100
  *         description: Year to fetch statistics for (defaults to 2022)
  *     responses:
  *       200:
@@ -154,6 +152,21 @@ const validateCountryName = (country) => {
  *                       type: string
  *                       description: Total CO2 emissions in megatons (2 decimals)
  *                       example: "35000.50"
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       500:
  *         description: Server error
  *         content:
@@ -256,11 +269,14 @@ router.get('/stats', async (req, res) => {
  *         schema:
  *           type: integer
  *           default: 2022
+ *           minimum: 1800
+ *           maximum: 2100
  *         description: Year to fetch data for (defaults to 2022)
  *       - in: query
  *         name: search
  *         schema:
  *           type: string
+ *           maxLength: 100
  *         description: Country name filter (case-insensitive partial match)
  *       - in: query
  *         name: sortBy
@@ -335,6 +351,21 @@ router.get('/stats', async (req, res) => {
  *                         type: number
  *                         description: Health expenditure
  *                         example: 8000
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       500:
  *         description: Server error
  *         content:
@@ -575,6 +606,8 @@ router.get('/names', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
+ *           minimum: 1800
+ *           maximum: 2100
  *         description: Start year of the range
  *         example: 2000
  *       - in: query
@@ -582,6 +615,8 @@ router.get('/names', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
+ *           minimum: 1800
+ *           maximum: 2100
  *         description: End year of the range
  *         example: 2022
  *     responses:
@@ -635,6 +670,21 @@ router.get('/names', async (req, res, next) => {
  *                         type: number
  *                         description: Health expenditure
  *                         example: 3000
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       404:
  *         description: No data found for specified country and year range
  *         content:
@@ -762,6 +812,8 @@ router.get('/:country', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
+ *           minimum: 1800
+ *           maximum: 2100
  *         description: Year to fetch data for
  *         example: 2022
  *     responses:
@@ -796,6 +848,21 @@ router.get('/:country', async (req, res, next) => {
  *                       type: number
  *                       description: Health expenditure
  *                       example: 5000
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       404:
  *         description: Data not found for specified country and year
  *         content:
