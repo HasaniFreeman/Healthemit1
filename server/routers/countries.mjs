@@ -116,8 +116,8 @@ const validateCountryName = (country) => {
  *         schema:
  *           type: integer
  *           default: 2022
- *           minimum: 1800
- *           maximum: 2100
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Year to fetch statistics for (defaults to 2022)
  *     responses:
  *       200:
@@ -269,14 +269,14 @@ router.get('/stats', async (req, res) => {
  *         schema:
  *           type: integer
  *           default: 2022
- *           minimum: 1800
- *           maximum: 2100
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Year to fetch data for (defaults to 2022)
  *       - in: query
  *         name: search
  *         schema:
  *           type: string
- *           maxLength: 100
+ *           maxLength: 30
  *         description: Country name filter (case-insensitive partial match)
  *       - in: query
  *         name: sortBy
@@ -350,7 +350,7 @@ router.get('/stats', async (req, res) => {
  *                       healthExpend:
  *                         type: number
  *                         description: Health expenditure
- *                         example: 8000
+ *                         example: 10
  *       400:
  *         description: Validation error
  *         content:
@@ -606,8 +606,8 @@ router.get('/names', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
- *           minimum: 1800
- *           maximum: 2100
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Start year of the range
  *         example: 2000
  *       - in: query
@@ -615,8 +615,8 @@ router.get('/names', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
- *           minimum: 1800
- *           maximum: 2100
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: End year of the range
  *         example: 2022
  *     responses:
@@ -669,7 +669,7 @@ router.get('/names', async (req, res, next) => {
  *                       healthExpend:
  *                         type: number
  *                         description: Health expenditure
- *                         example: 3000
+ *                         example: 10
  *       400:
  *         description: Validation error
  *         content:
@@ -812,8 +812,8 @@ router.get('/:country', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
- *           minimum: 1800
- *           maximum: 2100
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Year to fetch data for
  *         example: 2022
  *     responses:
@@ -847,7 +847,7 @@ router.get('/:country', async (req, res, next) => {
  *                     healthExpend:
  *                       type: number
  *                       description: Health expenditure
- *                       example: 5000
+ *                       example: 10
  *       400:
  *         description: Validation error
  *         content:
