@@ -4,6 +4,15 @@ import { db } from '../db/db.mjs';
 const router = express.Router();
 const EXCLUDED_REGIONS = ['World', 'North America'];
 
+
+// Validation constants 
+const VALIDATION = {
+  YEAR_MIN: 2000,
+  YEAR_MAX: 2022,
+  SEARCH_MAX_LENGTH: 30,
+  SORT_FIELDS: ['country', 'population', 'co2', 'co2PerCapita', 'lifeExpectancy'],
+  SORT_ORDERS: ['asc', 'desc']
+};
 /**
  * @swagger
  * /api/countries/stats:
