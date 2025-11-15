@@ -247,6 +247,29 @@ function Comparison({ country1, year }) {
                 )}
               </div>
             </div>
+            <div className="outcomes-section">
+              <h4>Outcomes</h4>
+              <div className="outcomes-item">
+                <div className="outcomes-label">Life Expectancy:</div>
+                <div className="outcomes-value">
+                  {country1Health?.lifeExpectancy ? `${country1Health.lifeExpectancy} years` : 'N/A'}
+                </div>
+                <p className="outcomes-description">Average years a person is expected to live</p>
+              </div>
+              <div className="outcomes-item">
+                <div className="outcomes-label">Health Expenditure:</div>
+                <div className="outcomes-value">
+                  {country1Health?.healthExpend ? `${country1Health.healthExpend}%` : 'N/A'}
+                </div>
+                <p className="outcomes-description">Percentage of GDP spent on health</p>
+              </div>
+              <div className="outcomes-item">
+                <div className="outcomes-label">Total Population:</div>
+                <div className="outcomes-value">
+                  {country1Data?.population ? `${(country1Data.population / 1000000).toFixed(2)} million` : 'N/A'}
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Country 2 Charts */}
