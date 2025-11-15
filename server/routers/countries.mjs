@@ -13,6 +13,25 @@ const VALIDATION = {
   SORT_FIELDS: ['country', 'population', 'co2', 'co2PerCapita', 'lifeExpectancy'],
   SORT_ORDERS: ['asc', 'desc']
 };
+
+
+
+// Vallidation of middleware functions BELOW: 
+const validateYear = (year, fieldName = 'year') => {
+  const parsed = parsedInt(year, 10);
+  if (isNaN(parsed)) {
+    return { valid: false, error: `{fieldName} must be a valid integer`}; 
+  }
+  if (parsed < VALIDATION.YEAR_MIN || parsed > VALIDATION.YEAR_MAX) {
+    return {
+      valid: false,
+      error: `${fieldName} must be between ${VALIDATION.YEAR_MIN} and ${VALIDATION.YEAR_MAX}`
+    };
+  }
+  return { valid: true, value: parsed };
+};
+
+
 /**
  * @swagger
  * /api/countries/stats:
