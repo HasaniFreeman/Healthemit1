@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useCountriesData } from '../hooks/useCountriesData';
 import ShareBarChart from './ShareBarChart';
+import './Comparison.css';
 
 function Comparison({ country1, year }) {
   const { globalStats, year: currentYear } = useCountriesData();
@@ -205,16 +206,26 @@ function Comparison({ country1, year }) {
               title="% of Global Population"
               color="#3b82f6"
             />
-            <div>
-              <h4>Responsibility Ratio</h4>
-              <div>
+            <div className="responsibility-ratio-box">
+              <h4 className="responsibility-ratio-title">Responsibility Ratio</h4>
+              <div className={`responsibility-ratio-value ${getResponsibilityClass(
+                calculateResponsibilityRatio(
+                  calculateCo2Share(country1Data.co2),
+                  calculatePopShare(country1Data.population)
+                )
+              )}`}>
                 {calculateResponsibilityRatio(
                   calculateCo2Share(country1Data.co2),
                   calculatePopShare(country1Data.population)
                 )}
               </div>
-              <div>
-                {getResponsibilityDescription(
+              <div className={`responsibility-ratio-status ${getResponsibilityClass(
+                calculateResponsibilityRatio(
+                  calculateCo2Share(country1Data.co2),
+                  calculatePopShare(country1Data.population)
+                )
+              )}`}>
+                {getResponsibilityStatus(
                   calculateResponsibilityRatio(
                     calculateCo2Share(country1Data.co2),
                     calculatePopShare(country1Data.population)
@@ -226,6 +237,14 @@ function Comparison({ country1, year }) {
                 <p>1.0 = Emits proportionally to population</p>
                 <p>&gt; 1.0 = Emits MORE than population suggests (higher responsibility)</p>
                 <p>&lt; 1.0 = Emits LESS than population suggests (lower responsibility)</p>
+              </div>
+              <div className="responsibility-ratio-description">
+                {getResponsibilityDescription(
+                  calculateResponsibilityRatio(
+                    calculateCo2Share(country1Data.co2),
+                    calculatePopShare(country1Data.population)
+                  )
+                )}
               </div>
             </div>
           </div>
@@ -245,16 +264,26 @@ function Comparison({ country1, year }) {
               title="% of Global Population"
               color="#3b82f6"
             />
-            <div>
-              <h4>Responsibility Ratio</h4>
-              <div>
+            <div className="responsibility-ratio-box">
+              <h4 className="responsibility-ratio-title">Responsibility Ratio</h4>
+              <div className={`responsibility-ratio-value ${getResponsibilityClass(
+                calculateResponsibilityRatio(
+                  calculateCo2Share(country2Data.co2),
+                  calculatePopShare(country2Data.population)
+                )
+              )}`}>
                 {calculateResponsibilityRatio(
                   calculateCo2Share(country2Data.co2),
                   calculatePopShare(country2Data.population)
                 )}
               </div>
-              <div>
-                {getResponsibilityDescription(
+              <div className={`responsibility-ratio-status ${getResponsibilityClass(
+                calculateResponsibilityRatio(
+                  calculateCo2Share(country2Data.co2),
+                  calculatePopShare(country2Data.population)
+                )
+              )}`}>
+                {getResponsibilityStatus(
                   calculateResponsibilityRatio(
                     calculateCo2Share(country2Data.co2),
                     calculatePopShare(country2Data.population)
@@ -266,6 +295,14 @@ function Comparison({ country1, year }) {
                 <p>1.0 = Emits proportionally to population</p>
                 <p>&gt; 1.0 = Emits MORE than population suggests (higher responsibility)</p>
                 <p>&lt; 1.0 = Emits LESS than population suggests (lower responsibility)</p>
+              </div>
+              <div className="responsibility-ratio-description">
+                {getResponsibilityDescription(
+                  calculateResponsibilityRatio(
+                    calculateCo2Share(country2Data.co2),
+                    calculatePopShare(country2Data.population)
+                  )
+                )}
               </div>
             </div>
           </div>
