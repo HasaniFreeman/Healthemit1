@@ -6,12 +6,11 @@ import {db} from '../db/db.mjs';
 import { parse } from 'csv-parse/sync';
 import fs from 'fs/promises';
 
-
 const owidfilePath = './data/owid-co2-data.csv';
 const worldfilePath = './data/world_health_data.csv';
 
 const owidHeaders = ['country', 'year', 'population', 'co2', 'co2PerCapita'];
-const worldHeaders = ['country', 'year', 'lifeExpect', 'healthExpend'];
+const worldHeaders = ['country', 'year', 'lifeExpect'];
 
 /**
  * Creates a combined data entry with population, CO₂, and life expectancy values.
@@ -21,18 +20,16 @@ const worldHeaders = ['country', 'year', 'lifeExpect', 'healthExpend'];
  * @param {number} co2 - Total CO₂ emissions.
  * @param {number} co2PerCapita - CO₂ emissions per person.
  * @param {number} lifeExpectancy - Average life expectancy.
- * @param {number} healthExpend - % of GDP spend on health.
  * @returns {object} A unified country statistics record.
  */
-function createEntry(country, year, population, co2, co2PerCapita, lifeExpectancy, healthExpend) {
+function createEntry(country, year, population, co2, co2PerCapita, lifeExpectancy) {
   return {
     country,
     year,
     population,
     co2,
     co2PerCapita,
-    lifeExpectancy,
-    healthExpend
+    lifeExpectancy
   };
 }
 /**
@@ -68,9 +65,6 @@ function combineFilteredRecords(filterRec1, filterRec2){
       const lifeExpectancy = match.lifeExpect
         ? parseFloat(match.lifeExpect).toFixed(2)
         : null;
-      const healthExpenditure = match.healthExpend
-        ? parseFloat(match.healthExpend).toFixed(2)
-        : null;
 
       const combinedEntry = createEntry(
         entry.country,
@@ -78,8 +72,7 @@ function combineFilteredRecords(filterRec1, filterRec2){
         Number(entry.population),
         Number(entry.co2),
         Number(entry.co2PerCapita),
-        Number(lifeExpectancy),
-        Number(healthExpenditure)
+        Number(lifeExpectancy)
       );
       combinedEntries.push(combinedEntry);
     }
@@ -93,7 +86,7 @@ function combineFilteredRecords(filterRec1, filterRec2){
  * @async
  * @returns {Promise<void>}
  */
-async function seed(DB_NAME, DB_URL, COLLECTION_NAME) {
+async function seed() {
   const owidRaw = await fs.readFile(owidfilePath, 'utf-8');
   const worldRaw = await fs.readFile(worldfilePath, 'utf-8');
   /* eslint-disable-next-line camelcase */
@@ -108,8 +101,8 @@ async function seed(DB_NAME, DB_URL, COLLECTION_NAME) {
   const combinedfilterdEntries = combineFilteredRecords(owidFiltered, worldFiltered);
 
   try {
-    await db.connect(DB_NAME, DB_URL);
-    await db.setCollection(COLLECTION_NAME);
+    await db.connect('web2025');
+    await db.setCollection('countries_stats');
     const inserted = await db.createMany(combinedfilterdEntries);
     console.log(`Inserted ${inserted} entries`);
   } catch (e) {
@@ -126,5 +119,7 @@ const seedFuncs = {
   createEntry,
   seed
 };
-
+if (process.env.NODE_ENV !== 'test'){
+  seed();
+}
 export default seedFuncs;
