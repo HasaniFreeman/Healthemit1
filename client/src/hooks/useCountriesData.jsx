@@ -52,16 +52,7 @@ export function useCountriesData() {
     totalPopulation: 0,
     totalCo2: '0'
   });
-  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [totalCount, setTotalCount] = useState(0);
-
-  // Debounce logic, doesn't work need to refactor in Phase 3
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
 
   // API Calls
   const fetchStatistics = useCallback(async() => {
@@ -83,8 +74,8 @@ export function useCountriesData() {
         year: year.toString()
       });
 
-      if (debouncedSearch) {
-        params.append('search', debouncedSearch);
+      if (searchTerm) {
+        params.append('search', searchTerm);
       }
 
       if (sortConfig.key) {
@@ -98,7 +89,7 @@ export function useCountriesData() {
       if (result.success) {
         setCountries(result.data);
         
-        if (debouncedSearch) {
+        if (searchTerm) {
           const totalResponse = await fetch(`/api/countries/?year=${year}`);
           const totalResult = await totalResponse.json();
           if (totalResult.success) {
@@ -117,8 +108,9 @@ export function useCountriesData() {
     } finally {
       setLoading(false);
     }
-  }, [year, debouncedSearch, sortConfig.key, sortConfig.direction]);
+  }, [year, searchTerm, sortConfig.key, sortConfig.direction]);
 
+  // Effects 
   useEffect(() => {
     fetchCountries();
   }, [fetchCountries]);
@@ -142,7 +134,7 @@ export function useCountriesData() {
     setYear(parseInt(newYear));
   }, []);
 
-  const handleSearchChange = useCallback((term) => {
+  const handleSearch = useCallback((term) => {
     setSearchTerm(term);
   }, []);
 
@@ -160,6 +152,6 @@ export function useCountriesData() {
     // Handlers
     handleSort,
     handleYearChange,
-    handleSearchChange
+    handleSearch
   };
 }
