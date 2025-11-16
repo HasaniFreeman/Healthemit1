@@ -12,6 +12,11 @@ function DataExplorerSection({
   onSearch,
   onSort
 }) {
+
+  // Show top 5 only table too long 
+  const displayedCountries = countries.slice(0, 5);
+
+
   return (
     <section>
       <h2>Country Data Explorer</h2>
@@ -32,7 +37,7 @@ function DataExplorerSection({
       </div>
 
       <CountriesTable
-        countries={countries}
+        countries={displayedCountries}
         searchTerm={searchTerm}
         sortConfig={sortConfig}
         onSort={onSort}
