@@ -103,7 +103,6 @@ function HomePage() {
 
       <GlobalStatsSection
         year={data.year}
-        globalStats={data.globalStats}
       />
 
       <WorldMapSection
