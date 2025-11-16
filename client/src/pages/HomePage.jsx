@@ -33,6 +33,14 @@ import Footer from '../components/Footer';
  * @component
  * @returns {JSX.Element} Complete home page with all sections
  */
+
+
+// Memoize dynamic component of world map, and data explorer section
+const MemoizedWorldMapSection = memo(WorldMapSection);
+const MemoizedDataExplorerSection = memo(DataExplorerSection);
+
+
+
 function HomePage() {
   const data = useCountriesData();
   const [selection, setSelection] = useState({
@@ -74,6 +82,8 @@ function HomePage() {
 
     fetchData();
   }, [selection]);
+
+
   if (data.loading) {
     return (
       <div className="home-page">
@@ -106,12 +116,12 @@ function HomePage() {
         globalStats={data.globalStats}
       />
 
-      <WorldMapSection
+      <MemoizedWorldMapSection
         year={data.year}
         countries={data.countries}
       />
 
-      <DataExplorerSection
+      <MemoizedDataExplorerSection
         year={data.year}
         countries={data.countries}
         totalCount={data.totalCount}
