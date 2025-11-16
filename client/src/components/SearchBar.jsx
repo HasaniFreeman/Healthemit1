@@ -24,26 +24,13 @@ import { useRef, useCallback } from 'react';
  *   />
  * )
  */
-function SearchBar({ searchTerm, onSearch }) {
+function SearchBar({ onSearch }) {
 
   const inputRef = useRef(null);
 
   const handleSearchClick = useCallback(() => {
     const value = inputRef.current.value;
     onSearch(value);
-  }, [onSearch]);
-
-  
-  const handleClearClick = useCallback(() => {
-    inputRef.current.value = '';
-    onSearch('');
-  }, [onSearch]);
-
-  const handleKeyPress = useCallback((e) => {
-    if (e.key === 'Enter') {
-      const value = inputRef.current.value;
-      onSearch(value);
-    }
   }, [onSearch]);
 
   return (
@@ -56,7 +43,6 @@ function SearchBar({ searchTerm, onSearch }) {
           type="text"
           placeholder="Type to search"
           defaultValue=""
-          onKeyPress={handleKeyPress}
         />
         <button 
           onClick={handleSearchClick}
@@ -65,15 +51,6 @@ function SearchBar({ searchTerm, onSearch }) {
         >
           Search
         </button>
-        {searchTerm && (
-          <button 
-            onClick={handleClearClick}
-            className="clear-button"
-            type="button"
-          >
-            Clear
-          </button>
-        )}
       </div>
     </div>
   );
