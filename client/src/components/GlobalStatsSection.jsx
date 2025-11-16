@@ -55,7 +55,7 @@ function GlobalStatsSection({ year }) {
         console.error('Error fetching statistics', error);
         setError(error.message);
       }
-    }
+    };
     fetchGlobalStats();
   }, [year]);
 

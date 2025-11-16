@@ -47,7 +47,7 @@ export function useCountriesData() {
   const [sortConfig, setSortConfig] = useState({key: null, direction: 'asc'});
   const [searchTerm, setSearchTerm] = useState('');
 
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+
   const [totalCount, setTotalCount] = useState(0);
 
   // API Call
@@ -74,15 +74,7 @@ export function useCountriesData() {
       if (result.success) {
         setCountries(result.data);
         
-        if (debouncedSearch) {
-          const totalResponse = await fetch(`/api/countries/?year=${year}`);
-          const totalResult = await totalResponse.json();
-          if (totalResult.success) {
-            setTotalCount(totalResult.count);
-          }
-        } else {
-          setTotalCount(result.count);
-        }
+        setTotalCount(result.count);
         setError(null);
       } else {
         setError('Failed to load countries data');
