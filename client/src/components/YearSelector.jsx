@@ -8,7 +8,25 @@ const AVAILABLE_YEARS = [
   2002, 2001, 2000
 ];
 
-
+/**
+ * YearSelector Component
+ * 
+ * Dropdown selector for choosing a year between 2000 and 2022.
+ * Triggers the onYearChange callback when a new year is selected.
+ * 
+ * @component
+ * @param {number} props.selectedYear - Currently selected year
+ * @param {Function} props.onYearChange - Callback function called with new year value when changed
+ * @returns {JSX.Element} Year selection dropdown
+ * 
+ * @example
+ * return (
+ *   <YearSelector 
+ *     selectedYear={2022} 
+ *     onYearChange={onYearChange} 
+ *   />
+ * )
+ */
 function YearSelector({ selectedYear, onYearChange }) {
   return (
     <div className="filter-group">
