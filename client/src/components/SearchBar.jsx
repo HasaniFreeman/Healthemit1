@@ -1,3 +1,6 @@
+import { useRef, useCallback } from 'react';
+
+
 /**
  * SearchBar Component
  * 
@@ -21,17 +24,57 @@
  *   />
  * )
  */
-function SearchBar({ searchTerm, onSearchChange }) {
+function SearchBar({ searchTerm, onSearch }) {
+
+  const inputRef = useRef(null);
+
+  const handleSearchClick = useCallback(() => {
+    const value = inputRef.current.value;
+    onSearch(value);
+  }, [onSearch]);
+
+  
+  const handleClearClick = useCallback(() => {
+    inputRef.current.value = '';
+    onSearch('');
+  }, [onSearch]);
+
+  const handleKeyPress = useCallback((e) => {
+    if (e.key === 'Enter') {
+      const value = inputRef.current.value;
+      onSearch(value);
+    }
+  }, [onSearch]);
+
   return (
-    <div className="filter-group">
+    <div className="filter-group search-group">
       <label htmlFor="search">Search Country:</label>
-      <input
-        id="search"
-        type="text"
-        placeholder="Type to search"
-        value={searchTerm}
-        onChange={(e) => onSearchChange(e.target.value)}
-      />
+      <div className="search-container">
+        <input
+          id="search"
+          ref={inputRef}
+          type="text"
+          placeholder="Type to search"
+          defaultValue=""
+          onKeyPress={handleKeyPress}
+        />
+        <button 
+          onClick={handleSearchClick}
+          className="search-button"
+          type="button"
+        >
+          Search
+        </button>
+        {searchTerm && (
+          <button 
+            onClick={handleClearClick}
+            className="clear-button"
+            type="button"
+          >
+            Clear
+          </button>
+        )}
+      </div>
     </div>
   );
 }
