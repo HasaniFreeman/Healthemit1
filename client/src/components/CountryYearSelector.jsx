@@ -1,6 +1,6 @@
 import '../CountryYearSelector.css';
 import { useState, useEffect } from 'react';
-
+/* eslint-disable max-len */
 /**
  * CountryYearSelector Component
  * 
@@ -27,7 +27,7 @@ import { useState, useEffect } from 'react';
  * }
  * return <CountryYearSelector onSelectionChange={handleSelectionChange} />;
  */
-/* eslint-disable max-len */
+
 export default function CountryYearSelector({ onSelectionChange }) {
   const [allCountries, setAllCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(null);

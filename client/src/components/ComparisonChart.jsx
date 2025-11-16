@@ -1,4 +1,5 @@
 import ReactApexChart from 'react-apexcharts';
+/* eslint-disable max-len */
 /**
  * ComparisonChart Component
  * 
@@ -44,7 +45,7 @@ import ReactApexChart from 'react-apexcharts';
  * ];
  * return <ComparisonChart data={rangeData} />;
  */
-/* eslint-disable max-len */
+
 export default function ComparisonChart({ data = [] }) {
   const items = Array.isArray(data) ? data : [];
   if (items.length === 0) {
