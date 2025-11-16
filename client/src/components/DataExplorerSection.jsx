@@ -59,7 +59,6 @@ function DataExplorerSection({
         />
         
         <SearchBar 
-          searchTerm={searchTerm} 
           onSearchChange={onSearchChange} 
         />
         
