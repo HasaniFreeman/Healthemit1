@@ -1,3 +1,39 @@
+/**
+ * CountriesTable Component
+ * 
+ * Displays a sortable table of country data with columns for country name,
+ * population, total CO2, CO2 per capita, and life expectancy. Clicking column
+ * headers triggers sorting.
+ * @component
+ * @param {Object} props - Component props
+ * @param {Array<Object>} props.countries - Array of country data objects to display
+ * @param {string} props.countries[].country - Country name
+ * @param {number} props.countries[].population - Country population
+ * @param {number} props.countries[].co2 - Total CO2 emissions in megatons
+ * @param {number} props.countries[].co2PerCapita - CO2 per capita in tons
+ * @param {number} props.countries[].lifeExpectancy - Average life expectancy in years
+ * @param {string} props.searchTerm - Current search term 
+ * @param {Object} props.sortConfig - Current sort configuration
+ * @param {string} props.sortConfig.key - Column currently being sorted
+ * @param {string} props.sortConfig.direction - Sort direction ('asc' or 'desc')
+ * @param {Function} props.onSort - Callback function called with column key when header is clicked
+ * @returns {JSX.Element} Sortable table of country data
+ * 
+ * @example
+ * const countries = [
+ *   { country: "Canada", population: 38000000, 
+ *     co2: 550.3, co2PerCapita: 14.2, lifeExpectancy: 82.9 }
+ * ];
+ * 
+ * return (
+ *   <CountriesTable
+ *     countries={displayedCountries}
+        searchTerm={searchTerm}
+        sortConfig={sortConfig}
+        onSort={onSort}
+ *   />
+ * )
+ */
 function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
   
   
