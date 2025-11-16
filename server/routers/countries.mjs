@@ -791,6 +791,83 @@ router.get('/:country', async (req, res, next) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/countries/{country}/{year}/totals:
+ *   get:
+ *     summary: Get CO2 and population totals for a specific country and year
+ *     description: Returns only CO2 emissions and population data for a single
+ *       country in a specific year
+ *     tags:
+ *       - Country Details
+ *     parameters:
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Country name (case-sensitive)
+ *         example: "Canada"
+ *       - in: path
+ *         name: year
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 2000
+ *           maximum: 2022
+ *         description: Year to fetch data for
+ *         example: 2022
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved country totals
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     co2:
+ *                       type: number
+ *                       description: Total CO2 emissions in megatons
+ *                       example: 550.3
+ *                     population:
+ *                       type: number
+ *                       description: Total population
+ *                       example: 38000000
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Invalid year"
+ *       404:
+ *         description: No data found for specified country and year
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "No data found for the specified country and year"
+ *       500:
+ *         description: Server error
+ */
 router.get('/:country/:year/totals', async (req, res, next) => {
   try {
     const country = req.params.country;
@@ -827,6 +904,8 @@ router.get('/:country/:year/totals', async (req, res, next) => {
     next(error);
   }
 });
+
+
 
 /**
  * @swagger
@@ -916,6 +995,7 @@ router.get('/:country/:year/totals', async (req, res, next) => {
  *       500:
  *         description: Server error
  */
+
 router.get('/:country/:year', async (req, res, next) => {
   try {
 
