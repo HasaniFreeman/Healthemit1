@@ -11,6 +11,7 @@ import CountryProfile from './CountryProfile.jsx';
 import CountryYearSelector from '../components/CountryYearSelector';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
+import { memo } from 'react';
 
 /**
  * HomePage Component

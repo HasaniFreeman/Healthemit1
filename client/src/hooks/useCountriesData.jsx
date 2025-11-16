@@ -45,6 +45,8 @@ export function useCountriesData() {
   const [error, setError] = useState(null);
   const [year, setYear] = useState(2022);
   const [sortConfig, setSortConfig] = useState({key: null, direction: 'asc'});
+
+  // Search term is supposed to only update when the button associated is clicked
   const [searchTerm, setSearchTerm] = useState('');
   const [globalStats, setGlobalStats] = useState({
     avgLifeExpectancy: '0',
