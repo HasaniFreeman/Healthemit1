@@ -59,10 +59,6 @@ export function useCountriesData() {
         year: year.toString()
       });
 
-      if (debouncedSearch) {
-        params.append('search', debouncedSearch);
-      }
-
       if (sortConfig.key) {
         params.append('sortBy', sortConfig.key);
         params.append('sortOrder', sortConfig.direction);
@@ -85,7 +81,7 @@ export function useCountriesData() {
     } finally {
       setLoading(false);
     }
-  }, [year, debouncedSearch, sortConfig.key, sortConfig.direction]);
+  }, [year, sortConfig.key, sortConfig.direction]);
 
   useEffect(() => {
     fetchCountries();
