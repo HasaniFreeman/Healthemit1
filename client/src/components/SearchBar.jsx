@@ -2,20 +2,22 @@
  * SearchBar Component
  * 
  * Text input for filtering countries by name. Supports real-time search
- * with debouncing handled by the parent component.
+ * with Search/Clear buttons. User can type whatever he/she wants and when ready
+ * he can click on Search to trigger an API call. onSearch is only called when Search button
+ * is clicked
  * 
  * @component
  * @param {Object} props - Component props
  * @param {string} props.searchTerm - Current search term value
- * @param {Function} props.onSearchChange - Callback function called 
- * with new search term on input change
+ * @param {Function} props.onSearch - Callback function called 
+ * with current value of the input field
  * @returns {JSX.Element} Search input field with label
  * 
  * @example
  * return (
  *   <SearchBar 
  *     searchTerm="canada" 
- *     onSearchChange={(term) => setSearch(term)} 
+ *     onSearch={(term) => setSearch(term)} 
  *   />
  * )
  */
