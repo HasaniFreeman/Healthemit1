@@ -532,9 +532,9 @@ router.get('/years', async (req, res, next) => {
   try {
     const years = await db.collection.distinct('year');
 
-    const numericYears = years
-      .map((year) => Number(year))
-      .filter((year) => Number.isFinite(year));
+    const numericYears = years.
+      map((year) => Number(year)).
+      filter((year) => Number.isFinite(year));
 
     const sortedYears = numericYears.sort((a, b) => a - b);
 

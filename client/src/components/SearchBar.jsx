@@ -1,12 +1,14 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 
 function SearchBar({ onSearch }) {
+  
+  // Ref instead of directly accessing the DOM
+  const inputRef = useRef(null);
 
-  const handleSearchClick = useCallback((e) => {
-    // Sibling of button, input
-    const input = e.currentTarget.parentElement.querySelector('input');
-    const value = input.value;
-    onSearch(value);
+  const handleSearchClick = useCallback(() => {
+    if (inputRef.current) {
+      onSearch(inputRef.current.value);
+    }
   }, [onSearch]);
 
   return (
@@ -14,6 +16,7 @@ function SearchBar({ onSearch }) {
       <label htmlFor="search">Search Country:</label>
       <div className="search-container">
         <input
+          ref={inputRef}
           id="search"
           type="text"
           placeholder="Type to search"
@@ -27,7 +30,6 @@ function SearchBar({ onSearch }) {
         >
           Search
         </button>
-        
       </div>
     </div>
   );
