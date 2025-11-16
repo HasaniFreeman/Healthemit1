@@ -45,7 +45,7 @@ function DataExplorerSection({
   searchTerm,
   sortConfig,
   onYearChange,
-  onSearchChange,
+  onSearch,
   onSort
 }) {
   return (
@@ -59,7 +59,7 @@ function DataExplorerSection({
         />
         
         <SearchBar 
-          onSearchChange={onSearchChange} 
+          onSearch={onSearch} 
         />
         
         <div className="results-count">
