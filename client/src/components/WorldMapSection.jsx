@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { countryCoordinates } from '../utils/countryCoordinates';
 
-// Custom Marker Icon
 const customIcon = new Icon({
   iconUrl: markerImage,
   iconSize: [38, 38],
@@ -27,14 +26,17 @@ const customIcon = new Icon({
 function MapUpdater({ countries }) {
   const map = useMap();
   
+  // Updates on countries.length change, to generated a new map, otherwise it should never cause
+  // a re-render
   useEffect(() => {
     if (countries.length > 0) {
       map.setView([20, 0], 2);
     }
-  }, [countries, map]);
+  }, [countries.length, map]); 
   
   return null;
 }
+
 
 /**
  * WorldMapSection Component
@@ -70,9 +72,10 @@ function MapUpdater({ countries }) {
  * )
  */
 function WorldMapSection({ year, countries }) {
-  // Filter countries that have coordinates
-  const countriesWithCoords = countries.filter(country => 
-    countryCoordinates[country.country]
+  // Memoize filtered countries to prevent re-rendering 
+  const countriesWithCoords = useMemo(() => 
+    countries.filter(country => countryCoordinates[country.country]),
+  [countries]
   );
 
   return (

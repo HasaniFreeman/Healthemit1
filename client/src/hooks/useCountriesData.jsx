@@ -1,43 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 
-/**
- * Custom hook for managing countries data, filters, and statistics
- * 
- * Handles all API calls for my view, state management, and user interactions for the countries
- * data visualization. Provides debounced search, sorting, filtering by year, and
- * fetches both individual country data and global statistics.
- * 
- * Features:
- * - Fetches countries data with filtering and sorting
- * - Fetches global statistics (averages and totals)
- * - Debounced search input (300ms delay), doesn't work right now, I know why, to be optimized
- * in Phase 3
- * - Year selection (2000-2022)
- * - Column sorting (ascending/descending)
- * - Loading and error states
- * 
- * @hook
- * @returns {Object} Countries data and control functions
- * @returns {Array<Object>} countries - Array of country data objects
- * @returns {boolean} loading - Loading state indicator
- * @returns {string|null} error - Error message if fetch fails, null otherwise
- * @returns {number} year - Currently selected year
- * @returns {string} searchTerm - Current search input value
- * @returns {Object} sortConfig - Current sort configuration
- * @returns {string} sortConfig.key - Column being sorted (e.g., 'population', 'co2')
- * @returns {string} sortConfig.direction - Sort direction ('asc' or 'desc')
- * @returns {Object} globalStats - Global statistics object
- * @returns {string} globalStats.avgLifeExpectancy - Average life expectancy
- * @returns {string} globalStats.avgCo2PerCapita - Average CO2 per capita
- * @returns {number} globalStats.totalPopulation - Total global population
- * @returns {string} globalStats.totalCo2 - Total CO2 emissions
- * @returns {number} totalCount - Total number of countries (before filtering)
- * @returns {Function} handleSort - Function to handle column sort: (columnKey: string) => void
- * @returns {Function} handleYearChange - Function to 
- * handle year change: (year: number|string) => void
- * @returns {Function} handleSearchChange - Function to handle search input: (term: string) => void
- * 
- */
 export function useCountriesData() {
   // State
   const [countries, setCountries] = useState([]);
@@ -45,6 +7,8 @@ export function useCountriesData() {
   const [error, setError] = useState(null);
   const [year, setYear] = useState(2022);
   const [sortConfig, setSortConfig] = useState({key: null, direction: 'asc'});
+
+  // Search term is supposed to only update when the button associated is clicked
   const [searchTerm, setSearchTerm] = useState('');
   const [globalStats, setGlobalStats] = useState({
     avgLifeExpectancy: '0',
@@ -52,16 +16,7 @@ export function useCountriesData() {
     totalPopulation: 0,
     totalCo2: '0'
   });
-  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [totalCount, setTotalCount] = useState(0);
-
-  // Debounce logic, doesn't work need to refactor in Phase 3
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
 
   // API Calls
   const fetchStatistics = useCallback(async() => {
@@ -83,8 +38,8 @@ export function useCountriesData() {
         year: year.toString()
       });
 
-      if (debouncedSearch) {
-        params.append('search', debouncedSearch);
+      if (searchTerm) {
+        params.append('search', searchTerm);
       }
 
       if (sortConfig.key) {
@@ -98,7 +53,7 @@ export function useCountriesData() {
       if (result.success) {
         setCountries(result.data);
         
-        if (debouncedSearch) {
+        if (searchTerm) {
           const totalResponse = await fetch(`/api/countries/?year=${year}`);
           const totalResult = await totalResponse.json();
           if (totalResult.success) {
@@ -117,8 +72,9 @@ export function useCountriesData() {
     } finally {
       setLoading(false);
     }
-  }, [year, debouncedSearch, sortConfig.key, sortConfig.direction]);
+  }, [year, searchTerm, sortConfig.key, sortConfig.direction]);
 
+  // Effects 
   useEffect(() => {
     fetchCountries();
   }, [fetchCountries]);
@@ -142,7 +98,7 @@ export function useCountriesData() {
     setYear(parseInt(newYear));
   }, []);
 
-  const handleSearchChange = useCallback((term) => {
+  const handleSearch = useCallback((term) => {
     setSearchTerm(term);
   }, []);
 
@@ -160,6 +116,6 @@ export function useCountriesData() {
     // Handlers
     handleSort,
     handleYearChange,
-    handleSearchChange
+    handleSearch
   };
 }
