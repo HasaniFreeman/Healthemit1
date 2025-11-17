@@ -118,7 +118,7 @@ function HomePage() {
         searchTerm={data.searchTerm}
         sortConfig={data.sortConfig}
         onYearChange={data.handleYearChange}
-        onSearchChange={data.handleSearchChange}
+        onSearch={data.handleSearch}
         onSort={data.handleSort}
       />
 
