@@ -57,38 +57,40 @@ export default function ComparisonChart({ data = [] }) {
     const r = items[0];
     const series = [
       { name: 'Life Expectancy (yrs)', type: 'column', data: [Number(r.lifeExpectancy).toFixed(2)] },
-      { name: 'CO₂ Emission (million tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
+      { name: 'CO₂ Emission (Tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
+      { name: 'Population ', type: 'column', data: [Number(r.population / 10000000).toFixed(2)]}
     ];
     const options = {
       chart: { type: 'line', stacked: false },
       xaxis: { categories: [String(r.year)] },
       yaxis: [
         { title: { text: 'Life Expectancy' } },
-        { opposite: true, title: { text: 'CO₂ Emission' } },
+        { opposite: true, title: { text: 'CO₂ Emission, Population (Million)' }},
       ],
       legend: { position: 'top' },
       title: { text: `${r.country} — ${r.year}` },
       dataLabels: { enabled: false },
     };
-    return <ReactApexChart options={options} series={series} type="line" height={340} width={520}/>;
+    return <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>;
   }
   // YEAR RANGE → two lines
   const categories = items.map(x => String(x.year));
   const series = [
     { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy).toFixed(2)) },
-    { name: 'CO₂ Emission (million tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
+    { name: 'CO₂ Emission (tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
+    { name: 'Population ', type: 'line', data: items.map(x => [Number(x.population / 1000000).toFixed(2)])}
   ];
   const options = {
     chart: { type: 'line' },
     xaxis: { categories },
     yaxis: [
       { title: { text: 'Life Expectancy' } },
-      { opposite: true, title: { text: 'CO₂ Emission' } },
+      { opposite: true, title: { text: 'CO₂ Emission, Population (Million)' } },
     ],
     legend: { position: 'top' },
     title: { text: `${items[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
     dataLabels: { enabled: false },
   };
-  return <ReactApexChart options={options} series={series} type="line" height={340} width={520} />;
+  return <ReactApexChart options={options} series={series} type="line" height={600} width={900} />;
 
 }

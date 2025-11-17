@@ -844,25 +844,10 @@ router.get('/:country', async (req, res, next) => {
  *                       type: number
  *                       description: Average life expectancy in years
  *                       example: 82.9
- *                     healthExpend:
+ *                     population:
  *                       type: number
- *                       description: Health expenditure
- *                       example: 10
- *       400:
- *         description: Validation error
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                   example: false
- *                 error:
- *                   type: string
- *                   example: "Validation failed"
- *                 details:
- *                   type: object
+ *                       description: population
+ *                       example: 500000
  *       404:
  *         description: Data not found for specified country and year
  *         content:
@@ -916,7 +901,7 @@ router.get('/:country/:year', async (req, res, next) => {
       year: 1,
       co2: 1,
       lifeExpectancy: 1,
-      healthExpend: 1
+      population: 1
     };
     const result = await db.findByCountryYear(country, year, projection);
 
