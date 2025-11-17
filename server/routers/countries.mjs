@@ -15,7 +15,6 @@ const VALIDATION = {
 };
 
 
-
 // Vallidation of middleware functions BELOW: 
 
 // YEAR MUST BE BETWEEN 2000 and 2022
@@ -184,7 +183,7 @@ const validateCountryName = (country) => {
  *                   type: string
  *                   example: "Database connection error"
  */
-router.get('/stats', async (req, res) => {
+router.get('/stats', async (req, res, next) => {
   try {
 
     // Validate the year parameter
@@ -245,12 +244,7 @@ router.get('/stats', async (req, res) => {
       }
     });
   } catch (error) {
-    console.error('Error in GET /api/countries/stats', error);
-    res.status(500).json({
-      success: false,
-      error: 'Failed to fetch global statistics for a given year',
-      message: error.message
-    });
+    next(error);
   }
 });
 
@@ -382,7 +376,7 @@ router.get('/stats', async (req, res) => {
  *                 message:
  *                   type: string
  */
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
   try {
 
     // Validate query parameters
@@ -486,12 +480,7 @@ router.get('/', async (req, res) => {
       data: countries
     });
   } catch (error) {
-    console.error('Error in GET /api/countries', error);
-    res.status(500).json({
-      success: false,
-      error: 'Failed to fetch countries data',
-      message: error.message
-    });
+    next(error);
   }
 });
 
