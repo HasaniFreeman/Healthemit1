@@ -86,7 +86,7 @@ function HomePage() {
    * Handle column sort in table
    * @param {string} key - Column key to sort by
    */
-  const handleSort = useCallback((key) => {
+  const handleSort = (key) => {
     setSortConfig(prevConfig => {
       let direction = 'asc';
       if (prevConfig.key === key && prevConfig.direction === 'asc') {
@@ -94,15 +94,15 @@ function HomePage() {
       }
       return { key, direction };
     });
-  }, []);
+  };
 
   /**
    * Handle year selection change
    * @param {number|string} newYear - Selected year
    */
-  const handleYearChange = useCallback((newYear) => {
+  const handleYearChange = newYear => {
     setYear(parseInt(newYear));
-  }, []);
+  };
 
 
   return (
