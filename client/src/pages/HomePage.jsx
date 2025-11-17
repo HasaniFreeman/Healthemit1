@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'; 
+import { useState, useEffect, useCallback } from 'react';
 import './HomePage.css';
 import HeroSection from '../components/HeroSection';
 import IntroSection from '../components/IntroSection';
@@ -17,6 +17,11 @@ import Comparison from './Comparison';
  * and global health data visualization with interactive filtering, sorting,
  * and searching capabilities.
  * 
+ * Manages shared state across multiple child components:
+ * - Year selection (affects GlobalStats, WorldMap, DataExplorer)
+ * - Countries data (affects WorldMap, DataExplorer)
+ * - Sort configuration (affects DataExplorer table)
+ * 
  * Features:
  * - Hero banner with app title
  * - Introduction and usage instructions
@@ -25,27 +30,23 @@ import Comparison from './Comparison';
  * - Interactive world map with country markers
  * - Searchable and sortable country data table
  * - Year selection (2000-2022)
- * - Country profile view
- * - Country comparison chart
+ * - Country comparison interface
  * 
  * @component
  * @returns {JSX.Element} Complete home page with all sections
  */
 function HomePage() {
-
-  // Shared state, used by multiple components 
-  // World Map, Data Explorer Section, Global Stats Section
+  // Shared state year, countries and sortConfig
   const [year, setYear] = useState(2022);
   const [countries, setCountries] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
-  // UI state (error, loading states)
+  // UI state
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   /**
-   * Fetch countries data based on current filters
+   * Fetch countries data based on current year and sort configuration
    */
   const fetchCountries = useCallback(async () => {
     try {
@@ -53,10 +54,6 @@ function HomePage() {
       const params = new URLSearchParams({
         year: year.toString()
       });
-
-      if (searchTerm) {
-        params.append('search', searchTerm);
-      }
 
       if (sortConfig.key) {
         params.append('sortBy', sortConfig.key);
@@ -78,15 +75,15 @@ function HomePage() {
     } finally {
       setLoading(false);
     }
-  }, [year, searchTerm, sortConfig.key, sortConfig.direction]);
+  }, [year, sortConfig]);
 
-  // Fetch countries when filters change
+  // Fetch countries when year or sort changes
   useEffect(() => {
     fetchCountries();
   }, [fetchCountries]);
 
   /**
-   * Handle column sorting in table
+   * Handle column sort in table
    * @param {string} key - Column key to sort by
    */
   const handleSort = useCallback((key) => {
@@ -107,13 +104,25 @@ function HomePage() {
     setYear(parseInt(newYear));
   }, []);
 
-  /**
-   * Handle search term change
-   * @param {string} term - Search term
-   */
-  const handleSearch = useCallback((term) => {
-    setSearchTerm(term);
-  }, []);
+  if (loading) {
+    return (
+      <div className="home-page">
+        <div className="loading">Loading countries data...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="home-page">
+        <div className="error">
+          <h2>Error</h2>
+          <p>{error}</p>
+        </div>
+      </div>
+    );
+  }
+
 
   return (
     <div className="home-page">
@@ -123,23 +132,20 @@ function HomePage() {
 
       <DataAttributionSection />
 
-      {/* Sends a shared year state */}
       <GlobalStatsSection year={year} />
 
-      {/* Receives shared state of year and countries */}
       <WorldMapSection year={year} countries={countries} />
 
       <DataExplorerSection
         year={year}
         countries={countries}
-        searchTerm={searchTerm}
         sortConfig={sortConfig}
         onYearChange={handleYearChange}
-        onSearch={handleSearch}
         onSort={handleSort}
       />
 
       <ComparisonChart />
+
       <Comparison />
 
       <Footer />
