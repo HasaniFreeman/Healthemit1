@@ -104,25 +104,6 @@ function HomePage() {
     setYear(parseInt(newYear));
   }, []);
 
-  if (loading) {
-    return (
-      <div className="home-page">
-        <div className="loading">Loading countries data...</div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="home-page">
-        <div className="error">
-          <h2>Error</h2>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
-  }
-
 
   return (
     <div className="home-page">
@@ -132,17 +113,37 @@ function HomePage() {
 
       <DataAttributionSection />
 
-      <GlobalStatsSection year={year} />
+      {/* Made the loading indicator inline when fetching data */}
+      {loading && 
+        <div className="inline-loading">
+          Updating data...
+        </div>
+      }
 
-      <WorldMapSection year={year} countries={countries} />
+      {/* Made the error inline when there's an error */}
+      {error && 
+        <div className="inline-error">
+          Error: {error} 
+        </div>
+      }
 
-      <DataExplorerSection
-        year={year}
-        countries={countries}
-        sortConfig={sortConfig}
-        onYearChange={handleYearChange}
-        onSort={handleSort}
-      />
+      {!loading && !error && 
+        <GlobalStatsSection year={year} />
+      }
+
+      {!loading && !error && 
+        <WorldMapSection year={year} countries={countries} />
+      }
+
+      {!loading && !error && 
+        <DataExplorerSection
+          year={year}
+          countries={countries}
+          sortConfig={sortConfig}
+          onYearChange={handleYearChange}
+          onSort={handleSort}
+        />
+      }
 
       <ComparisonChart />
 
