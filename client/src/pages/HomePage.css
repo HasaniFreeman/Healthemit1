@@ -764,11 +764,6 @@ section h3 {
     min-width: 100%;
   }
 
-  .results-count {
-    margin-left: 0;
-    text-align: center;
-  }
-
   .table-wrapper {
     overflow-x: auto;
   }
