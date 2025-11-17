@@ -71,7 +71,7 @@ export default function ComparisonChart({ data = [] }) {
       title: { text: `${r.country} — ${r.year}` },
       dataLabels: { enabled: false },
     };
-    return <ReactApexChart options={options} series={series} type="line" height={340} width={520}/>;
+    return <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>;
   }
   // YEAR RANGE → two lines
   const categories = items.map(x => String(x.year));
@@ -91,6 +91,6 @@ export default function ComparisonChart({ data = [] }) {
     title: { text: `${items[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
     dataLabels: { enabled: false },
   };
-  return <ReactApexChart options={options} series={series} type="line" height={340} width={520} />;
+  return <ReactApexChart options={options} series={series} type="line" height={600} width={900} />;
 
 }
