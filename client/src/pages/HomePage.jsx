@@ -32,7 +32,17 @@ import Comparison from './Comparison';
  * @returns {JSX.Element} Complete home page with all sections
  */
 function HomePage() {
-  const data = useCountriesData();
+
+  // Shared state, used by multiple components 
+  // World Map, Data Explorer Section, Global Stats Section
+  const [year, setYear] = useState(2022);
+  const [countries, setCountries] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+
+  // UI state
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   return (
     <div className="home-page">
