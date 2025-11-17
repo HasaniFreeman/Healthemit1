@@ -20,22 +20,17 @@ import { useCallback, useRef } from 'react';
  * )
  */
 function SearchBar({ onSearch }) {
-  
-  // Ref instead of directly accessing the DOM
-  const inputRef = useRef(null);
 
-  const handleSearchClick = useCallback(() => {
-    if (inputRef.current) {
-      onSearch(inputRef.current.value);
-    }
-  }, [onSearch]);
+
+  const handleSearchClick = () => {
+    onSearch(searchValue);
+  };
 
   return (
     <div className="filter-group search-group">
       <label htmlFor="search">Search Country:</label>
       <div className="search-container">
         <input
-          ref={inputRef}
           id="search"
           type="text"
           placeholder="Type to search"
