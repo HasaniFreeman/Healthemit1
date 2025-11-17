@@ -25,11 +25,11 @@ function Comparison({ country1, year }) {
   const globalTotalCo2 = parseFloat(globalStats.totalCo2);
 
   const calculatePopShare = (countryPopulation) => {
-    return ((countryPopulation / globalTotalPopulation) * 100).toFixed(2);
+    return (countryPopulation / globalTotalPopulation * 100).toFixed(2);
   };
   // Calculate CO2 share percentage
   const calculateCo2Share = (countryCo2) => {
-    return ((countryCo2 / globalTotalCo2) * 100).toFixed(2);
+    return (countryCo2 / globalTotalCo2 * 100).toFixed(2);
   };
 
   // Calculate responsibility ratio
@@ -89,23 +89,19 @@ function Comparison({ country1, year }) {
   useEffect(() => {
     
     const fetchCountryData = async (country, setData, setHealth) => {
-      try {
-        const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
-        const totalsData = await totalsResponse.json();
-        if (totalsData.success) {
-          setData(totalsData.data);
-        }else{
-          throw new Error(`No data for ${country}`);
-        }
-        const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
-        const healthData = await healthResponse.json();
-        if (healthData.success) {
-          setHealth(healthData.data);
-        }else{
-          throw new Error(`No data Health Data for ${country}`);
-        }
-      } catch (err) {
-        throw err;
+      const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
+      const totalsData = await totalsResponse.json();
+      if (totalsData.success) {
+        setData(totalsData.data);
+      } else {
+        throw new Error(`No data for ${country}`);
+      }
+      const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
+      const healthData = await healthResponse.json();
+      if (healthData.success) {
+        setHealth(healthData.data);
+      } else {
+        throw new Error(`No data Health Data for ${country}`);
       }
     };
 
@@ -146,11 +142,11 @@ function Comparison({ country1, year }) {
             onChange={(e) => setSelectedCountry1(e.target.value)}
           >
             <option value="">-- Choose a country --</option>
-            {allCountries.map(country => (
+            {allCountries.map(country =>
               <option key={country} value={country}>
                 {country}
               </option>
-            ))}
+            )}
           </select>
         </div>
 
@@ -162,11 +158,11 @@ function Comparison({ country1, year }) {
             onChange={(e) => setSelectedCountry2(e.target.value)}
           >
             <option value="">-- Choose a country --</option>
-            {allCountries.map(country => (
+            {allCountries.map(country =>
               <option key={country} value={country}>
                 {country}
               </option>
-            ))}
+            )}
           </select>
         </div>
 
@@ -175,13 +171,13 @@ function Comparison({ country1, year }) {
           <select
             id="year-select"
             value={selectedYear}
-            onChange={(e) => setSelectedYear(parseInt(e.target.value))}
+            onChange={e => setSelectedYear(parseInt(e.target.value))}
           >
-            {yearOptions.map(year => (
+            {yearOptions.map(year =>
               <option key={year} value={year}>
                 {year}
               </option>
-            ))}
+            )}
           </select>
         </div>
       </div>
@@ -189,7 +185,7 @@ function Comparison({ country1, year }) {
       {loading && <div>Loading...</div>}
       {error && <div className="error">Error: {error}</div>}
       
-      {country1Data && country2Data && country1Health && country2Health && (
+      {country1Data && country2Data && country1Health && country2Health &&
         <div className="comparison-results">
           {/* Country 1 Charts */}
           <div className="country-comparison-section">
@@ -357,7 +353,7 @@ function Comparison({ country1, year }) {
             </div>
           </div>
         </div>
-      )}
+      }
     </div>
   );
 }
