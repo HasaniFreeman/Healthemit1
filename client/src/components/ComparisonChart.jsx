@@ -1,4 +1,6 @@
 import ReactApexChart from 'react-apexcharts';
+import CountryYearSelector from './CountryYearSelector';
+import { useState, useEffect } from 'react';
 /* eslint-disable max-len */
 /**
  * ComparisonChart Component
@@ -46,15 +48,60 @@ import ReactApexChart from 'react-apexcharts';
  * return <ComparisonChart data={rangeData} />;
  */
 
-export default function ComparisonChart({ data = [] }) {
-  const items = Array.isArray(data) ? data : [];
-  if (items.length === 0) {
-    return <div style={{ padding: 12, opacity: 0.7 }}>Select a country and year(s)…</div>;
+export default function ComparisonChart() {
+  
+  const [selection, setSelection] = useState({
+    selectedCountry: '',
+    startYear: '',
+    endYear: ''
+  });
+  const [chartData, setChartData] = useState([]);
+
+  // Fetch data when selection changes
+  useEffect(() => {
+    const { selectedCountry, startYear, endYear } = selection;
+
+    if (!selectedCountry || !startYear) return;
+
+    const fetchData = async () => {
+      try {
+        let response;
+        if (!endYear) {
+          // Single year → fetch one document
+          response = await fetch(`/api/countries/${selectedCountry}/${startYear}`);
+          const json = await response.json();
+          if (json.success) {
+            setChartData([json.data]);
+          }
+        } else {
+          // Year range → fetch multiple
+          response = await fetch(`/api/countries/${selectedCountry}?startYear=${startYear}&endYear=${endYear}`);
+          const json = await response.json();
+          if (json.success){
+            setChartData(json.data);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    };
+
+    fetchData();
+  }, [selection]);
+
+
+
+  if (chartData.length === 0) {
+    return(
+      <div style={{ padding: 12, opacity: 0.7 }}>
+        <CountryYearSelector onSelectionChange={setSelection} />
+      </div>
+    );
   }
 
   // SINGLE YEAR → two bars
-  if (items.length === 1) {
-    const r = items[0];
+  if (chartData.length === 1) {
+    const r = chartData[0];
     const series = [
       { name: 'Life Expectancy (yrs)', type: 'column', data: [Number(r.lifeExpectancy).toFixed(2)] },
       { name: 'CO₂ Emission (Tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
@@ -71,14 +118,19 @@ export default function ComparisonChart({ data = [] }) {
       title: { text: `${r.country} — ${r.year}` },
       dataLabels: { enabled: false },
     };
-    return <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>;
+    return (
+      <div>
+        <CountryYearSelector onSelectionChange={setSelection} />
+        <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
+      </div>
+    );
   }
   // YEAR RANGE → two lines
-  const categories = items.map(x => String(x.year));
+  const categories = chartData.map(x => String(x.year));
   const series = [
-    { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy).toFixed(2)) },
-    { name: 'CO₂ Emission (tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
-    { name: 'Population ', type: 'line', data: items.map(x => [Number(x.population / 1000000).toFixed(2)])}
+    { name: 'Life Expectancy (yrs)', type: 'line', data: chartData.map(x => Number(x.lifeExpectancy).toFixed(2)) },
+    { name: 'CO₂ Emission (tonnes)', type: 'line', data: chartData.map(x => Number(x.co2).toFixed(2)) },
+    { name: 'Population ', type: 'line', data: chartData.map(x => [Number(x.population / 1000000).toFixed(2)])}
   ];
   const options = {
     chart: { type: 'line' },
@@ -88,9 +140,13 @@ export default function ComparisonChart({ data = [] }) {
       { opposite: true, title: { text: 'CO₂ Emission, Population (Million)' } },
     ],
     legend: { position: 'top' },
-    title: { text: `${items[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
+    title: { text: `${chartData[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
     dataLabels: { enabled: false },
   };
-  return <ReactApexChart options={options} series={series} type="line" height={600} width={900} />;
-
+  return (
+    <div>
+      <CountryYearSelector onSelectionChange={setSelection} />
+      <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
+    </div>
+  );
 }
