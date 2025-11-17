@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 /**
  * SearchBar Component
  * 
@@ -17,7 +19,7 @@
  * )
  */
 function SearchBar({ onSearch }) {
-
+  const [searchValue, setSearchValue] = useState('');
 
   const handleSearchClick = () => {
     onSearch(searchValue);
@@ -31,7 +33,8 @@ function SearchBar({ onSearch }) {
           id="search"
           type="text"
           placeholder="Type to search"
-          defaultValue=""
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
         />
         
         <button 
