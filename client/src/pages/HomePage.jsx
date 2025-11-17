@@ -7,10 +7,10 @@ import DataAttributionSection from '../components/DataAttributionSection';
 import GlobalStatsSection from '../components/GlobalStatsSection';
 import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
-import CountryProfile from './CountryProfile.jsx';
 import CountryYearSelector from '../components/CountryYearSelector';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
+import Comparison from './Comparison';
 
 /**
  * HomePage Component
@@ -121,10 +121,13 @@ function HomePage() {
         onSort={data.handleSort}
       />
 
-      <CountryProfile />
+
 
       <CountryYearSelector onSelectionChange={setSelection} />
       <ComparisonChart data={chartData}/>
+
+      <Comparison />
+
 
       <Footer />
     </div>
