@@ -34,63 +34,6 @@ import Footer from '../components/Footer';
  */
 function HomePage() {
   const data = useCountriesData();
-  const [selection, setSelection] = useState({
-    selectedCountry: '',
-    startYear: '',
-    endYear: ''
-  });
-  const [chartData, setChartData] = useState([]);
-
-  // Fetch data when selection changes
-  useEffect(() => {
-    const { selectedCountry, startYear, endYear } = selection;
-
-    if (!selectedCountry || !startYear) return;
-
-    const fetchData = async () => {
-      try {
-        let response;
-        if (!endYear) {
-          // Single year → fetch one document
-          response = await fetch(`/api/countries/${selectedCountry}/${startYear}`);
-          const json = await response.json();
-          if (json.success) {
-            setChartData([json.data]);
-          }
-        } else {
-          // Year range → fetch multiple
-          // eslint-disable-next-line max-len
-          response = await fetch(`/api/countries/${selectedCountry}?startYear=${startYear}&endYear=${endYear}`);
-          const json = await response.json();
-          if (json.success){
-            setChartData(json.data);
-          }
-        }
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
-    };
-
-    fetchData();
-  }, [selection]);
-  if (data.loading) {
-    return (
-      <div className="home-page">
-        <div className="loading">Loading countries data...</div>
-      </div>
-    );
-  }
-
-  if (data.error) {
-    return (
-      <div className="home-page">
-        <div className="error">
-          <h2>Error</h2>
-          <p>{data.error}</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="home-page">
@@ -118,9 +61,8 @@ function HomePage() {
         onSearch={data.handleSearch}
         onSort={data.handleSort}
       />
-
-      <CountryYearSelector onSelectionChange={setSelection} />
-      <ComparisonChart data={chartData}/>
+      
+      <ComparisonChart />
 
       <Footer />
     </div>
