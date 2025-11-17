@@ -8,6 +8,7 @@ import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
+import Comparison from './Comparison';
 
 /**
  * HomePage Component
@@ -61,6 +62,8 @@ function HomePage() {
       />
 
       <ComparisonChart />
+
+      <Comparison />
 
       <Footer />
     </div>
