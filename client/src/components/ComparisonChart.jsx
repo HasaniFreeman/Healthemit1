@@ -4,48 +4,47 @@ import { useState, useEffect } from 'react';
 /* eslint-disable max-len */
 /**
  * ComparisonChart Component
- * 
- * Displays a comparison chart of life expectancy and CO₂ emission data for a given country
- * and year (or range of years). The chart uses a mixed chart type with multiple Y-axes to 
- * show life expectancy and CO₂ emissions on separate scales.
  *
- * The chart adjusts based on whether a **single year** or a **range of years** is provided.
- * For a **single year**, it renders a bar chart with two bars (one for life expectancy and one 
- * for CO₂ emissions). For a **range of years**, it renders a line chart with two lines (one for 
- * each metric).
- * 
- * Guides used:
- * - https://apexcharts.com/react-chart-demos/mixed-charts/multiple-yaxis/
- * - https://apexcharts.com/react-chart-demos/column-charts/basic/
+ * Displays a comparison chart of life expectancy, CO₂ emissions, and population
+ * for a selected country and year (single year) or a range of years.
+ *
+ * The user chooses a country and either:
+ *  - a **single year**, which produces a **bar chart** with three bars:
+ *      • Life Expectancy  
+ *      • CO₂ Emissions  
+ *      • Population (scaled)
+ *
+ *  - a **range of years**, which produces a **line chart** with three lines:
+ *      • Life Expectancy over time  
+ *      • CO₂ Emissions over time  
+ *      • Population over time
+ *
+ * Data is fetched dynamically from:
+ *   - `/api/countries/:country/:year` for a single year
+ *   - `/api/countries/:country?startYear=x&endYear=y` for ranges
+ *
+ * Population is converted to millions (single year) or millions/line series (range).
  *
  * @component
- * @param {Array} props.data - The data array containing the life expectancy and CO₂ emission data.
- *   Each object in the array should contain:
- *   - `country`: The country name (string).
- *   - `year`: The year of the data (number or string).
- *   - `lifeExpectancy`: The life expectancy in years (number).
- *   - `co2`: The CO₂ emissions in million tonnes (number).
+ * @returns {JSX.Element} A comparison chart with life expectancy, CO₂ emissions, and population.
  *
- * @returns {JSX.Element} A comparison chart (ApexCharts) with life expectancy and CO₂ emissions data.
- * 
  * @example
- * // Single year data
- * const singleYearData = [{
+ * // Single-year data example (returned by API)
+ * {
  *   country: 'USA',
  *   year: 2020,
  *   lifeExpectancy: 78.5,
- *   co2: 5000
- *   population: 100000
- * }];
- * return <ComparisonChart data={singleYearData} />;
- * 
- * // Multiple years data
- * const rangeData = [
- *   { country: 'USA', year: 2010, lifeExpectancy: 78.2, co2: 4700, population: 100000 },
- *   { country: 'USA', year: 2015, lifeExpectancy: 78.7, co2: 4850, population: 100023 },
- *   { country: 'USA', year: 2020, lifeExpectancy: 78.5, co2: 5000, population: 100032 },
- * ];
- * return <ComparisonChart data={rangeData} />;
+ *   co2: 5000,
+ *   population: 331002651
+ * }
+ *
+ * @example
+ * // Multiple-year data example
+ * [
+ *   { country: 'USA', year: 2010, lifeExpectancy: 78.2, co2: 4700, population: 309000000 },
+ *   { country: 'USA', year: 2015, lifeExpectancy: 78.7, co2: 4850, population: 321000000 },
+ *   { country: 'USA', year: 2020, lifeExpectancy: 78.5, co2: 5000, population: 331000000 }
+ * ]
  */
 
 export default function ComparisonChart() {
