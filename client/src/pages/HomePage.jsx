@@ -1,5 +1,5 @@
+import { useState, useEffect, useCallback } from 'react'; 
 import './HomePage.css';
-import { useCountriesData } from '../hooks/useCountriesData';
 import HeroSection from '../components/HeroSection';
 import IntroSection from '../components/IntroSection';
 import DataAttributionSection from '../components/DataAttributionSection';
@@ -40,9 +40,80 @@ function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
-  // UI state
+  // UI state (error, loading states)
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  /**
+   * Fetch countries data based on current filters
+   */
+  const fetchCountries = useCallback(async () => {
+    try {
+      setLoading(true);
+      const params = new URLSearchParams({
+        year: year.toString()
+      });
+
+      if (searchTerm) {
+        params.append('search', searchTerm);
+      }
+
+      if (sortConfig.key) {
+        params.append('sortBy', sortConfig.key);
+        params.append('sortOrder', sortConfig.direction);
+      }
+
+      const response = await fetch(`/api/countries/?${params.toString()}`);
+      const result = await response.json();
+
+      if (result.success) {
+        setCountries(result.data);
+        setError(null);
+      } else {
+        setError('Failed to load countries data');
+      }
+    } catch (error) {
+      setError('Error connecting to server');
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }, [year, searchTerm, sortConfig.key, sortConfig.direction]);
+
+  // Fetch countries when filters change
+  useEffect(() => {
+    fetchCountries();
+  }, [fetchCountries]);
+
+  /**
+   * Handle column sort in table
+   * @param {string} key - Column key to sort by
+   */
+  const handleSort = useCallback((key) => {
+    setSortConfig(prevConfig => {
+      let direction = 'asc';
+      if (prevConfig.key === key && prevConfig.direction === 'asc') {
+        direction = 'desc';
+      }
+      return { key, direction };
+    });
+  }, []);
+
+  /**
+   * Handle year selection change
+   * @param {number|string} newYear - Selected year
+   */
+  const handleYearChange = useCallback((newYear) => {
+    setYear(parseInt(newYear));
+  }, []);
+
+  /**
+   * Handle search term change
+   * @param {string} term - Search term
+   */
+  const handleSearch = useCallback((term) => {
+    setSearchTerm(term);
+  }, []);
 
   return (
     <div className="home-page">
