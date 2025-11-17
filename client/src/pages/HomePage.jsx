@@ -112,11 +112,10 @@ function HomePage() {
       <DataExplorerSection
         year={data.year}
         countries={data.countries}
-        totalCount={data.totalCount}
         searchTerm={data.searchTerm}
         sortConfig={data.sortConfig}
         onYearChange={data.handleYearChange}
-        onSearchChange={data.handleSearchChange}
+        onSearch={data.handleSearch}
         onSort={data.handleSort}
       />
 

@@ -1,11 +1,51 @@
-/* eslint-disable max-len */
-/* usingapexcharts to create comparison bar chart
- * & double axis line chart for life expectancy & CO2 data.
- * guides used to aid me: 
- * https://apexcharts.com/react-chart-demos/mixed-charts/multiple-yaxis/
- * https://apexcharts.com/react-chart-demos/column-charts/basic/
-*/
 import ReactApexChart from 'react-apexcharts';
+/* eslint-disable max-len */
+/**
+ * ComparisonChart Component
+ * 
+ * Displays a comparison chart of life expectancy and CO₂ emission data for a given country
+ * and year (or range of years). The chart uses a mixed chart type with multiple Y-axes to 
+ * show life expectancy and CO₂ emissions on separate scales.
+ *
+ * The chart adjusts based on whether a **single year** or a **range of years** is provided.
+ * For a **single year**, it renders a bar chart with two bars (one for life expectancy and one 
+ * for CO₂ emissions). For a **range of years**, it renders a line chart with two lines (one for 
+ * each metric).
+ * 
+ * Guides used:
+ * - https://apexcharts.com/react-chart-demos/mixed-charts/multiple-yaxis/
+ * - https://apexcharts.com/react-chart-demos/column-charts/basic/
+ *
+ * @component
+ * @param {Array} props.data - The data array containing the life expectancy and CO₂ emission data.
+ *   Each object in the array should contain:
+ *   - `country`: The country name (string).
+ *   - `year`: The year of the data (number or string).
+ *   - `lifeExpectancy`: The life expectancy in years (number).
+ *   - `co2`: The CO₂ emissions in million tonnes (number).
+ *
+ * @returns {JSX.Element} A comparison chart (ApexCharts) with life expectancy and CO₂ emissions data.
+ * 
+ * @example
+ * // Single year data
+ * const singleYearData = [{
+ *   country: 'USA',
+ *   year: 2020,
+ *   lifeExpectancy: 78.5,
+ *   co2: 5000
+ *   population: 100000
+ * }];
+ * return <ComparisonChart data={singleYearData} />;
+ * 
+ * // Multiple years data
+ * const rangeData = [
+ *   { country: 'USA', year: 2010, lifeExpectancy: 78.2, co2: 4700, population: 100000 },
+ *   { country: 'USA', year: 2015, lifeExpectancy: 78.7, co2: 4850, population: 100023 },
+ *   { country: 'USA', year: 2020, lifeExpectancy: 78.5, co2: 5000, population: 100032 },
+ * ];
+ * return <ComparisonChart data={rangeData} />;
+ */
+
 export default function ComparisonChart({ data = [] }) {
   const items = Array.isArray(data) ? data : [];
   if (items.length === 0) {
@@ -17,38 +57,40 @@ export default function ComparisonChart({ data = [] }) {
     const r = items[0];
     const series = [
       { name: 'Life Expectancy (yrs)', type: 'column', data: [Number(r.lifeExpectancy).toFixed(2)] },
-      { name: 'CO₂ Emission (million tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
+      { name: 'CO₂ Emission (Tonnes)', type: 'column', data: [Number(r.co2).toFixed(2)] },
+      { name: 'Population ', type: 'column', data: [Number(r.population / 10000000).toFixed(2)]}
     ];
     const options = {
       chart: { type: 'line', stacked: false },
       xaxis: { categories: [String(r.year)] },
       yaxis: [
         { title: { text: 'Life Expectancy' } },
-        { opposite: true, title: { text: 'CO₂ Emission' } },
+        { opposite: true, title: { text: 'CO₂ Emission, Population (Million)' }},
       ],
       legend: { position: 'top' },
       title: { text: `${r.country} — ${r.year}` },
       dataLabels: { enabled: false },
     };
-    return <ReactApexChart options={options} series={series} type="line" height={340} width={520}/>;
+    return <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>;
   }
   // YEAR RANGE → two lines
   const categories = items.map(x => String(x.year));
   const series = [
     { name: 'Life Expectancy (yrs)', type: 'line', data: items.map(x => Number(x.lifeExpectancy).toFixed(2)) },
-    { name: 'CO₂ Emission (million tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
+    { name: 'CO₂ Emission (tonnes)', type: 'line', data: items.map(x => Number(x.co2).toFixed(2)) },
+    { name: 'Population ', type: 'line', data: items.map(x => [Number(x.population / 1000000).toFixed(2)])}
   ];
   const options = {
     chart: { type: 'line' },
     xaxis: { categories },
     yaxis: [
       { title: { text: 'Life Expectancy' } },
-      { opposite: true, title: { text: 'CO₂ Emission' } },
+      { opposite: true, title: { text: 'CO₂ Emission, Population (Million)' } },
     ],
     legend: { position: 'top' },
     title: { text: `${items[0].country} — ${categories[0]}–${categories[categories.length - 1]}` },
     dataLabels: { enabled: false },
   };
-  return <ReactApexChart options={options} series={series} type="line" height={340} width={520} />;
+  return <ReactApexChart options={options} series={series} type="line" height={600} width={900} />;
 
 }

@@ -2,7 +2,6 @@ import YearSelector from './YearSelector';
 import SearchBar from './SearchBar';
 import CountriesTable from './CountriesTable';
 
-
 /**
  * DataExplorerSection Component
  * 
@@ -20,7 +19,7 @@ import CountriesTable from './CountriesTable';
  * @param {string} props.sortConfig.key - Column being sorted
  * @param {string} props.sortConfig.direction - Sort direction ('asc' or 'desc')
  * @param {Function} props.onYearChange - Callback when year is changed
- * @param {Function} props.onSearchChange - Callback when search term changes
+ * @param {Function} props.onSearch - Callback when button is clicked
  * @param {Function} props.onSort - Callback when table column is clicked for sorting
  * @returns {JSX.Element} Data explorer section with filters and table
  * 
@@ -29,7 +28,6 @@ import CountriesTable from './CountriesTable';
  *   <DataExplorerSection
  *     year={2022}
  *     countries={filteredCountries}
- *     totalCount={195}
  *     searchTerm="canada"
  *     sortConfig={{ key: 'population', direction: 'desc' }}
  *     onYearChange={handleYear}
@@ -41,13 +39,13 @@ import CountriesTable from './CountriesTable';
 function DataExplorerSection({
   year,
   countries,
-  totalCount,
   searchTerm,
   sortConfig,
   onYearChange,
-  onSearchChange,
+  onSearch,
   onSort
 }) {
+
   return (
     <section>
       <h2>Country Data Explorer</h2>
@@ -59,13 +57,9 @@ function DataExplorerSection({
         />
         
         <SearchBar 
-          searchTerm={searchTerm} 
-          onSearchChange={onSearchChange} 
+          onSearch={onSearch} 
         />
         
-        <div className="results-count">
-          Showing {countries.length} of {totalCount} countries
-        </div>
       </div>
 
       <CountriesTable

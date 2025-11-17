@@ -10,8 +10,7 @@ import { useState, useEffect, useCallback } from 'react';
  * Features:
  * - Fetches countries data with filtering and sorting
  * - Fetches global statistics (averages and totals)
- * - Debounced search input (300ms delay), doesn't work right now, I know why, to be optimized
- * in Phase 3
+ * - Search by country with button
  * - Year selection (2000-2022)
  * - Column sorting (ascending/descending)
  * - Loading and error states
@@ -31,7 +30,6 @@ import { useState, useEffect, useCallback } from 'react';
  * @returns {string} globalStats.avgCo2PerCapita - Average CO2 per capita
  * @returns {number} globalStats.totalPopulation - Total global population
  * @returns {string} globalStats.totalCo2 - Total CO2 emissions
- * @returns {number} totalCount - Total number of countries (before filtering)
  * @returns {Function} handleSort - Function to handle column sort: (columnKey: string) => void
  * @returns {Function} handleYearChange - Function to 
  * handle year change: (year: number|string) => void
@@ -48,8 +46,6 @@ export function useCountriesData() {
   const [searchTerm, setSearchTerm] = useState('');
 
 
-  const [totalCount, setTotalCount] = useState(0);
-
   // API Call
 
   const fetchCountries = useCallback(async() => {
@@ -58,6 +54,10 @@ export function useCountriesData() {
       const params = new URLSearchParams({
         year: year.toString()
       });
+
+      if (searchTerm) {
+        params.append('search', searchTerm);
+      }
 
       if (sortConfig.key) {
         params.append('sortBy', sortConfig.key);
@@ -68,9 +68,7 @@ export function useCountriesData() {
       const result = await response.json();
 
       if (result.success) {
-        setCountries(result.data);
-        
-        setTotalCount(result.count);
+        setCountries(result.data)
         setError(null);
       } else {
         setError('Failed to load countries data');
@@ -81,8 +79,9 @@ export function useCountriesData() {
     } finally {
       setLoading(false);
     }
-  }, [year, sortConfig.key, sortConfig.direction]);
+  }, [year, searchTerm, sortConfig.key, sortConfig.direction]);
 
+  // Effects 
   useEffect(() => {
     fetchCountries();
   }, [fetchCountries]);
@@ -103,7 +102,7 @@ export function useCountriesData() {
     setYear(parseInt(newYear));
   }, []);
 
-  const handleSearchChange = useCallback((term) => {
+  const handleSearch = useCallback((term) => {
     setSearchTerm(term);
   }, []);
 
@@ -120,6 +119,6 @@ export function useCountriesData() {
     // Handlers
     handleSort,
     handleYearChange,
-    handleSearchChange
+    handleSearch
   };
 }
