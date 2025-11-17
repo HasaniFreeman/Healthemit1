@@ -266,7 +266,9 @@ function Comparison({ country1, year }) {
               <div className="outcomes-item">
                 <div className="outcomes-label">Total Population:</div>
                 <div className="outcomes-value">
-                  {country1Data.population ? `${(country1Data.population / 1000000).toFixed(2)} million` : 'N/A'}
+                  {country1Data.population
+                    ? `${(country1Data.population / 1000000).toFixed(2)} million`
+                    : 'N/A'}
                 </div>
               </div>
             </div>
@@ -347,7 +349,9 @@ function Comparison({ country1, year }) {
               <div className="outcomes-item">
                 <div className="outcomes-label">Total Population:</div>
                 <div className="outcomes-value">
-                  {country2Data.population ? `${(country2Data.population / 1000000).toFixed(2)} million` : 'N/A'}
+                  {country2Data.population
+                    ? `${(country2Data.population / 1000000).toFixed(2)} million`
+                    : 'N/A'}
                 </div>
               </div>
             </div>
