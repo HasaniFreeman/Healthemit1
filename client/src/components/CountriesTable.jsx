@@ -3,9 +3,7 @@
  * 
  * Displays a sortable table of country data with columns for country name,
  * population, total CO2, CO2 per capita, and life expectancy. Clicking column
- * headers triggers sorting. Shows a "no results" message when the countries
- * array is empty.
- * 
+ * headers triggers sorting.
  * @component
  * @param {Object} props - Component props
  * @param {Array<Object>} props.countries - Array of country data objects to display
@@ -14,7 +12,7 @@
  * @param {number} props.countries[].co2 - Total CO2 emissions in megatons
  * @param {number} props.countries[].co2PerCapita - CO2 per capita in tons
  * @param {number} props.countries[].lifeExpectancy - Average life expectancy in years
- * @param {string} props.searchTerm - Current search term (displayed in no-results message)
+ * @param {string} props.searchTerm - Current search term 
  * @param {Object} props.sortConfig - Current sort configuration
  * @param {string} props.sortConfig.key - Column currently being sorted
  * @param {string} props.sortConfig.direction - Sort direction ('asc' or 'desc')
@@ -29,10 +27,10 @@
  * 
  * return (
  *   <CountriesTable
- *     countries={countries}
- *     searchTerm="canada"
- *     sortConfig={{ key: 'population', direction: 'desc' }}
- *     onSort={(key) => console.log('Sort by', key)}
+ *     countries={displayedCountries}
+        searchTerm={searchTerm}
+        sortConfig={sortConfig}
+        onSort={onSort}
  *   />
  * )
  */
