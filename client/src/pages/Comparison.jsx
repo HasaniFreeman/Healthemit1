@@ -1,43 +1,85 @@
 import { useState, useEffect } from 'react';
-import { useCountriesData } from '../hooks/useCountriesData';
 import ShareBarChart from './ShareBarChart';
 import './Comparison.css';
 
-function Comparison({ country1, year }) {
-  const { globalStats, year: currentYear } = useCountriesData();
-  // State for selected countries - initialize from props or defaults
-  const [selectedCountry1, setSelectedCountry1] = useState(country1 || '');
+/**
+ * Comparison Component
+ * 
+ * Allows users to compare two countries side-by-side across multiple metrics:
+ * - CO2 emissions as percentage of global total
+ * - Population as percentage of global total
+ * - Responsibility ratio (CO2 share / population share)
+ * - Health outcomes (life expectancy, health expenditure)
+ * 
+ * Features:
+ * - Country selection dropdowns
+ * - Year selection (2000-2022)
+ * - Visual bar charts for global shares
+ * - Responsibility ratio calculation and interpretation
+ * - Health and population statistics
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {number} [props.defaultYear=2022] - Initial year to display
+ * @returns {JSX.Element} Side-by-side country comparison interface
+ */
+function Comparison({ defaultYear = 2022 }) {
+  // State for selected countries and year
+  const [selectedCountry1, setSelectedCountry1] = useState('');
   const [selectedCountry2, setSelectedCountry2] = useState('');
-  const [selectedYear, setSelectedYear] = useState(year || currentYear);
+  const [selectedYear, setSelectedYear] = useState(defaultYear);
 
   // State for fetched data
   const [country1Data, setCountry1Data] = useState(null);
   const [country1Health, setCountry1Health] = useState(null);
   const [country2Data, setCountry2Data] = useState(null);
   const [country2Health, setCountry2Health] = useState(null);
+  const [globalStats, setGlobalStats] = useState(null);
 
   // UI state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [allCountries, setAllCountries] = useState([]);
-  // Global stats for the year 
-  const globalTotalPopulation = globalStats.totalPopulation;
-  const globalTotalCo2 = parseFloat(globalStats.totalCo2);
 
+  /**
+   * Calculate population share as percentage of global population
+   * @param {number} countryPopulation - Country's population
+   * @returns {string} Percentage with 2 decimal places
+   */
   const calculatePopShare = (countryPopulation) => {
-    return (countryPopulation / globalTotalPopulation * 100).toFixed(2);
+    if (!globalStats || !globalStats.totalPopulation) return '0.00';
+    return (countryPopulation / globalStats.totalPopulation * 100).toFixed(2);
   };
-  // Calculate CO2 share percentage
+
+  /**
+   * Calculate CO2 share as percentage of global CO2 emissions
+   * @param {number} countryCo2 - Country's CO2 emissions
+   * @returns {string} Percentage with 2 decimal places
+   */
   const calculateCo2Share = (countryCo2) => {
+    if (!globalStats || !globalStats.totalCo2) return '0.00';
+    const globalTotalCo2 = parseFloat(globalStats.totalCo2);
     return (countryCo2 / globalTotalCo2 * 100).toFixed(2);
   };
 
-  // Calculate responsibility ratio
+  /**
+   * Calculate responsibility ratio (CO2 share / population share)
+   * Ratio > 1.0 means country emits more than its population share
+   * Ratio < 1.0 means country emits less than its population share
+   * @param {string} co2Share - CO2 percentage as string
+   * @param {string} popShare - Population percentage as string
+   * @returns {string} Ratio with 2 decimal places
+   */
   const calculateResponsibilityRatio = (co2Share, popShare) => {
     const popShareNum = parseFloat(popShare);
-    return popShareNum > 0 ? (parseFloat(co2Share) / popShareNum).toFixed(2) : 0;
+    return popShareNum > 0 ? (parseFloat(co2Share) / popShareNum).toFixed(2) : '0.00';
   };
-  // Get responsibility ratio description
+
+  /**
+   * Get human-readable description of responsibility ratio
+   * @param {string} ratio - Responsibility ratio
+   * @returns {string} Descriptive text explaining the ratio
+   */
   const getResponsibilityDescription = (ratio) => {
     const ratioNum = parseFloat(ratio);
     if (ratioNum === 1.0) {
@@ -48,7 +90,12 @@ function Comparison({ country1, year }) {
       return `Emits ${ratioNum}x LESS than population share suggests (lower responsibility)`;
     }
   };
-  // Get responsibility ratio status (above/below proportional)
+
+  /**
+   * Get responsibility status label
+   * @param {string} ratio - Responsibility ratio
+   * @returns {string} Status label
+   */
   const getResponsibilityStatus = (ratio) => {
     const ratioNum = parseFloat(ratio);
     if (ratioNum > 1.0) {
@@ -60,7 +107,11 @@ function Comparison({ country1, year }) {
     }
   };
 
-  // Get responsibility ratio class (for styling)
+  /**
+   * Get CSS class name for styling based on ratio
+   * @param {string} ratio - Responsibility ratio
+   * @returns {string} CSS class name
+   */
   const getResponsibilityClass = (ratio) => {
     const ratioNum = parseFloat(ratio);
     if (ratioNum > 1.0) {
@@ -72,7 +123,7 @@ function Comparison({ country1, year }) {
     }
   };
 
-  // Fetch list of available countries
+  // Fetch list of available countries on mount
   useEffect(() => {
     const fetchCountries = async () => {
       try {
@@ -86,8 +137,32 @@ function Comparison({ country1, year }) {
     fetchCountries();
   }, []);
 
+  // Fetch global stats when year changes
   useEffect(() => {
-    
+    const fetchGlobalStats = async () => {
+      try {
+        const response = await fetch(`/api/countries/stats?year=${selectedYear}`);
+        const result = await response.json();
+        if (result.success) {
+          setGlobalStats(result.data);
+        } else {
+          console.error('Failed to fetch global stats:', result.error);
+        }
+      } catch (err) {
+        console.error('Error fetching global stats:', err);
+      }
+    };
+    fetchGlobalStats();
+  }, [selectedYear]);
+
+  // Fetch country data when selections change
+  useEffect(() => {
+    /**
+     * Fetch data for a single country
+     * @param {string} country - Country name
+     * @param {Function} setData - State setter for totals data
+     * @param {Function} setHealth - State setter for health data
+     */
     const fetchCountryData = async (country, setData, setHealth) => {
       const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
       const totalsData = await totalsResponse.json();
@@ -96,43 +171,47 @@ function Comparison({ country1, year }) {
       } else {
         throw new Error(`No data for ${country}`);
       }
+
       const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
       const healthData = await healthResponse.json();
       if (healthData.success) {
         setHealth(healthData.data);
       } else {
-        throw new Error(`No data Health Data for ${country}`);
+        throw new Error(`No health data for ${country}`);
       }
     };
 
-    if(selectedCountry1 && selectedCountry2){
+    if (selectedCountry1 && selectedCountry2) {
       setLoading(true);
       setError(null);
 
       Promise.all([
         fetchCountryData(selectedCountry1, setCountry1Data, setCountry1Health),
         fetchCountryData(selectedCountry2, setCountry2Data, setCountry2Health),
-      ]).catch((err)=>{
-        setError(err.message);
-      }).finally(()=>{
-        setLoading(false);
-      });
-    }else{
+      ]).
+        catch((err) => {
+          setError(err.message);
+        }).
+        finally(() => {
+          setLoading(false);
+        });
+    } else {
+      // Reset data if either country is not selected
       setCountry1Data(null);
       setCountry2Data(null);
       setCountry1Health(null);
       setCountry2Health(null);
     }
   }, [selectedCountry1, selectedCountry2, selectedYear]);
-  // Handel country selection and year change once team talks. 
-  // Generate year options
+
+  // Generate year options (2000-2022)
   const yearOptions = [];
   for (let i = 2000; i <= 2022; i++) {
     yearOptions.push(i);
   }
+
   return (
     <div className="comparison-container">
-      {/* TODO: Change this selector implementation based on team discussion */}
       <div className="comparison-selectors">
         <div className="selector-group">
           <label htmlFor="country1-select">Country 1:</label>
@@ -142,7 +221,7 @@ function Comparison({ country1, year }) {
             onChange={(e) => setSelectedCountry1(e.target.value)}
           >
             <option value="">-- Choose a country --</option>
-            {allCountries.map(country =>
+            {allCountries.map(country => 
               <option key={country} value={country}>
                 {country}
               </option>
@@ -158,7 +237,7 @@ function Comparison({ country1, year }) {
             onChange={(e) => setSelectedCountry2(e.target.value)}
           >
             <option value="">-- Choose a country --</option>
-            {allCountries.map(country =>
+            {allCountries.map(country => 
               <option key={country} value={country}>
                 {country}
               </option>
@@ -173,7 +252,7 @@ function Comparison({ country1, year }) {
             value={selectedYear}
             onChange={e => setSelectedYear(parseInt(e.target.value))}
           >
-            {yearOptions.map(year =>
+            {yearOptions.map(year => 
               <option key={year} value={year}>
                 {year}
               </option>
@@ -182,12 +261,12 @@ function Comparison({ country1, year }) {
         </div>
       </div>
 
-      {loading && <div>Loading...</div>}
+      {loading && <div className="loading-message">Loading...</div>}
       {error && <div className="error">Error: {error}</div>}
       
-      {country1Data && country2Data && country1Health && country2Health &&
+      {country1Data && country2Data && country1Health && country2Health && globalStats && 
         <div className="comparison-results">
-          {/* Country 1 Charts */}
+          {/* Country 1 Section */}
           <div className="country-comparison-section">
             <h3>{selectedCountry1}</h3>
             <ShareBarChart
@@ -270,7 +349,7 @@ function Comparison({ country1, year }) {
             </div>
           </div>
 
-          {/* Country 2 Charts */}
+          {/* Country 2 Section */}
           <div className="country-comparison-section">
             <h3>{selectedCountry2}</h3>
             <ShareBarChart
@@ -357,5 +436,5 @@ function Comparison({ country1, year }) {
     </div>
   );
 }
+
 export default Comparison;
-    

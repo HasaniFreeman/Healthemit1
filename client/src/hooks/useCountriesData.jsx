@@ -44,9 +44,25 @@ export function useCountriesData() {
   const [year, setYear] = useState(2022);
   const [sortConfig, setSortConfig] = useState({key: null, direction: 'asc'});
   const [searchTerm, setSearchTerm] = useState('');
+  const [globalStats, setGlobalStats] = useState({
+    avgLifeExpectancy: '0',
+    avgCo2PerCapita: '0',
+    totalPopulation: 0,
+    totalCo2: '0'
+  });
 
-
-  // API Call
+  // API Calls
+  const fetchStatistics = useCallback(async() => {
+    try {
+      const response = await fetch(`/api/countries/stats?year=${year}`);
+      const result = await response.json();
+      if (result.success) {
+        setGlobalStats(result.data);
+      }
+    } catch (error) {
+      console.error('Error fetching statistics', error);
+    }
+  }, [year]);
 
   const fetchCountries = useCallback(async() => {
     try {
@@ -69,6 +85,7 @@ export function useCountriesData() {
 
       if (result.success) {
         setCountries(result.data);
+        
         setError(null);
       } else {
         setError('Failed to load countries data');
@@ -86,6 +103,9 @@ export function useCountriesData() {
     fetchCountries();
   }, [fetchCountries]);
 
+  useEffect(() => {
+    fetchStatistics();
+  }, [fetchStatistics]);
 
   // Handlers 
   const handleSort = useCallback((key) => {
@@ -114,7 +134,8 @@ export function useCountriesData() {
     year,
     searchTerm,
     sortConfig,
-    
+    globalStats,
+
     // Handlers
     handleSort,
     handleYearChange,

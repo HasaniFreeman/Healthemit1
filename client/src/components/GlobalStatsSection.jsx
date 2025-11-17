@@ -28,7 +28,6 @@ import {useState, useEffect} from 'react';
  *   <GlobalStatsSection year={2022} globalStats={stats} />
  * )
  */
-
 function GlobalStatsSection({ year }) {
   const [globalStats, setGlobalStats] = useState({
     avgLifeExpectancy: '0',
