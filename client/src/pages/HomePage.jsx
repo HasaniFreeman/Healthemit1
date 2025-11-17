@@ -86,7 +86,7 @@ function HomePage() {
   }, [fetchCountries]);
 
   /**
-   * Handle column sort in table
+   * Handle column sorting in table
    * @param {string} key - Column key to sort by
    */
   const handleSort = useCallback((key) => {
@@ -123,27 +123,23 @@ function HomePage() {
 
       <DataAttributionSection />
 
-      <GlobalStatsSection
-        year={data.year}
-      />
+      {/* Sends a shared year state */}
+      <GlobalStatsSection year={year} />
 
-      <WorldMapSection
-        year={data.year}
-        countries={data.countries}
-      />
+      {/* Receives shared state of year and countries */}
+      <WorldMapSection year={year} countries={countries} />
 
       <DataExplorerSection
-        year={data.year}
-        countries={data.countries}
-        searchTerm={data.searchTerm}
-        sortConfig={data.sortConfig}
-        onYearChange={data.handleYearChange}
-        onSearch={data.handleSearch}
-        onSort={data.handleSort}
+        year={year}
+        countries={countries}
+        searchTerm={searchTerm}
+        sortConfig={sortConfig}
+        onYearChange={handleYearChange}
+        onSearch={handleSearch}
+        onSort={handleSort}
       />
 
       <ComparisonChart />
-
       <Comparison />
 
       <Footer />
