@@ -1,9 +1,12 @@
+import { useState } from 'react';
+
 /**
  * CountriesTable Component
  * 
  * Displays a sortable table of country data with columns for country name,
  * population, total CO2, CO2 per capita, and life expectancy. Clicking column
- * headers triggers sorting.
+ * headers triggers sorting. Shows top 5 countries by default with option to expand.
+ * 
  * @component
  * @param {Object} props - Component props
  * @param {Array<Object>} props.countries - Array of country data objects to display
@@ -27,15 +30,18 @@
  * 
  * return (
  *   <CountriesTable
- *     countries={displayedCountries}
-        searchTerm={searchTerm}
-        sortConfig={sortConfig}
-        onSort={onSort}
+ *     countries={countries}
+ *     searchTerm={searchTerm}
+ *     sortConfig={sortConfig}
+ *     onSort={onSort}
  *   />
  * )
  */
 function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
+  const [isExpanded, setIsExpanded] = useState(false);
   
+  // Show top 5 by default, all when expanded
+  const displayedCountries = isExpanded ? countries : countries.slice(0, 5);
   
   const getSortIndicator = (key) => {
     if (sortConfig.key !== key) return ' ↕';
@@ -66,17 +72,17 @@ function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
         </thead>
 
         <tbody>
-          {countries.length === 0 ? 
+          {displayedCountries.length === 0 ?
             <tr>
-              <td className="no-results">
-                No Countries found matching {searchTerm};
+              <td colSpan="5" className="no-results">
+                No Countries found matching {searchTerm}
               </td>
             </tr>
             : 
-            countries.map((country, index) => 
+            displayedCountries.map((country, index) => 
               <tr key={`${country.country}-${index}`}>
                 <td className="country-name">{country.country}</td>
-                <td>{country.population?.toLocaleString()}</td>
+                <td>{country.population}</td>
                 <td>{country.co2}</td>
                 <td>{country.co2PerCapita}</td>
                 <td>
@@ -89,6 +95,17 @@ function CountriesTable({ countries, searchTerm, sortConfig, onSort }) {
           }
         </tbody>
       </table>
+      
+      {countries.length > 5 && 
+        <button 
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="expand-button"
+        >
+          {isExpanded 
+            ? 'Show Less' 
+            : `Show All ${countries.length} Countries`}
+        </button>
+      }
     </div>
   );
 }
