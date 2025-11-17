@@ -68,7 +68,7 @@ export function useCountriesData() {
       const result = await response.json();
 
       if (result.success) {
-        setCountries(result.data)
+        setCountries(result.data);
         setError(null);
       } else {
         setError('Failed to load countries data');
@@ -114,7 +114,6 @@ export function useCountriesData() {
     year,
     searchTerm,
     sortConfig,
-    totalCount,
     
     // Handlers
     handleSort,
