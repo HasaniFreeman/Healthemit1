@@ -1,6 +1,3 @@
-import { useCallback, useRef } from 'react';
-
-
 /**
  * SearchBar Component
  * 
