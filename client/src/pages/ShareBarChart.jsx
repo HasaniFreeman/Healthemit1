@@ -1,7 +1,7 @@
 import Plot from 'react-plotly.js';
 
 export default function ShareBarChart({
-  countryName,
+  
   percentageValue,
   title,
   color = '#3b82f6'
