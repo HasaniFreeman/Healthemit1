@@ -28,7 +28,6 @@ import CountriesTable from './CountriesTable';
  *   <DataExplorerSection
  *     year={2022}
  *     countries={filteredCountries}
- *     totalCount={195}
  *     searchTerm="canada"
  *     sortConfig={{ key: 'population', direction: 'desc' }}
  *     onYearChange={handleYear}
@@ -47,10 +46,6 @@ function DataExplorerSection({
   onSort
 }) {
 
-  // Show top 5 only table too long 
-  const displayedCountries = countries.slice(0, 5);
-
-
   return (
     <section>
       <h2>Country Data Explorer</h2>
@@ -68,7 +63,7 @@ function DataExplorerSection({
       </div>
 
       <CountriesTable
-        countries={displayedCountries}
+        countries={countries}
         searchTerm={searchTerm}
         sortConfig={sortConfig}
         onSort={onSort}
