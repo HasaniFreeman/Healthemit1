@@ -40,7 +40,6 @@ import CountriesTable from './CountriesTable';
 function DataExplorerSection({
   year,
   countries,
-  totalCount,
   searchTerm,
   sortConfig,
   onYearChange,
@@ -66,9 +65,6 @@ function DataExplorerSection({
           onSearch={onSearch} 
         />
         
-        <div className="results-count">
-          Showing {countries.length} of {totalCount} countries
-        </div>
       </div>
 
       <CountriesTable
