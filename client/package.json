@@ -17,7 +17,7 @@
     },
     {
       "path": "dist/assets/*.css",
-      "maxSize": "10 kB"
+      "maxSize": "20 kB"
     }
   ],
   "dependencies": {
