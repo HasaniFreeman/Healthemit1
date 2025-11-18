@@ -67,8 +67,8 @@ describe('GET api/countries/:country/:year ', () => {
       country: 'Afghanistan',
       year: 2000,
       co2: 1.047,
-      co2PerCapita: 0.26,
       lifeExpectancy: 55.3,
+      population: 50000
     });
 
     const res = await request(app).get('/api/countries/Afghanistan/2000');
@@ -79,6 +79,7 @@ describe('GET api/countries/:country/:year ', () => {
       year: 2000,
       co2: 1.047,
       lifeExpectancy: 55.3,
+      population: 50000
     });
   });
 
@@ -86,8 +87,9 @@ describe('GET api/countries/:country/:year ', () => {
     findStub.resolves(null);
 
     const res = await request(app).get('/api/countries/Afghanistan/1999');
-    expect(res.status).to.equal(404);
+    expect(res.status).to.equal(400);
     expect(res.body.success).to.equal(false);
+    expect(res.body.error).to.equal('Validation failed');
   });
 
   it('returns 500 on DB error', async () => {

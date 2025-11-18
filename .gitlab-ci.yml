@@ -14,6 +14,7 @@ stages:
   - lint
   - test
   - build
+  - bundlesize
 
 default:
   cache:
@@ -64,7 +65,6 @@ build-client:
     - echo "Building client"
     - cd client 
     - npm run build
-    - npm run bundlesize
   artifacts:
     expire_in: 1 days
     when: on_success
@@ -76,3 +76,15 @@ build-client:
       - staging
       - tags
 
+bundlesize-client:
+  stage: bundlesize
+  needs: ["build-client"]
+  script:
+    - echo "Running bundlesize"
+    - cd client
+    - npm run bundlesize
+  only:
+    refs:
+      - main
+      - staging
+      - tags

@@ -31,13 +31,6 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Static files to be served
 app.use(express.static('./client/dist'));
 
-// CORS middleware 
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
-  next();
-});
-
 // Mount router for API requests 
 app.use('/api/countries', countriesRouter);
 

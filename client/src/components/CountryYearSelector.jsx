@@ -1,13 +1,38 @@
-import '../CountryYearSelector.css';
+import './CountryYearSelector.css';
 import { useState, useEffect } from 'react';
+/* eslint-disable max-len */
+/**
+ * CountryYearSelector Component
+ * 
+ * A dropdown selector component that allows users to select a country and a year (or a range of years).
+ * The component fetches available countries from the API on mount and renders dropdowns for the user 
+ * to select a country and year(s). When the user selects a country and/or year, the component updates 
+ * its state and calls the `onSelectionChange` callback with the selected country and year range.
+ * 
+ * The valid years range from 2000 to 2022.
+ * 
+ * @component
+ * @param {Function} props.onSelectionChange - A callback function that is triggered when the selection changes.
+ *   The callback receives an object containing:
+ *   - `selectedCountry` (string) - The country selected by the user.
+ *   - `startYear` (string) - The start year selected by the user.
+ *   - `endYear` (string) - The end year selected by the user (optional).
+ * 
+ * @returns {JSX.Element} The CountryYearSelector component with country and year selection dropdowns.
+ * 
+ * @example
+ * // Example usage of the CountryYearSelector component
+ * function handleSelectionChange(selection) {
+ *   console.log(selection); // { selectedCountry: 'USA', startYear: '2020', endYear: '2022' }
+ * }
+ * return <CountryYearSelector onSelectionChange={handleSelectionChange} />;
+ */
 
 export default function CountryYearSelector({ onSelectionChange }) {
   const [allCountries, setAllCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [startYear, setStartYear] = useState('');
   const [endYear, setEndYear] = useState('');
-
-  // const [error, setError] = useState(null);
 
   const validYears = [];
   for(var i = 2000; i <= 2022; i++){
@@ -24,11 +49,9 @@ export default function CountryYearSelector({ onSelectionChange }) {
       }).
       then(data => {
         setAllCountries(data);
-        // setError(null);
       }).
       catch(err => {
         console.error('Failed to fetch countries:', err);
-        // setError(err.message);
       });
   }, []);
 

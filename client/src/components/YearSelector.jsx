@@ -23,7 +23,7 @@ const AVAILABLE_YEARS = [
  * return (
  *   <YearSelector 
  *     selectedYear={2022} 
- *     onYearChange={(year) => console.log(year)} 
+ *     onYearChange={onYearChange} 
  *   />
  * )
  */
