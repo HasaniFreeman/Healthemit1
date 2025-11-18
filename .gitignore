@@ -9,4 +9,5 @@ markdown_tools/
 .bash_history
 deploy.zip
 client/dist/
+*.pem
 
