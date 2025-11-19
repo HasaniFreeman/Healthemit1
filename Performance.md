@@ -25,7 +25,7 @@ Hasani : We Ran Lighthouse Report on Desktop, as well as a performance recording
 <!-- Summarize initial results for each tool that you used. Did the tools
 detect all the performance issues you see as a user? -->
 WebPageTest (Catchpoint)
-![alt text](image.png)
+![alt text](PerformanceImages/image.png)
 
 Based on the MIME Type Breakdown
 Js has 1 request but uses the most Bytes & the highest Uncompressed Bytes
