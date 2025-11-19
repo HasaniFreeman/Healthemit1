@@ -61,6 +61,16 @@ What I mean by this is let's say in HomePage.jsx I import all these components i
 Issue 3: I noticed leaflet CSS is being loaded globally in main.jsx, assuming we will be lazy loading components, that should be removed from main.jsx and added to WorldMapSection.jsx 
 
 Issue 4: Recharts is being imported but not being used at all to remove. 
+Issue 5: compression Middleware
+Issue 6 We are not using Any caching catchpoint is saying 15 static files have inadequate cache settings.
+
+Potential Issue's 
+ Unused css, 
+ Excessive Domsize
+ Largest COntentful paint - Catchpoint "The HTML driving your LCP is a<p><strong>HealthEmit</strong> is an interactive data visualization platform that explores the relationship between carbon dioxide emissions and global health indicators worldwide. Our goal is to help you understand how environmental factors correlate with health outcomes.</p> image. Some optimizations can help that image fetch earlier"
+ (I think its because we are fetching off load ??)
+
+
 
 
 ## Summary of Changes 
