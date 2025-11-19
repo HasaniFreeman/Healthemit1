@@ -16,7 +16,9 @@ Config :
 
 Byron: We ran Lighthouse Report on Desktop, as well as a Performance recording to gather data, where I interacted with the app, scolled, clicked on markers, expended the tables, inputed data for graphs to show etc. I was using Chrome. I am on version 142.0.7444.163 of Chrome, on a DellG15 laptop, using Windows, and here's my current width and height of my Viewport: 
 
-Screen {availWidth: 1536, availHeight: 816, width: 1536, height: 864, colorDepth: 24, …} 
+Screen {availWidth: 1536, availHeight: 816, width: 1536, height: 864, colorDepth: 24, …}  
+
+Moreover, I also ran tests on portal.catchpoint.com.
 
 Hasani : We Ran Lighthouse Report on Desktop, as well as a performance recording where I interacted with the map scrolled pressed a bunch of buttons made every vire have a selection etc. I used Chrome veriosion 120.0.6099.129 On a mac Book Pro M3 chip computer. My dimensions {availWidth: 1680, availHeight: 1025, width: 1680, height: 1050, colorDepth: 24, …}
 
@@ -62,11 +64,10 @@ I'm guessing because our code loads all our Charts immediately (Plotly, Recharts
 A solution for this would be to implement Lazy Loading, so essentially our code would only load essential code first, meaning the chart should ONLY load, when the user scrolls to it.
 What I mean by this is let's say in HomePage.jsx I import all these components immediately, even if I don't scroll to that section they're downloaded, hence we should LazyLoad them.
 
-
-Issue 3: I noticed leaflet CSS is being loaded globally in main.jsx, assuming we will be lazy loading components, that should be removed from main.jsx and added to WorldMapSection.jsx 
-
 Issue 4 (completed): Recharts is being imported but not being used at all to remove. 
+
 Issue 5: compression Middleware
+
 Issue 6 We are not using Any caching catchpoint is saying 15 static files have inadequate cache settings.
 
 Potential Issue's 
