@@ -6,6 +6,8 @@ Byron: We ran Lighthouse Report on Desktop, as well as a Performance recording w
 
 Screen {availWidth: 1536, availHeight: 816, width: 1536, height: 864, colorDepth: 24, …} 
 
+Hasani : We Ran Lighthouse Report on Desktop, as well as a performance recording where I interacted with the map scrolled pressed a bunch of buttons made every vire have a selection etc. I used Chrome veriosion 120.0.6099.129 On a mac Book Pro M3 chip computer. My dimensions {availWidth: 1680, availHeight: 1025, width: 1680, height: 1050, colorDepth: 24, …}
+
 
 
 
