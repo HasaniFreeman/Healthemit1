@@ -1,4 +1,4 @@
-import Plot from 'react-plotly.js';
+import ReactApexChart from 'react-apexcharts';
 
 export default function ShareBarChart({
   
@@ -6,82 +6,64 @@ export default function ShareBarChart({
   title,
   color = '#3b82f6'
 }) {
-  const data = [
-    {
-      type: 'bar',
-      orientation: 'h',
-      x: [100],
-      y: [''], 
-      marker: {
-        color: '#e5e7eb',
-        line: {
-          width: 0
-        },
-      },
-      text: [],
-      textposition: 'none',
-      showlegend: false
-    },
-    {
-      type: 'bar',
-      orientation: 'h',
-      x: [parseFloat(percentageValue) || 0],
-      y: [''], 
-      marker: {
-        color: color,
-        line: {
-          width: 0
-        },
-      },
-      text: [],
-      textposition: 'none',
-      showlegend: false
-    }
-  ];
+  const series = [{
+    name: 'Percentage',
+    data: [parseFloat(percentageValue) || 0]
+  }];
 
-  const layout = {
-    margin: {
-      t: 10,
-      r: 20,
-      b: 30,
-      l: 0 
+  const options = {
+    chart: {
+      type: 'bar',
+      height: 100,
+      toolbar: {
+        show: false      
+      },
+      sparkline: {
+        enabled: false
+      }
     },
-    height: 100,
+    plotOptions: {
+      bar: {
+        horizontal: true,
+        barHeight: '60%',
+        colors: {
+          backgroundBarColors: ['#e5e7eb'],
+          backgroundBarOpcity: 1,
+        }
+      }
+    },
+    colors: [color],
+    dataLabels: {
+      enabled: false
+    },
     xaxis: {
-      range: [
-        0, 100
-      ],
-      tickfont: { 
-        size: 11, 
-        color: '#1f2937' 
+      min: 0,
+      max: 100,
+      labels: {
+        show: false
       },
-      showgrid: false,
-      gridcolor: 'transparent',
-      zeroline: false,
-      showticklabels: false
+      axisBorder: {
+        show: false
+      },
+      axisTicks: {
+        show: false
+      }
     },
-    yaxis: {
-      showticklabels: false,
-      showgrid: false,
-      showline: false,
-      zeroline: false
+    grid: {
+      show: false,
+      padding: {
+        top: -10,
+        bottom: -10,
+        left: 0,
+        right: 0
+      }
     },
-    // eslint-disable-next-line camelcase
-    paper_bgcolor: 'transparent',
-    // eslint-disable-next-line camelcase
-    plot_bgcolor: 'transparent',
-    barmode: 'overlay',
-    font: { 
-      family: 'inherit'
-    },
-    hovermode: 'closest'
-  };
-
-  const config = {
-    responsive: true,
-    displaylogo: false,
-    displayModeBar: false,
-    staticPlot: false
+    tooltip: {
+      enabled: true,
+      y: {
+        formatted: (val) => `${val.toFixed(2)}`
+      }
+    }
   };
 
   return (
