@@ -1,6 +1,18 @@
-# Performance of HealthEmit
+# Performance of HealthEmit: CO2 Emissions vs Global Health
 
 ## Introduction and Methodology
+
+<!-- Briefly state how you gathered data about app performance, and in what environment 
+(which browsers, what browser versions, what kind of device, OS,
+width and height of viewport as reported in the console with `window.screen`) -->
+
+Radin:
+WebPageTest (Catchpoint)
+Config :
+    Location - Toronto, Canada
+    Connection - 4G (9Mbps, 170ms RTT)
+    Browser Dimension - 1600x900
+    Device - Desktop (Chrome)
 
 Byron: We ran Lighthouse Report on Desktop, as well as a Performance recording to gather data, where I interacted with the app, scolled, clicked on markers, expended the tables, inputed data for graphs to show etc. I was using Chrome. I am on version 142.0.7444.163 of Chrome, on a DellG15 laptop, using Windows, and here's my current width and height of my Viewport: 
 
@@ -9,11 +21,31 @@ Screen {availWidth: 1536, availHeight: 816, width: 1536, height: 864, colorDept
 Hasani : We Ran Lighthouse Report on Desktop, as well as a performance recording where I interacted with the map scrolled pressed a bunch of buttons made every vire have a selection etc. I used Chrome veriosion 120.0.6099.129 On a mac Book Pro M3 chip computer. My dimensions {availWidth: 1680, availHeight: 1025, width: 1680, height: 1050, colorDepth: 24, …}
 
 
-
 ## Baseline Performance
+<!-- Summarize initial results for each tool that you used. Did the tools
+detect all the performance issues you see as a user? -->
+WebPageTest (Catchpoint)
+![alt text](image.png)
 
-To begin we ran a Performance report using DevTools in Lighthouse, and measuring performance in the performance tab. 
+Based on the MIME Type Breakdown
+Js has 1 request but uses the most Bytes & the highest Uncompressed Bytes
+Image has the highest requests with 14 requests and following second in Bytes.(All Bytes are Uncompressed)
+First Contentful Paint 3847ms (Needs Improvement)
+Cumulative Layout Shift 0.12 (Needs Improvement)
 
+Opportunities:
+
+Map Images outside the critical viewport can be lazy-loaded. (More details in optimization issue comments)
+
+Largest Contentful Paint is high (over 2.5s)
+Text visibility may be delayed by blocking scripts or stylesheets, JavaScript-generated content, non-progressive custom font loading, and CSS or JavaScript animations.
+
+Eliminate render-blocking CSS resources.
+Example from 10_1_resource_loading lecture: 
+    <link rel="preload" href="uncritical.css" as="style" 
+  onload="this.onload=null; 
+          this.rel='stylesheet'"
+>
 
 Issue 1: Since plotly took around 1200kB and took a long time to build, we are planning to remove Plotly and convert the ShareBarChart.jsx to use ApexCharts instead of Plotly since it is smaller, and we were already using it for the ComparisonChart. The reason we are planning to do this is because when measuring the Performance reports, we saw the total blocking time was around 200ms, when I ran my report, I'm guessing the reason why it was high is because it had to:
 -Download 1200kB of Plotly, parse it, then compile it
@@ -29,9 +61,6 @@ What I mean by this is let's say in HomePage.jsx I import all these components i
 Issue 3: I noticed leaflet CSS is being loaded globally in main.jsx, assuming we will be lazy loading components, that should be removed from main.jsx and added to WorldMapSection.jsx 
 
 Issue 4: Recharts is being imported but not being used at all to remove. 
-
-
-
 
 
 ## Summary of Changes 
@@ -53,5 +82,4 @@ Link: <!-- gitlab url to specific lines of code -->
 
 ## Conclusion
 
-<!-- Summarize which changes had the greatest impact, note any surprising results and list 2-3 main 
-things you learned from this experience. -->
+
