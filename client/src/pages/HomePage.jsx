@@ -132,12 +132,6 @@ function HomePage() {
       }
 
       {!loading && !error && 
-        <Suspense fallback={<div className="error-container">Loading map…</div>}>
-          <WorldMap year={year} countries={countries} />
-        </Suspense>
-      }
-
-      {!loading && !error && 
         <DataExplorerSection
           year={year}
           countries={countries}
@@ -145,6 +139,12 @@ function HomePage() {
           onYearChange={handleYearChange}
           onSort={handleSort}
         />
+      }
+
+      {!loading && !error && 
+        <Suspense fallback={<div className="error-container">Loading map…</div>}>
+          <WorldMap year={year} countries={countries} />
+        </Suspense>
       }
 
       <ComparisonChart />
