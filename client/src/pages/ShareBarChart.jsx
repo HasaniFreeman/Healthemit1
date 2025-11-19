@@ -72,12 +72,11 @@ export default function ShareBarChart({
         <div className="share-bar-chart-percentage">{percentageValue}%</div>
         <div className="share-bar-chart-title">{title}</div>
       </div>
-      <Plot
-        data={data}
-        layout={layout}
-        config={config}
-        style={{ width: '100%', height: '100%' }}
-        useResizeHandler
+      <ReactApexChart
+        options={options}
+        series={series}
+        type="bar"
+        height={100}
       />
     </div>
   );
