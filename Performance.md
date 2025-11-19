@@ -73,7 +73,7 @@ Issue 4 (completed): Recharts is being imported but not being used at all to rem
 Issue 5: compression Middleware
 
 Issue 6 We are not using Any caching catchpoint is saying 15 static files have inadequate cache settings.
-
+              
 Potential Issue's 
  Unused css, 
  Excessive Domsize
