@@ -52,7 +52,7 @@ Before:
 After using the coverage tool I noticed that a lot of the css that is being considered 'Critical' is actually from leaflet for the map so I believe that by lazy loading the map it could also remove a lot of these critical css, I also need to write inline style in the html for a base layout of the page that will be cnsiered as'critical'.
 
 
-Issue 1 (Byron): Since plotly took around 1200kB and took a long time to build, we are planning to remove Plotly and convert the ShareBarChart.jsx to use ApexCharts instead of Plotly since it is smaller, and we were already using it for the ComparisonChart. The reason we are planning to do this is because when measuring the Performance reports, we saw the total blocking time was around 200ms, when I ran my report, I'm guessing the reason why it was high is because it had to:
+Issue 1 (Byron) (completed): Since plotly took around 1200kB and took a long time to build, we are planning to remove Plotly and convert the ShareBarChart.jsx to use ApexCharts instead of Plotly since it is smaller, and we were already using it for the ComparisonChart. The reason we are planning to do this is because when measuring the Performance reports, we saw the total blocking time was around 200ms, when I ran my report, I'm guessing the reason why it was high is because it had to:
 -Download 1200kB of Plotly, parse it, then compile it
 Instead, we will use ApexCharts which uses around 500kB, so it's faster to parse and to compile which most likely drops the blocking time. 
 
