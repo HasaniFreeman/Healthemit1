@@ -66,6 +66,8 @@ I'm guessing because our code loads all our Charts immediately (Plotly, Recharts
 A solution for this would be to implement Lazy Loading, so essentially our code would only load essential code first, meaning the chart should ONLY load, when the user scrolls to it.
 What I mean by this is let's say in HomePage.jsx I import all these components immediately, even if I don't scroll to that section they're downloaded, hence we should LazyLoad them.
 
+Issue 3: I noticed leaflet CSS is being loaded globally in main.jsx, assuming we will be lazy loading components, that should be removed from main.jsx and added to WorldMapSection.jsx 
+
 Issue 4 (completed): Recharts is being imported but not being used at all to remove. 
 
 Issue 5: compression Middleware
