@@ -25,7 +25,7 @@ Hasani : We Ran Lighthouse Report on Desktop, as well as a performance recording
 <!-- Summarize initial results for each tool that you used. Did the tools
 detect all the performance issues you see as a user? -->
 WebPageTest (Catchpoint)
-![alt text](PerformanceImages/image.png)
+![alt text](PerformanceImages/mimeType.png)
 
 Based on the MIME Type Breakdown
 Js has 1 request but uses the most Bytes & the highest Uncompressed Bytes
@@ -46,6 +46,9 @@ Example from 10_1_resource_loading lecture:
   onload="this.onload=null; 
           this.rel='stylesheet'"
 >
+Before: 
+![alt text](/PerformanceImages/renderBlocking.png)
+After using the coverage tool I noticed that a lot of the css that is considered 'Critical' is actually from leaflet for the map so I believe that by lazy loading the map it could also remove a lot of these critical css and basically fix 2 performance issues at once.
 
 Issue 1: Since plotly took around 1200kB and took a long time to build, we are planning to remove Plotly and convert the ShareBarChart.jsx to use ApexCharts instead of Plotly since it is smaller, and we were already using it for the ComparisonChart. The reason we are planning to do this is because when measuring the Performance reports, we saw the total blocking time was around 200ms, when I ran my report, I'm guessing the reason why it was high is because it had to:
 -Download 1200kB of Plotly, parse it, then compile it
