@@ -68,7 +68,8 @@ describe('GET api/countries/:country/:year ', () => {
       year: 2000,
       co2: 1.047,
       lifeExpectancy: 55.3,
-      population: 50000
+      population: 50000,
+      healthExpend: 8.5 
     });
 
     const res = await request(app).get('/api/countries/Afghanistan/2000');
@@ -79,7 +80,8 @@ describe('GET api/countries/:country/:year ', () => {
       year: 2000,
       co2: 1.047,
       lifeExpectancy: 55.3,
-      population: 50000
+      population: 50000,
+      healthExpend: 8.5 
     });
   });
 
