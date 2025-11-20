@@ -203,6 +203,18 @@ router.get('/stats', async (req, res) => {
 
     const year = yearValidation.value;
 
+   
+    const cacheKey = `stats-${year}`;
+    const cachedResult = cache.get(cacheKey);
+    
+  
+    if (cachedResult) {
+      
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+
+   
     const countries = await db.collection.find(
       {
         year,
@@ -237,7 +249,8 @@ router.get('/stats', async (req, res) => {
     const totalPopulation = countries.reduce((sum, c) => sum + (c.population || 0), 0);
     const totalCo2 = countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2);
 
-    res.json({
+    
+    const result = {
       success: true,
       year,
       data: {
@@ -246,7 +259,14 @@ router.get('/stats', async (req, res) => {
         totalPopulation,
         totalCo2
       }
-    });
+    };
+    
+  
+    cache.set(cacheKey, result);
+    
+    
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     console.error('Error in GET /api/countries/stats', error);
     res.status(500).json({
@@ -590,7 +610,7 @@ router.get('/names', async (req, res, next) => {
       
       cache.set(cacheKey, filteredCountries);  
     }
-    
+    res.set('Cache-Control', 'public, max-age=31536000');
     res.json(filteredCountries);
   } catch (error) {
     next(error);
