@@ -35,8 +35,9 @@ Cumulative Layout Shift 0.12 (Needs Improvement)
 
 Opportunities:
 
-Map Images outside the critical viewport can be lazy-loaded. (More details in optimization issue comments)
 
+Map outside the critical viewport can be lazy-loaded. (More details in optimization issue comments)
+Map tiles can be preloaded.
 Largest Contentful Paint is high (over 2.5s)
 Text visibility may be delayed by blocking scripts or stylesheets, JavaScript-generated content, non-progressive custom font loading, and CSS or JavaScript animations.
 
@@ -48,7 +49,8 @@ Example from 10_1_resource_loading lecture:
 >
 Before: 
 ![alt text](/PerformanceImages/renderBlocking.png)
-After using the coverage tool I noticed that a lot of the css that is considered 'Critical' is actually from leaflet for the map so I believe that by lazy loading the map it could also remove a lot of these critical css and basically fix 2 performance issues at once.
+After using the coverage tool I noticed that a lot of the css that is being considered 'Critical' is actually from leaflet for the map so I believe that by lazy loading the map it could also remove a lot of these critical css, I also need to write inline style in the html for a base layout of the page that will be cnsiered as'critical'.
+
 
 Issue 1: Since plotly took around 1200kB and took a long time to build, we are planning to remove Plotly and convert the ShareBarChart.jsx to use ApexCharts instead of Plotly since it is smaller, and we were already using it for the ComparisonChart. The reason we are planning to do this is because when measuring the Performance reports, we saw the total blocking time was around 200ms, when I ran my report, I'm guessing the reason why it was high is because it had to:
 -Download 1200kB of Plotly, parse it, then compile it
@@ -71,12 +73,20 @@ Issue 4: Recharts is being imported but not being used at all to remove.
 <!-- Briefly describe each change and the impact it had on performance (be specific). If there
 was no performance improvement, explain why that might be the case -->
 
-### <!-- Change 1 -->
-
-Lead: <!-- name of main contributor to this change -->
+### Lazy Load Map
+    Although not huge there were still performance improvements in doing this
+    as it reduced our bundled.css size since this seperated into its own .js & .css chunk
+    and no longer are leaflet styling being considered as critical and blocking FCP & LCP
+    however I believe this would have been solved by the inline css regardless of lazy loading.
+### Add 'Critical' inline CSS to src/index.html
+The main performance improvement came from extracting a small set of “critical” styles (global layout, hero section, basic section headings, and inline loading/error banners) and inlining them in a `<style>` block in `src/index.html`.
+This ensures that the above-the-fold content can be styled as soon as the HTML is parsed, instead of depending entirely on the bundled CSS file. Our main bundled CSS is still loaded as a normal stylesheet and therefore remains render-blocking, but it now mostly contains non-critical styles (e.g., detailed table styling, charts, map, footer). 
+Lead: Radin
 Link: <!-- gitlab url to specific lines of code -->
 
-...
+![alt text](renderBlockAfter.png)
+After lazy loading the map component and extracting css inline in the .html resulted in the render-blocking period being shorter and the browser can reach FCP and LCP faster, which is visible in the Lighthouse metrics. We can also further improve this by deferring the non-critical stylesheet with `rel="preload" as="style" onload="…"`, but this would require us to refactor our css into an uncritical.css and placed in /public as currently vite bundles all our imported css into one.css file.
+
 
 ### <!-- Change n -->
 
