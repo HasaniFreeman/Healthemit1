@@ -964,6 +964,10 @@ router.get('/:country/:year/totals', async (req, res, next) => {
  *                       type: number
  *                       description: population
  *                       example: 500000
+ *                     healthExpend:
+ *                       type: number
+ *                       description: Health expenditure as percentage of GDP
+ *                       example: 10.5
  *       404:
  *         description: Data not found for specified country and year
  *         content:
