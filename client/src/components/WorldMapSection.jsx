@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup  } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
@@ -46,17 +46,56 @@ const customIcon = new Icon({
  * )
  */
 function WorldMapSection({ year, countries }) {
+
+  // Load batches 20 at a time and set a 50ms delay in between batches
+  const BATCH_SIZE = 20; 
+  const BATCH_DELAY = 50; 
+  
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+
+
   // Memoize filtered countries to prevent re-rendering 
   const countriesWithCoords = useMemo(() => 
     countries.filter(country => countryCoordinates[country.country]),
   [countries]
   );
 
+  // Reset visible count when countries change 
+  useEffect(() => {
+    setVisibleCount(BATCH_SIZE);
+  }, [countries]);
+
+  // Progressively load more markers
+  useEffect(() => {
+    if (visibleCount < countriesWithCoords.length) {
+      const timer = setTimeout(() => {
+        setVisibleCount(prev => Math.min(prev + BATCH_SIZE, countriesWithCoords.length));
+      }, BATCH_DELAY);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [visibleCount, countriesWithCoords.length]);
+
+  // Get only the markers that should be visible
+  const visibleCountries = useMemo(() => 
+    countriesWithCoords.slice(0, visibleCount),
+  [countriesWithCoords, visibleCount]
+  );
+
+
+  const isFullyLoaded = visibleCount >= countriesWithCoords.length;
+
+
   return (
     <section className="map-section">
       <h2>World Map</h2>
       <p className="map-description">
         Click on any country marker to view statistics for {year}
+        {!isFullyLoaded && 
+          <span style={{ marginLeft: '10px', color: '#666', fontSize: '0.9em' }}>
+            (Loading {visibleCount} of {countriesWithCoords.length} markers...)
+          </span>
+        }
       </p>
 
       <div className="map-container">
@@ -66,6 +105,7 @@ function WorldMapSection({ year, countries }) {
           style={{ height: '600px', width: '100%', borderRadius: '20px' }}
           minZoom={2}
           maxBounds={[[-90, -180], [90, 180]]}
+          preferCanvas={true} 
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">
@@ -73,11 +113,11 @@ function WorldMapSection({ year, countries }) {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          {countriesWithCoords.map((country, index) => {
+          {visibleCountries.map((country) => {
             const coordinates = countryCoordinates[country.country];
             return (
               <Marker
-                key={`${country.country}-${index}`}
+                key={country.country}
                 position={coordinates}
                 icon={customIcon}
               >
