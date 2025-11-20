@@ -1,6 +1,5 @@
-import { useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import MarkerClusterGroup from 'react-leaflet-cluster';
+import { useEffect, useMemo } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { countryCoordinates } from '../utils/countryCoordinates';
@@ -10,10 +9,36 @@ import 'leaflet/dist/leaflet.css';
 
 const customIcon = new Icon({
   iconUrl: markerImage,
-  iconSize: [25, 41],
+  iconSize: [38, 38],
   iconAnchor: [19, 38],
   popupAnchor: [0, -38]
 });
+
+
+/**
+ * MapUpdater Component
+ * 
+ * Helper component that updates the Leaflet map view when countries data changes.
+ * Must be used inside a MapContainer component.
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {Array} props.countries - Array of countries with coordinate data
+ * @returns {null} This component doesn't render anything visible
+ */
+function MapUpdater({ countries }) {
+  const map = useMap();
+  
+  // Updates on countries.length change, to generated a new map, otherwise it should never cause
+  // a re-render
+  useEffect(() => {
+    if (countries.length > 0) {
+      map.setView([20, 0], 2);
+    }
+  }, [countries.length, map]); 
+  
+  return null;
+}
 
 
 /**
@@ -70,7 +95,6 @@ function WorldMapSection({ year, countries }) {
           style={{ height: '600px', width: '100%', borderRadius: '20px' }}
           minZoom={2}
           maxBounds={[[-90, -180], [90, 180]]}
-          preferCanvas={true}
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">
@@ -78,12 +102,7 @@ function WorldMapSection({ year, countries }) {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          {/* Prevents overlap  */}
-          <MarkerClusterGroup
-            chunkedLoading
-            showCoverageOnHover={false}
-            maxClusterRadius={60} 
-          ></MarkerClusterGroup>
+          <MapUpdater countries={countriesWithCoords} />
 
           {countriesWithCoords.map((country, index) => {
             const coordinates = countryCoordinates[country.country];
