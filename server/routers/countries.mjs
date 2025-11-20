@@ -799,6 +799,15 @@ router.get('/:country', async (req, res, next) => {
     const startYear = startYearValidation.value;
     const endYear = endYearValidation.value;
 
+    
+    const cacheKey = `country-trends-${country}-${startYear}-${endYear}`;
+    const cachedResult = cache.get(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const query = {
       country,
       year: { $gte: startYear, $lte: endYear }
@@ -823,14 +832,18 @@ router.get('/:country', async (req, res, next) => {
         error: 'No data found for the specified country and year range'
       });
     }
-
-    res.json({
+    
+    const result = {
       success: true,
       country,
       period: `${startYear}-${endYear}`,
       count: trends.length,
       data: trends
-    });
+    };
+    
+    cache.set(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     next(error);
   }
