@@ -565,6 +565,15 @@ router.get('/', async (req, res) => {
  */
 router.get('/years', async (req, res, next) => {
   try {
+    
+    const cacheKey = 'years-list';
+    const cachedResult = cache.get(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const years = await db.collection.distinct('year');
 
     const numericYears = years.
@@ -573,11 +582,15 @@ router.get('/years', async (req, res, next) => {
 
     const sortedYears = numericYears.sort((a, b) => a - b);
 
-    res.json({
+    const result = {
       success: true,
       count: sortedYears.length,
       data: sortedYears
-    });
+    };
+    
+    cache.set(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     next(error);
   }
