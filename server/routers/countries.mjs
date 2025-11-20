@@ -1061,6 +1061,14 @@ router.get('/:country/:year', async (req, res, next) => {
     const year = yearValidation.value;
 
     
+    const cacheKey = `country-year-${country}-${year}`;
+    const cachedResult = cache.get(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const projection = {
       _id: 0,
       country: 1,
@@ -1078,10 +1086,15 @@ router.get('/:country/:year', async (req, res, next) => {
         error: 'Data not found for specified country and year'
       });
     }
-    res.json({
+    
+    const response = {
       success: true,
       data: result
-    });
+    };
+    
+    cache.set(cacheKey, response);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(response);
   } catch (error) {
     next(error);
   }
