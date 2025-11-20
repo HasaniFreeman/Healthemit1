@@ -4,6 +4,9 @@ import { db } from '../db/db.mjs';
 const router = express.Router();
 const EXCLUDED_REGIONS = ['World', 'North America'];
 
+const cache = new  Map(); 
+
+
 
 // Validation constants 
 const VALIDATION = {
@@ -572,12 +575,22 @@ router.get('/years', async (req, res, next) => {
  */
 router.get('/names', async (req, res, next) => {
   try {
-    const countries = await db.collection.distinct('country');
-
-    const filteredCountries = countries.filter((country) =>
-      !EXCLUDED_REGIONS.includes(country)
-    );
-
+    const cacheKey = 'countries-names';
+    
+    
+    let filteredCountries = cache.get(cacheKey);
+    
+    
+    if (!filteredCountries) {
+      const countries = await db.collection.distinct('country');
+      
+      filteredCountries = countries.filter((country) =>
+        !EXCLUDED_REGIONS.includes(country)
+      );
+      
+      cache.set(cacheKey, filteredCountries);  
+    }
+    
     res.json(filteredCountries);
   } catch (error) {
     next(error);
