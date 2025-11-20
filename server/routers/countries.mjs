@@ -1018,7 +1018,8 @@ router.get('/:country/:year', async (req, res, next) => {
       year: 1,
       co2: 1,
       lifeExpectancy: 1,
-      population: 1
+      population: 1,
+      healthExpend: 1
     };
     const result = await db.findByCountryYear(country, year, projection);
 
