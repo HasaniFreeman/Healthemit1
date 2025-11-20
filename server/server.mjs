@@ -1,6 +1,7 @@
 import express from 'express';
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
+import compression from 'compression';
 
 // Routers
 import countriesRouter from './routers/countries.mjs';
@@ -24,6 +25,9 @@ const swaggerSpec = swaggerJSDoc(options);
 
 // Initializes the express app 
 const app = express();
+
+//Compression middleware
+app.use(compression());
 
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec)); 
 
