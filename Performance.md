@@ -93,6 +93,39 @@ was no performance improvement, explain why that might be the case -->
 The main performance improvement came from extracting a small set of “critical” styles (global layout, hero section, basic section headings, and inline loading/error banners) and inlining them in a `<style>` block in `src/index.html`.
 This ensures that the above-the-fold content can be styled as soon as the HTML is parsed, instead of depending entirely on the bundled CSS file. Our main bundled CSS is still loaded as a normal stylesheet and therefore remains render-blocking, but it now mostly contains non-critical styles (e.g., detailed table styling, charts, map, footer). 
 Lead: Radin
+### Replacing the use of Plotly, to ApexCharts, reduce unused recharts
+
+1. We noticed that on localhost here were the metrics we were getting when running the performance report: 
+![alt text](PerformanceImages/baseperformancelocalhostbyron.png)  
+
+our FCP and LCP was 5.0s, the Total Blocking Time was 260ms, and we had a Speed Index of 5.0s 
+
+After replacing Plotly with ApexCharts and removing the unused recharts and merging into staging and running the LightHouse we then got these stats: 
+
+![alt text](PerformanceImages/afterperformancelocalhostbyron.png)
+
+The FCP and LCP was reduced to 1.1s 
+The Total Blocking Time is now 0ms, anr the speed index is now 1.1s. 
+
+I would assume there was a very big performance change in doing so, because when our app started we were instantly importing plotly and recharts, which: 
+
+-Recharts was not being used so it reduced the unused JS 
+
+-Plotly took around 1200kB which was loaded in the beginning, and taking a long time since it was a big and slow library, hence our FCP which was also our LCP, took the longest to load, because of all the downloading libraries we did in the beginning. 
+
+-This would also cause our app to take a long time to load hence now after the changes our blocking time dropped to 0ms. 
+
+![alt text](PerformanceImages/builtinbefore.png) 
+
+Our client side build also went from built in 18.53s in local host to: 
+
+![alt text](PerformanceImages/builtinafter.png)  
+
+1.91s. 
+
+
+
+Lead: Byron
 Link: <!-- gitlab url to specific lines of code -->
 
 ![alt text](renderBlockAfter.png)
