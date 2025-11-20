@@ -79,9 +79,9 @@ Potential Issue's
 <!-- Briefly describe each change and the impact it had on performance (be specific). If there
 was no performance improvement, explain why that might be the case -->
 
-### Replacing the use of Plotly, to ApexCharts, reduce unused recharts
+### Change 1 Replacing the use of Plotly, to ApexCharts, reduce unused recharts
 
-1. We noticed that on localhost here were the metrics we were getting when running the performance report: 
+We noticed that on localhost here were the metrics we were getting when running the performance report: 
 ![alt text](PerformanceImages/baseperformancelocalhostbyron.png)  
 
 our FCP and LCP was 5.0s, the Total Blocking Time was 260ms, and we had a Speed Index of 5.0s 
@@ -116,9 +116,41 @@ Link: <!-- gitlab url to specific lines of code -->
 
 ...
 
-### <!-- Change n -->
+### Change 2 Loading of Map Markers in batches 
 
-Lead: <!-- name of main contributor to this change -->
+After testing the first change that got MR'ed into staging our LCP, FCP, and Speed Index were all 3, respectively, of 1.1s ( on my local machine, and on localhost:5000 before redeployment). I thought maybe if we made the markers in the world map load in batches, it would increase our LCP, since I'm guessing that was our largest part of the app? After making changes to the WorldMapSection file, and make my markers load in batches of 20, with a 50ms delay in between markers being loaded and drawn, here were the results: 
+
+(Note that I was comparing the staging branch after Change 1 and the current branch for this fix): 
+
+![alt text](PerformanceImages/beforebatchload.png) 
+
+Before our batch load as I said: 
+
+LCP: 1.1s 
+FCP: 1.1s
+Speed Index: 1.1s 
+
+At least for me it was at 1.1s on my device and on localhost but it was constant, after several LightHouse reports which I keep re-running the results were constant, clearly it took 1.1s for the LCP, and FCP to load. 
+
+After changing the WorldMapSection and making markers load in batches here were the results: 
+
+![alt text](PerformanceImages/afterbatchload.png) 
+
+LCP: 1s 
+FCP: 1s 
+Speed Index: 1s 
+
+The results, although by only 0.1s, were better. I've also re-ran the LightHouse reports multipel times on the branch optimizing this issue for confirmation. It did make the app load faster, and by 0.1s. 
+
+The reason that might be the case is because: The batching reduced the amount of JS being ran synchrounously during the inital render. 
+
+Before all React rendered all the markers at once, Leaflet had to process all the DOM nodes, and it blocked the painting until JS finished. 
+
+After that, React only rendered 20 markers initially, making Leaflet (I'm guessing), render fewer DOM nodes. 
+
+
+
+Lead: Byron
 Link: <!-- gitlab url to specific lines of code -->
 
 ## Conclusion
