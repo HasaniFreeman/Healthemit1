@@ -60,11 +60,6 @@ function WorldMapSection({ year, countries }) {
   [countries]
   );
 
-  // Reset visible count when countries change 
-  useEffect(() => {
-    setVisibleCount(BATCH_SIZE);
-  }, [countries]);
-
   // Progressively load more markers
   useEffect(() => {
     if (visibleCount < countriesWithCoords.length) {
