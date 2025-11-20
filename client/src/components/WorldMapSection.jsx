@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import MarkerClusterGroup from 'react-leaflet-cluster';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { countryCoordinates } from '../utils/countryCoordinates';
@@ -9,7 +10,7 @@ import 'leaflet/dist/leaflet.css';
 
 const customIcon = new Icon({
   iconUrl: markerImage,
-  iconSize: [38, 38],
+  iconSize: [25, 41],
   iconAnchor: [19, 38],
   popupAnchor: [0, -38]
 });
@@ -69,12 +70,20 @@ function WorldMapSection({ year, countries }) {
           style={{ height: '600px', width: '100%', borderRadius: '20px' }}
           minZoom={2}
           maxBounds={[[-90, -180], [90, 180]]}
+          preferCanvas={true}
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">
             OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
+
+          {/* Prevents overlap  */}
+          <MarkerClusterGroup
+            chunkedLoading
+            showCoverageOnHover={false}
+            maxClusterRadius={60} 
+          ></MarkerClusterGroup>
 
           {countriesWithCoords.map((country, index) => {
             const coordinates = countryCoordinates[country.country];
