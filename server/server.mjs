@@ -33,7 +33,16 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 
 // Static files to be served
-app.use(express.static('./client/dist'));
+// Set cache headers for static files
+app.use(express.static('./client/dist', {
+  setHeaders: (res, path) => {
+    if (path.endsWith('.html')) {
+      res.set('Cache-Control', 'no-cache');
+    } else {
+      res.set('Cache-Control', 'public, max-age=31536000');
+    }
+  }
+}));
 
 // Mount router for API requests 
 app.use('/api/countries', countriesRouter);
