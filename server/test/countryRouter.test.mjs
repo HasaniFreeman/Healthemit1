@@ -4,11 +4,13 @@ import * as chai from 'chai';
 const expect = chai.expect;
 import { db } from '../db/db.mjs';
 import app from '../server.mjs';
+import { clearCache } from '../cache/cache.mjs';
 
 describe('GET api/countries/names', () => {
   let mockCollection;
   
   beforeEach(() => {
+    clearCache();
     mockCollection = {
       distinct: sinon.stub()
     };
@@ -54,6 +56,7 @@ describe('GET api/countries/:country/:year ', () => {
   let findStub;
 
   beforeEach(() => {
+    clearCache();
     findStub = sinon.stub(db, 'findByCountryYear');
   });
   
@@ -107,6 +110,7 @@ describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
   let collectionStub;
 
   beforeEach(() => {
+    clearCache();
     // Stub the DB instance & methods used by the router
     collectionStub = sinon.stub(db, 'collection');
   });
@@ -203,6 +207,7 @@ describe('GET api/countries/years', () => {
   let collectionStub;
 
   beforeEach(() => {
+    clearCache();
     collectionStub = sinon.stub(db, 'collection');
   });
 
