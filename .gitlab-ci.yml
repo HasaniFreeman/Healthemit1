@@ -93,11 +93,11 @@ bundlesize-client:
 build-app-archive:
   stage: release
   variables:
-    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
+    RELEASE_FILE: release-$CI_PROJECT_NAME-${CI_COMMIT_TAG:-$CI_COMMIT_REF_NAME}-$CI_COMMIT_SHORT_SHA.tar.gz
   dependencies:
     - build-client
   rules:
-    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
   before_script:
     - echo "Installing production dependencies"
     - cd server && npm ci --omit=dev && cd ..
