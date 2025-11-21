@@ -102,6 +102,14 @@ build-app-archive:
     - echo "Installing production dependencies"
     - cd server && npm ci --omit=dev && cd ..
   script:
+    - echo "Current directory: $(pwd)"
+    - echo "Listing root directory:"
+    - ls -la
+    - echo "Checking for client/dist:"
+    - ls -la client/dist/ || echo "client/dist not found"
+    - echo "Checking for server files:"
+    - ls -la server/ || echo "server directory not found"
+    - echo "Creating archive..."
     - tar -zcvf $RELEASE_FILE \
         client/dist/ \
         server/bin/ \
