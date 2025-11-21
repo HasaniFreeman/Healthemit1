@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup  } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
@@ -54,12 +54,6 @@ function WorldMapSection({ year, countries }) {
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
 
 
-  // Memoize filtered countries to prevent re-rendering 
-  const countriesWithCoords = useMemo(() => 
-    countries.filter(country => countryCoordinates[country.country]),
-  [countries]
-  );
-
   // Reset visible count when countries change 
   useEffect(() => {
     setVisibleCount(BATCH_SIZE);
@@ -67,23 +61,19 @@ function WorldMapSection({ year, countries }) {
 
   // Progressively load more markers
   useEffect(() => {
-    if (visibleCount < countriesWithCoords.length) {
+    if (visibleCount < countryCoordinates.length) {
       const timer = setTimeout(() => {
-        setVisibleCount(prev => Math.min(prev + BATCH_SIZE, countriesWithCoords.length));
+        setVisibleCount(prev => Math.min(prev + BATCH_SIZE, countries.length));
       }, BATCH_DELAY);
       
       return () => clearTimeout(timer);
     }
-  }, [visibleCount, countriesWithCoords.length]);
+  }, [visibleCount, countries.length]);
 
-  // Get only the markers that should be visible
-  const visibleCountries = useMemo(() => 
-    countriesWithCoords.slice(0, visibleCount),
-  [countriesWithCoords, visibleCount]
-  );
+  
+  const visibleCountries = countries.slice(0, visibleCount);
 
-
-  const isFullyLoaded = visibleCount >= countriesWithCoords.length;
+  const isFullyLoaded = visibleCount >= countries.length;
 
 
   return (
@@ -93,7 +83,7 @@ function WorldMapSection({ year, countries }) {
         Click on any country marker to view statistics for {year}
         {!isFullyLoaded && 
           <span style={{ marginLeft: '10px', color: '#666', fontSize: '0.9em' }}>
-            (Loading {visibleCount} of {countriesWithCoords.length} markers...)
+            (Loading {visibleCount} of {countryCoordinates.length} markers...)
           </span>
         }
       </p>
