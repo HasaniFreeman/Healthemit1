@@ -105,6 +105,7 @@ build-app-archive:
     - tar -zcvf $RELEASE_FILE \
         client/dist/ \
         server/bin/ \
+        server/cache/ \
         server/db/ \
         server/routers/ \
         server/server.mjs \
