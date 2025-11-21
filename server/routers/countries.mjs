@@ -1,10 +1,9 @@
 import express from 'express';
 import { db } from '../db/db.mjs';
+import { getCache, setCache } from '../cache/cache.mjs';
 
 const router = express.Router();
-const EXCLUDED_REGIONS = ['World', 'North America'];
-
-const cache = new  Map(); 
+const EXCLUDED_REGIONS = ['World', 'North America']; 
 
 
 
@@ -205,7 +204,7 @@ router.get('/stats', async (req, res) => {
 
    
     const cacheKey = `stats-${year}`;
-    const cachedResult = cache.get(cacheKey);
+    const cachedResult = getCache(cacheKey);
     
   
     if (cachedResult) {
@@ -448,7 +447,7 @@ router.get('/', async (req, res) => {
 
    
     const cacheKey = `countries-list-${year}-${search || 'none'}-${sortBy || 'none'}-${sortOrder}`;
-    const cachedResult = cache.get(cacheKey);
+    const cachedResult = getCache(cacheKey);
     
     if (cachedResult) {
       res.set('Cache-Control', 'public, max-age=31536000');
@@ -567,7 +566,7 @@ router.get('/years', async (req, res, next) => {
   try {
     
     const cacheKey = 'years-list';
-    const cachedResult = cache.get(cacheKey);
+    const cachedResult = getCache(cacheKey);
     
     if (cachedResult) {
       res.set('Cache-Control', 'public, max-age=31536000');
@@ -623,7 +622,7 @@ router.get('/names', async (req, res, next) => {
     const cacheKey = 'countries-names';
     
     
-    let filteredCountries = cache.get(cacheKey);
+    let filteredCountries = getCache(cacheKey);
     
     
     if (!filteredCountries) {
@@ -814,7 +813,7 @@ router.get('/:country', async (req, res, next) => {
 
     
     const cacheKey = `country-trends-${country}-${startYear}-${endYear}`;
-    const cachedResult = cache.get(cacheKey);
+    const cachedResult = getCache(cacheKey);
     
     if (cachedResult) {
       res.set('Cache-Control', 'public, max-age=31536000');
@@ -1088,7 +1087,7 @@ router.get('/:country/:year', async (req, res, next) => {
 
     
     const cacheKey = `country-year-${country}-${year}`;
-    const cachedResult = cache.get(cacheKey);
+    const cachedResult = getCache(cacheKey);
     
     if (cachedResult) {
       res.set('Cache-Control', 'public, max-age=31536000');
