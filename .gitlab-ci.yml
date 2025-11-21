@@ -117,4 +117,3 @@ build-app-archive:
     when: on_success
     paths:
       - release-*.tar.gz
-    name: "app-archive-${CI_COMMIT_SHORT_SHA}"
