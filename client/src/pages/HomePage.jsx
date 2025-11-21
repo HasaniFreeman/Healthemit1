@@ -41,6 +41,7 @@ function HomePage() {
   const [validYears, setValidYears] = useState([]);
   const [countryNames, setCountryNames] = useState([]); 
   const [year, setYear] = useState(2022);
+
   const [countries, setCountries] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
@@ -163,11 +164,13 @@ function HomePage() {
           Error: {error} 
         </div>
       }
+
       <YearSelector   
         validYears={validYears}
         selectedYear={year}
         onYearChange={handleYearChange}
       />
+
       {!loading && !error && 
         <GlobalStatsSection year={year} />
       }
@@ -188,9 +191,9 @@ function HomePage() {
         </Suspense>
       }
 
-      <ComparisonChart />
+      <ComparisonChart countryNames={countryNames} validYears={validYears} />
 
-      <Comparison />
+      <Comparison countryNames={countryNames} validYears={validYears}/>
 
       <Footer />
     </div>
