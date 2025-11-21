@@ -99,19 +99,14 @@ build-app-archive:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
   before_script:
-    - echo "Installing production dependencies"
-    - cd server && npm ci --omit=dev && cd ..
+    - cd server && npm ci --omit=dev --cache .npm --prefer-offline && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE \
-        client/dist/ \
-        server/bin/ \
-        server/db/ \
-        server/routers/ \
-        server/server.mjs \
-        server/package.json \
-        server/package-lock.json \
-        server/node_modules/ \
-        package.json
+    - |
+      FILES_TO_ARCHIVE="server/bin server/db server/routers server/server.mjs server/package.json server/package-lock.json server/node_modules package.json"
+      if [ -d "client/dist" ]; then
+        FILES_TO_ARCHIVE="client/dist $FILES_TO_ARCHIVE"
+      fi
+      tar -zcvf $RELEASE_FILE $FILES_TO_ARCHIVE
   artifacts:
     expire_in: 30 days
     when: on_success
