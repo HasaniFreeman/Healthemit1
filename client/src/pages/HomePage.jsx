@@ -65,15 +65,15 @@ function HomePage() {
   }, []);
 
   useEffect(() => {
-    fetch('/api/years').
+    fetch('/api/countries/years').
       then(res => {
         if(!res.ok){ 
           throw new Error(`Error: ${res.status} ${res.statusText}`);
         }
         return res.json();
       }).
-      then(data => {
-        setValidYears(data);
+      then(result => {
+        setValidYears(result.data);
       }).
       catch(err => {
         console.error('Failed to fetch years:', err);
@@ -163,7 +163,11 @@ function HomePage() {
           Error: {error} 
         </div>
       }
-      <YearSelector year={year} onYearChange={handleYearChange} />
+      <YearSelector   
+        validYears={validYears}
+        selectedYear={year}
+        onYearChange={handleYearChange}
+      />
       {!loading && !error && 
         <GlobalStatsSection year={year} />
       }

@@ -195,25 +195,22 @@ section h3 {
 }
 /* Small floating box on the left */
 .year-selector-sidebar {
-  position: fixed;          /* stays in place as you scroll */
-  top: 100px;               /* distance from the top of the viewport */
-  left: 16px;               /* distance from the left edge */
-  width: 250px;             /* small square-ish box */
+  position: fixed;
+  top: 1rem;                 
+  left: 1rem;
+  width: min(10vw, 10rem);   
   padding: 0.75rem 1rem;
   background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  z-index: 1000;            /* on top of page content */
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.12);
+  z-index: 1000;
 }
 
-
+.year-selector-sidebar p,
 .year-selector-sidebar label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  white-space: normal;       
+  word-break: keep-all;
 }
-
 .year-selector-sidebar select {
   width: 100%;
   padding: 0.25rem 0.4rem;

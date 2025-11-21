@@ -19,7 +19,7 @@
  * )
  */
 function YearSelector({ validYears, selectedYear, onYearChange }) {
-  const years = validYears || [];
+  const years = validYears ?? [];
   return (
     <div className="year-selector-sidebar">
       <p>Select to see global results</p>
@@ -32,8 +32,10 @@ function YearSelector({ validYears, selectedYear, onYearChange }) {
         {years.length === 0 && 
           <option value="">No years available</option>
         }
-        {years.map(year => 
-          <option key={year} value={year}>{year}</option>
+        {years.map((year) => 
+          <option key={year} value={year}>
+            {year}
+          </option>
         )}
       </select>
     </div>
