@@ -56,8 +56,8 @@ function HomePage() {
         }
         return res.json();
       }).
-      then(data => {
-        setCountryNames(data);
+      then(result => {
+        setCountryNames(result.data);
       }).
       catch(err => {
         console.error('Failed to fetch countries:', err);
