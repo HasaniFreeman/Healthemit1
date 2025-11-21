@@ -93,21 +93,25 @@ bundlesize-client:
 build-app-archive:
   stage: release
   variables:
-    RELEASE_FILE: release-$CI_PROJECT_NAME-${CI_COMMIT_TAG:-$CI_COMMIT_REF_NAME}-$CI_COMMIT_SHORT_SHA.tar.gz
+    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
   dependencies:
     - build-client
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_TAG
   before_script:
-    - cd server && npm ci --omit=dev --cache .npm --prefer-offline && cd ..
+    - echo "Installing production dependencies"
+    - cd server && npm ci --omit=dev && cd ..
   script:
-    - |
-      FILES_TO_ARCHIVE="server/bin server/db server/routers server/server.mjs server/package.json server/package-lock.json server/node_modules package.json"
-      if [ -d "client/dist" ]; then
-        FILES_TO_ARCHIVE="client/dist $FILES_TO_ARCHIVE"
-      fi
-      tar -zcvf $RELEASE_FILE $FILES_TO_ARCHIVE
+    - tar -zcvf $RELEASE_FILE \
+        client/dist/ \
+        server/bin/ \
+        server/db/ \
+        server/routers/ \
+        server/server.mjs \
+        server/package.json \
+        server/package-lock.json \
+        server/node_modules/ \
+        package.json
   artifacts:
     expire_in: 30 days
     when: on_success
