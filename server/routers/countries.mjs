@@ -637,7 +637,10 @@ router.get('/names', async (req, res, next) => {
       setCache(cacheKey, filteredCountries);  
     }
     res.set('Cache-Control', 'public, max-age=31536000');
-    res.json(filteredCountries);
+    res.json({
+      success: true,
+      data: filteredCountries
+    });
   } catch (error) {
     next(error);
   }
