@@ -940,14 +940,29 @@ router.get('/:country', async (req, res, next) => {
  */
 router.get('/:country/:year/totals', async (req, res, next) => {
   try {
-    const country = req.params.country;
-    const year = Number(req.params.year);
-    if (isNaN(year)) {
+    const countryValidation = validateCountryName(req.params.country);
+    
+    if (!countryValidation.valid) {
       return res.status(400).json({
         success: false,
-        error: 'Invalid year'
+        error: 'Validation failed',
+        details: { country: countryValidation.error }
       });
     }
+    
+    const country = countryValidation.value;
+    
+    const yearValidation = validateYear(req.params.year);
+    
+    if (!yearValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { year: yearValidation.error }
+      });
+    }
+    
+    const year = yearValidation.value;
     
     const cacheKey = `totals-${country}-${year}`;
     const cachedResult = getCache(cacheKey);
