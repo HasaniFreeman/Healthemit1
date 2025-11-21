@@ -261,7 +261,7 @@ router.get('/stats', async (req, res) => {
     };
     
   
-    cache.set(cacheKey, result);
+    setCache(cacheKey, result);
     
     
     res.set('Cache-Control', 'public, max-age=31536000');
@@ -516,7 +516,7 @@ router.get('/', async (req, res) => {
       data: countries
     };
     
-    cache.set(cacheKey, result);
+    setCache(cacheKey, result);
     res.set('Cache-Control', 'public, max-age=31536000');
     res.json(result);
   } catch (error) {
@@ -587,7 +587,7 @@ router.get('/years', async (req, res, next) => {
       data: sortedYears
     };
     
-    cache.set(cacheKey, result);
+    setCache(cacheKey, result);
     res.set('Cache-Control', 'public, max-age=31536000');
     res.json(result);
   } catch (error) {
@@ -632,7 +632,7 @@ router.get('/names', async (req, res, next) => {
         !EXCLUDED_REGIONS.includes(country)
       );
       
-      cache.set(cacheKey, filteredCountries);  
+      setCache(cacheKey, filteredCountries);  
     }
     res.set('Cache-Control', 'public, max-age=31536000');
     res.json(filteredCountries);
@@ -853,7 +853,7 @@ router.get('/:country', async (req, res, next) => {
       data: trends
     };
     
-    cache.set(cacheKey, result);
+    setCache(cacheKey, result);
     res.set('Cache-Control', 'public, max-age=31536000');
     res.json(result);
   } catch (error) {
@@ -948,6 +948,15 @@ router.get('/:country/:year/totals', async (req, res, next) => {
         error: 'Invalid year'
       });
     }
+    
+    const cacheKey = `totals-${country}-${year}`;
+    const cachedResult = getCache(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const countryData = await db.collection.find(
       {
         country: country,
@@ -966,10 +975,15 @@ router.get('/:country/:year/totals', async (req, res, next) => {
         error: 'No data found for the specified country and year'
       });
     }
-    res.json({
+    
+    const result = {
       success: true,
       data: countryData[0]
-    });
+    };
+    
+    setCache(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     next(error);
   }
@@ -1117,7 +1131,7 @@ router.get('/:country/:year', async (req, res, next) => {
       data: result
     };
     
-    cache.set(cacheKey, response);
+    setCache(cacheKey, response);
     res.set('Cache-Control', 'public, max-age=31536000');
     res.json(response);
   } catch (error) {
