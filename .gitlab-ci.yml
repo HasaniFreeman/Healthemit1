@@ -98,6 +98,7 @@ build-app-archive:
     - build-client
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_TAG
   before_script:
     - cd server && npm ci --omit=dev --cache .npm --prefer-offline && cd ..
   script:
