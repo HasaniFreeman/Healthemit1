@@ -93,7 +93,7 @@ export default function ComparisonChart({countryNames, validYears}) {
   if (chartData.length === 0) {
     return(
       <div>
-        <h2> See how life expectancy population & Co2 emission corelate with each other !</h2>
+        <h3> See how life expectancy population & Co2 emission corelate with each other !</h3>
         <CountryYearSelector countryNames={countryNames} validYears={validYears} onSelectionChange={setSelection} />
       </div>
     );
@@ -120,6 +120,7 @@ export default function ComparisonChart({countryNames, validYears}) {
     };
     return (
       <div>
+        <h3> See how life expectancy population & Co2 emission corelate with each other !</h3>
         <CountryYearSelector countryNames = {countryNames} validYears={validYears} onSelectionChange={setSelection} />
         <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
       </div>
@@ -145,6 +146,7 @@ export default function ComparisonChart({countryNames, validYears}) {
   };
   return (
     <div>
+      <h3> See how life expectancy population & Co2 emission corelate with each other !</h3>
       <CountryYearSelector  countryNames={countryNames} validYears={validYears} onSelectionChange={setSelection} />
       <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
     </div>
