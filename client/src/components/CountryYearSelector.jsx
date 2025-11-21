@@ -1,5 +1,5 @@
 import './CountryYearSelector.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 /* eslint-disable max-len */
 /**
  * CountryYearSelector Component
@@ -28,7 +28,7 @@ import { useState } from 'react';
  * return <CountryYearSelector onSelectionChange={handleSelectionChange} />;
  */
 
-export default function CountryYearSelector({ countryNames, validYears, onSelectionChange, allowRange = true }) {
+export default function CountryYearSelector({ countryNames, validYears, onSelectionChange, allowRange = true, defaultYear}) {
   const allCountries  = countryNames || [];
   const years = validYears || [];  
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -36,6 +36,11 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
   const [endYear, setEndYear] = useState('');
 
 
+  useEffect(() => {
+    if (defaultYear) {
+      setStartYear(defaultYear);
+    }
+  }, [defaultYear]);
   const handleCountryChange = async (event) => {
     const selectedCountry = allCountries.find(c => c === event.target.value);
     setSelectedCountry(selectedCountry);
@@ -67,9 +72,9 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
       });
     } else {
       onSelectionChange({
-        selectedCountry: country || '',
-        year: start || '',
-        endYear: end || ''
+        selectedCountry: country,
+        startYear: start,
+        endYear: end
       });
     }
   };
@@ -86,7 +91,9 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
       </select>
       <label>Year:</label>
       <select name="start" value={startYear} onChange={handleYearChange}>
-        <option value="">-- Start Year --</option>
+        <option value="">
+          {defaultYear ? defaultYear : '-- Start Year --'}
+        </option>
         {years.map(y => <option key={y} value={y}>{y}</option>)}
       </select>
 
