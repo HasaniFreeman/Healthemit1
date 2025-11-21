@@ -19,7 +19,7 @@
  * )
  */
 function YearSelector({ validYears, selectedYear, onYearChange }) {
-  const years = validYears || [];
+  const years = validYears ?? [];
   return (
     <div className="year-selector-sidebar">
       <p>Select to see global results</p>
