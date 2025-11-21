@@ -1,5 +1,5 @@
 import './CountryYearSelector.css';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 /* eslint-disable max-len */
 /**
  * CountryYearSelector Component
@@ -28,32 +28,13 @@ import { useState, useEffect } from 'react';
  * return <CountryYearSelector onSelectionChange={handleSelectionChange} />;
  */
 
-export default function CountryYearSelector({ onSelectionChange }) {
-  const [allCountries, setAllCountries] = useState([]);
+export default function CountryYearSelector({ countryNames, validYears, onSelectionChange, allowRange = true }) {
+  const allCountries  = countryNames || [];
+  const years = validYears || [];  
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [startYear, setStartYear] = useState('');
   const [endYear, setEndYear] = useState('');
 
-  const validYears = [];
-  for(var i = 2000; i <= 2022; i++){
-    validYears.push(i);
-  }
-
-  useEffect(() => {
-    fetch('/api/countries/names').
-      then(res => {
-        if(!res.ok){
-          throw new Error(`Error: ${res.status} ${res.statusText}`);
-        }
-        return res.json();
-      }).
-      then(data => {
-        setAllCountries(data);
-      }).
-      catch(err => {
-        console.error('Failed to fetch countries:', err);
-      });
-  }, []);
 
   const handleCountryChange = async (event) => {
     const selectedCountry = allCountries.find(c => c === event.target.value);
@@ -79,13 +60,19 @@ export default function CountryYearSelector({ onSelectionChange }) {
   };
 
   const updateParent = (country, start, end) => {
-    onSelectionChange({
-      selectedCountry: country,
-      startYear: start,
-      endYear: end
-    });
+    if (!allowRange) {
+      onSelectionChange({
+        selectedCountry: country || '',
+        year: start || ''
+      });
+    } else {
+      onSelectionChange({
+        selectedCountry: country || '',
+        year: start || '',
+        endYear: end || ''
+      });
+    }
   };
-
   return (
     <div className="country-year-selector">
       <label htmlFor="country-select">Select a country:</label>
@@ -97,18 +84,19 @@ export default function CountryYearSelector({ onSelectionChange }) {
           </option>
         )}
       </select>
-      <label>Year (or range):</label>
+      <label>Year:</label>
       <select name="start" value={startYear} onChange={handleYearChange}>
         <option value="">-- Start Year --</option>
-        {validYears.map(y => <option key={y} value={y}>{y}</option>)}
+        {years.map(y => <option key={y} value={y}>{y}</option>)}
       </select>
 
       <span>–</span>
-
-      <select name="end" value={endYear} onChange={handleYearChange}>
-        <option value="">-- End Year (optional) --</option>
-        {validYears.map(y => <option key={y} value={y}>{y}</option>)}
-      </select>
+      { allowRange &&
+        <select name="end" value={endYear} onChange={handleYearChange}>
+          <option value="">-- End Year (optional) --</option>
+          {years.map(y => <option key={y} value={y}>{y}</option>)}
+        </select>
+      }
     </div>
   );
 }
