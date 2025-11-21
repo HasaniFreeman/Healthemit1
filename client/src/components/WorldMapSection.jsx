@@ -3,6 +3,9 @@ import { MapContainer, TileLayer, Marker, Popup  } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { countryCoordinates } from '../utils/countryCoordinates';
+import './WorldMap.css';
+import 'leaflet/dist/leaflet.css';
+
 
 const customIcon = new Icon({
   iconUrl: markerImage,
@@ -61,7 +64,7 @@ function WorldMapSection({ year, countries }) {
 
   // Progressively load more markers
   useEffect(() => {
-    if (visibleCount < countryCoordinates.length) {
+    if (visibleCount < countries.length) {
       const timer = setTimeout(() => {
         setVisibleCount(prev => Math.min(prev + BATCH_SIZE, countries.length));
       }, BATCH_DELAY);
@@ -70,12 +73,10 @@ function WorldMapSection({ year, countries }) {
     }
   }, [visibleCount, countries.length]);
 
-  
+  // Just slice the countries array directly!
   const visibleCountries = countries.slice(0, visibleCount);
 
   const isFullyLoaded = visibleCount >= countries.length;
-
-
   return (
     <section className="map-section">
       <h2>World Map</h2>
