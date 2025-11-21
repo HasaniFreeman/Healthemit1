@@ -8,6 +8,7 @@ import DataExplorerSection from '../components/DataExplorerSection';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
 import Comparison from '../components/Comparison';
+import YearSelector from '../components/YearSelector';
 
 const WorldMap = lazy(() => import('../components/WorldMapSection'));
 /**
@@ -37,6 +38,8 @@ const WorldMap = lazy(() => import('../components/WorldMapSection'));
  */
 function HomePage() {
   // Shared state year, countries and sortConfig
+  const [validYears, setValidYears] = useState([]);
+  const [countryNames, setCountryNames] = useState([]); 
   const [year, setYear] = useState(2022);
   const [countries, setCountries] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -44,6 +47,40 @@ function HomePage() {
   // UI state
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/countries/names').
+      then(res => {
+        if(!res.ok){
+          throw new Error(`Error: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+      }).
+      then(data => {
+        setCountryNames(data);
+      }).
+      catch(err => {
+        console.error('Failed to fetch countries:', err);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/years').
+      then(res => {
+        if(!res.ok){ 
+          throw new Error(`Error: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+      }).
+      then(data => {
+        setValidYears(data);
+      }).
+      catch(err => {
+        console.error('Failed to fetch years:', err);
+      });
+  }, []);
+
+
 
   /**
    * Fetch countries data based on current year and sort configuration
@@ -126,7 +163,7 @@ function HomePage() {
           Error: {error} 
         </div>
       }
-
+      <YearSelector year={year} onYearChange={handleYearChange} />
       {!loading && !error && 
         <GlobalStatsSection year={year} />
       }
