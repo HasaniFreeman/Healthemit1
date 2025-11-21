@@ -3,6 +3,9 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { countryCoordinates } from '../utils/countryCoordinates';
+import './WorldMap.css';
+import 'leaflet/dist/leaflet.css';
+
 
 const customIcon = new Icon({
   iconUrl: markerImage,

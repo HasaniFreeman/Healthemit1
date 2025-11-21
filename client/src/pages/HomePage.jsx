@@ -1,15 +1,15 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import './HomePage.css';
 import HeroSection from '../components/HeroSection';
 import IntroSection from '../components/IntroSection';
 import DataAttributionSection from '../components/DataAttributionSection';
 import GlobalStatsSection from '../components/GlobalStatsSection';
-import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
 import Comparison from '../components/Comparison';
 
+const WorldMap = lazy(() => import('../components/WorldMapSection'));
 /**
  * HomePage Component
  * 
@@ -132,10 +132,6 @@ function HomePage() {
       }
 
       {!loading && !error && 
-        <WorldMapSection year={year} countries={countries} />
-      }
-
-      {!loading && !error && 
         <DataExplorerSection
           year={year}
           countries={countries}
@@ -143,6 +139,12 @@ function HomePage() {
           onYearChange={handleYearChange}
           onSort={handleSort}
         />
+      }
+
+      {!loading && !error && 
+        <Suspense fallback={<div className="error-container">Loading map…</div>}>
+          <WorldMap year={year} countries={countries} />
+        </Suspense>
       }
 
       <ComparisonChart />
