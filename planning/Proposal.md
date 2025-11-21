@@ -1,86 +1,266 @@
 # HealthEmit
 
-## Data (summarize, link to “Choose Data” issue) 
+A full-stack web application exploring the relationship between CO2 emissions and global health outcomes across countries from 2000-2022.
 
-Look to Choose Data Issue: 
-https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/issues?show=eyJpaWQiOiIyIiwiZnVsbF9wYXRoIjoiZGF3c29uLWNzdC1jb2hvcnQtMjAyNi81MjAvc2VjdGlvbjMvdGVhbXMvdGVhbXJhZGluYnlyb25oYXNhbmkvNTIwLXByb2plY3QteWFuZy1mcmVlbWFuLWRlbW9jcmkiLCJpZCI6MTc0NDI4NTAxfQ%3D%3D
+## Overview
 
-We are using 2 datasets joined on country and year (2000-2022) 
+HealthEmit allows users to visualize and compare environmental impact (CO2 emissions) against health metrics for countries worldwide. The application reveals which nations achieve strong health outcomes with lower environmental footprints and helps identify patterns in development and sustainability.
 
-1. CO2 Emissions by Country/Year - OWID dataset with emissions, populations, GDP Data 
-2. Global Health Indicators by Country/Year - Health outcomes, life expectancy, health expenditure data 
+## Data Sources
 
-These datasets allows us to analyze environmental impact vs health outcomes globally. 
+The application uses two merged datasets:
 
-## API (three endpoints you will create; describe their function and data flow)
+1. **CO2 Emissions Data** - Our World in Data (OWID) dataset containing CO2 Emissions metrics from which we extracted:
+   - Total CO2 emissions by country/year
+   - CO2 per capita
+   - Population data
+   - GDP data
 
-1. GET /api/countries - Returns a list of all countries with basic stats (population, latest CO2 Emission, life expectancy etc.). This would be used for selection of country 
+2. **Global Health Indicators** - Multiple health metrics from which extracted:
+   - Life expectancy
+   - Health expenditure
 
-2. GET /api/combined?year=year&region=region - Returns the correlation data between CO2 per capita and health metrics, filtered by year/region. We could use scatterplots to do correlation analysis for that 
+These datasets are joined on country and year to enable correlation analysis between environmental impact and health outcomes.
 
-3. GET /api/country-trends/:countryCode - Returns data (2000-2022) for selected country showing CO2 emissions, life expectancy, health expenditure trends. This could be used for a detailed country view
+## API Endpoints
 
-## Visualizations (what visualizations, main story/message, and insights for users)
+The backend provides a RESTful API built with Express.js and MongoDB:
 
-Story: Do countries with higher CO2 emissions have better or worse health outcomes? Which nations acheive good health with low environmental impact? 
+### Statistics & Metadata
 
-Visualizations (Possible options): 
-1. Interactive World Map - Countries colored by life expectancy, bubble size by CO2 per capita
-2. Correlation Scatterplot - CO2 per capita vs life expectancy, animated by year, colored by region
-3. Country comparison dashboard - Side by-side trend for 2-5 selected countries 
-4. Regional Analysis - Bar chart comparing the average health vs emissions by region level 
+- **GET `/api/countries/stats?year={year}`**
+  - Returns global aggregated statistics for a specified year
+  - Includes average life expectancy, average CO2 per capita, total population, and total CO2
+  - Defaults to 2022 if no year specified
+  - Excludes "World" and "North America" aggregate regions
 
-We could use these visualizations to find "Green" health leaders with high life expectancy and low emissions, we could track decoupled trends or development patterns as well. 
+- **GET `/api/countries/years`**
+  - Returns array of all available years in the dataset (2000-2022)
+  - Used to populate year selectors in the UI
 
-## Views (showcase wireframes, explain above/below fold)
+- **GET `/api/countries/names`**
+  - Returns list of all country names in the database
+  - Excludes aggregate regions
+  - Used for country selection dropdowns
 
-Above fold: Globval map view with a year slide and basic filters such as region, and metric toggle 
+### Country Data
 
-Below fold: Correlation scatterplot, quick stat cards, country search/selector 
+- **GET `/api/countries`**
+  - Returns filtered and sorted list of countries
+  - Query parameters:
+    - `year` - Year to fetch (default: 2022)
+    - `search` - Country name filter (case-insensitive, max 30 chars)
+    - `sortBy` - Field to sort by (country, population, co2, co2PerCapita, lifeExpectancy)
+    - `sortOrder` - Sort direction (asc/desc, default: asc)
+  - Returns country data with population, CO2, CO2 per capita, life expectancy
 
-Views:
--Country profile page with full time series trends 
--Regional comparison view with bar/line charts 
+- **GET `/api/countries/:country/:year`**
+  - Returns complete data for a specific country in a specific year
+  - Includes CO2, life expectancy, population
 
-## Functionality (what user can do—click, filter, detail views, etc.)
+- **GET `/api/countries/:country/:year/totals`**
+  - Returns only CO2 and population totals for a specific country/year
+  - Used for comparison calculations
 
--Map Interaction: Clicking a country leads to a detailed profile, you can hover for quick stats 
--Filters: Year slider (2000-2022), region selector, population size 
--Comparison: We can select multiple countries for side-by-side analysis
--Metric switching: Toggle between life expectancy, health expenditure, infant mortality 
--Exports (if wanted?): Download charts as PNG, export filtered data as CSV 
+- **GET `/api/countries/:country?startYear={start}&endYear={end}`**
+  - Returns time series data for a country across a year range
+  - Both startYear and endYear are required
+  - Returns array sorted by year
+  - Used for trend analysis and line charts
 
+All endpoints include comprehensive input validation (year ranges, string lengths, sort fields) and return structured JSON responses with success/error indicators.
 
-## Features and Priorities (must-haves for MVP, extras to cut if behind schedule)
+## Features
 
-Must Have:
--World map with basic country data
--Scatteeplot showing CO2 vs life expectancy correlation
--Country search and basic filtering 
--3 API endpoints that works with MongoDB  
+### 1. Global Statistics Dashboard
+- Real-time global metrics for any selected year (2000-2022)
+- Displays:
+  - Average global life expectancy
+  - Average global CO2 per capita
+  - Total world population
+  - Total global CO2 emissions
+- Automatically updates when year selection changes
 
-Nice to have: 
--Animated time series
--Advanced correlation analysis (multiple metrics)
--Country comparison dashboard (side-by-side)
--Data export functionality 
+### 2. Interactive World Map
+- Built with React-Leaflet and OpenStreetMap tiles
+- Markers for each country showing data for selected year
+- Click markers to view popup with:
+  - Population
+  - Total CO2 emissions (megatons)
+  - CO2 per capita (tons)
+  - Life expectancy
+- Progressive loading system (batches of 20 markers) for performance
+- Synchronized with year selection from Data Explorer
 
-Cut if behind: 
--Regional deep-dive views 
--Mobile responsiveness optimization 
--Any advanced statistical analysis features
+### 3. Data Explorer Table
+- Searchable, sortable table of all countries
+- Columns: Country, Population, Total CO2, CO2 per Capita, Life Expectancy
+- Features:
+  - Real-time country name search
+  - Sort by any column (ascending/descending)
+  - Year selector (2000-2022)
+  - Shows top 5 countries by default with "Show All" expansion
+  - Handles missing data gracefully (displays "N/A")
 
-## Dependencies (which visualization libraries? why chosen? what others considered?)
+### 4. Country Comparison Tool
+- Side-by-side comparison of two countries
+- Select any two countries and year
+- Visualizes:
+  - **CO2 Share** - Each country's % of global CO2 emissions (red bars)
+  - **Population Share** - Each country's % of global population (blue bars)
+  - **Responsibility Ratio** - CO2 share ÷ population share
+    - Ratio = 1.0: Emits proportionally to population
+    - Ratio > 1.0: Emits MORE than population suggests (higher responsibility)
+    - Ratio < 1.0: Emits LESS than population suggests (lower responsibility)
+  - **Health Outcomes**:
+    - Life expectancy (years)
+    - Health expenditure (% of GDP)
+    - Total population (millions)
+- Color-coded responsibility indicators (green = lower impact, red = higher impact)
+- Detailed explanations of responsibility metrics
 
-Primart visualization libraries: D3.js + React 
--Why?: Provides maximum flexibility for custom maps and correlation visualizations
--Map Component: React-leflet for world map base layer
--Charts: D3.js for scatterplots, custom correlations 
+### 5. Time Series Analysis Chart
+- Built with ApexCharts (React-ApexCharts)
+- Country selector + year/range selector
+- Two modes:
+  - **Single Year View**: Bar chart showing life expectancy, CO2 emissions, and population (scaled to millions) for one year
+  - **Year Range View**: Line chart showing trends over time for all three metrics
+- Population values automatically scaled to millions for readability
+- Dynamic chart titles showing country and time period
 
-Alternatives: 
--Chart.js: For charts but less customizable for complex correlations 
--Plotly: Looked it up again, it's for scientific charts 
+### 6. Responsive Design
+- Clean, modern interface with hero section
+- Introduction and data attribution sections
+- Inline loading indicators during data fetches
+- Inline error messages 
+- Footer with project information
 
-Backend: Node.js + Express + MongoDB 
-Styling: CSS 
+## Technology Stack
 
+### Frontend
+- **React** - Component-based UI framework
+- **React-Leaflet** - Interactive map component
+  - OpenStreetMap tile layer
+  - Custom marker icons
+  - Popup overlays
+- **ApexCharts (react-apexcharts)** - Data visualization
+  - Bar charts for single-year comparisons
+  - Line charts for time series trends
+  - Horizontal bar charts for share percentages
+- **CSS** - Custom styling with modular component styles
+- **Lazy Loading** - Code splitting for WorldMap component (React.lazy/Suspense)
+
+### Backend
+- **Node.js + Express.js** - RESTful API server
+- **MongoDB** - NoSQL database for country/year records
+- **Swagger/JSDoc** - API documentation
+
+### Validation & Error Handling
+- Comprehensive server-side validation:
+  - Year ranges (2000-2022)
+  - String length limits
+  - Sort field whitelisting
+  - Country name validation
+- Client-side error handling with user-friendly messages
+- Graceful handling of missing data
+
+## Project Structure
+
+```
+HealthEmit/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── HeroSection.jsx
+│   │   │   ├── IntroSection.jsx
+│   │   │   ├── DataAttributionSection.jsx
+│   │   │   ├── GlobalStatsSection.jsx
+│   │   │   ├── DataExplorerSection.jsx
+│   │   │   ├── CountriesTable.jsx
+│   │   │   ├── SearchBar.jsx
+│   │   │   ├── WorldMapSection.jsx
+│   │   │   ├── Comparison.jsx
+│   │   │   ├── ComparisonChart.jsx
+│   │   │   ├── CountryYearSelector.jsx
+│   │   │   ├── ShareBarChart.jsx
+│   │   │   └── Footer.jsx
+│   │   ├── pages/
+│   │   │   └── HomePage.jsx
+│   │   └── utils/
+│   │       └── countryCoordinates.js
+├── server/
+│   ├── routes/
+│   │   └── countries.mjs
+│   └── db/
+│       └── db.mjs
+└── README.md
+```
+
+## Key Implementation Details
+
+### State Management
+- Year selection shared across GlobalStats, WorldMap, and DataExplorer
+- Countries data fetched once and shared between WorldMap and DataExplorer
+- Sort configuration managed in parent (HomePage) and passed to table
+
+### Performance Optimizations
+- Lazy loading of WorldMap component to reduce initial bundle size
+- Progressive marker loading (20 markers per batch with 50ms delay)
+- React-Leaflet preferCanvas option for better rendering performance
+- Memoized fetch functions with useCallback
+
+### Data Visualization Philosophy
+- **Responsibility Ratio** - Novel metric showing emissions responsibility relative to population
+- Color coding for intuitive understanding (red = higher impact, blue = population, green = lower)
+- Scaling population to millions in charts for readability
+- Dual-axis charts for comparing different magnitude metrics
+
+### User Experience
+- No page navigation required (single-page app)
+- Year changes propagate automatically to all relevant sections
+- Inline loading/error states (no blocking modals)
+- Expandable table to prevent overwhelming users
+- Descriptive labels and tooltips throughout
+
+## API Usage Examples
+
+```javascript
+// Get global stats for 2020
+GET /api/countries/stats?year=2020
+
+// Get all countries for 2022, sorted by population descending
+GET /api/countries?year=2022&sortBy=population&sortOrder=desc
+
+// Search for countries containing "united"
+GET /api/countries?year=2022&search=united
+
+// Get Canada's data for 2022
+GET /api/countries/Canada/2022
+
+// Get Canada's trend from 2000-2022
+GET /api/countries/Canada?startYear=2000&endYear=2022
+
+// Get CO2 and population only for Canada 2022
+GET /api/countries/Canada/2022/totals
+```
+
+## Data Insights
+
+Key findings revealed by HealthEmit:
+
+1. **Development Paradox** - Many highly developed countries (high life expectancy) also have high CO2 per capita
+2. **Efficient Health Leaders** - Some countries achieve high life expectancy with relatively low emissions (e.g., Costa Rica, Sri Lanka)
+3. **Responsibility Gap** - Large countries like USA, Canada, Australia emit far above their population share (ratio > 3.0)
+4. **Sustainable Success** - European nations increasingly show improving health outcomes with declining emissions
+5. **Global Inequality** - Massive disparities in both health outcomes and emission patterns across regions
+
+## Credits
+
+- Data: Our World in Data (OWID), World Health Organization
+- Maps: OpenStreetMap contributors
+- Chart Library: ApexCharts
+- Map Library: React-Leaflet
+
+## License
+
+This project is for educational purposes as part of the CST 520 Web Development course.
