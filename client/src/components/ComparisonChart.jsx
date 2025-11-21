@@ -47,7 +47,7 @@ import { useState, useEffect } from 'react';
  * ]
  */
 
-export default function ComparisonChart() {
+export default function ComparisonChart({countryNames, validYears}) {
   
   const [selection, setSelection] = useState({
     selectedCountry: '',
@@ -92,8 +92,9 @@ export default function ComparisonChart() {
 
   if (chartData.length === 0) {
     return(
-      <div style={{ padding: 12, opacity: 0.7 }}>
-        <CountryYearSelector onSelectionChange={setSelection} />
+      <div>
+        <h2> See how life expectancy population & Co2 emission corelate with each other !</h2>
+        <CountryYearSelector countryNames={countryNames} validYears={validYears} onSelectionChange={setSelection} />
       </div>
     );
   }
@@ -119,7 +120,7 @@ export default function ComparisonChart() {
     };
     return (
       <div>
-        <CountryYearSelector onSelectionChange={setSelection} />
+        <CountryYearSelector countryNames = {countryNames} validYears={validYears} onSelectionChange={setSelection} />
         <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
       </div>
     );
@@ -144,7 +145,7 @@ export default function ComparisonChart() {
   };
   return (
     <div>
-      <CountryYearSelector onSelectionChange={setSelection} />
+      <CountryYearSelector  countryNames={countryNames} validYears={validYears} onSelectionChange={setSelection} />
       <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
     </div>
   );
