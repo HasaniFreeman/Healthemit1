@@ -60,11 +60,18 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
   };
 
   const updateParent = (country, start, end) => {
-    onSelectionChange({
-      selectedCountry: country,
-      startYear: start,
-      endYear: end
-    });
+    if (!allowRange) {
+      onSelectionChange({
+        selectedCountry: country || '',
+        year: start || ''
+      });
+    } else {
+      onSelectionChange({
+        selectedCountry: country || '',
+        year: start || '',
+        endYear: end || ''
+      });
+    }
   };
   return (
     <div className="country-year-selector">
