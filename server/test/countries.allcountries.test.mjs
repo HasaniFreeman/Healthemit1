@@ -3,6 +3,7 @@ import request from 'supertest';
 import sinon from 'sinon';
 import app from '../server.mjs';
 import { db } from '../db/db.mjs';
+import { clearCache } from '../cache/cache.mjs';
 
 // Tried to cover multiple test cases for my 2 newly added routes, done with the help of AI
 // Stubbed the collection before each test, restored it afterEach function
@@ -10,6 +11,7 @@ describe('Countries API Tests', function() {
   let mockCollection;
   
   beforeEach(function() {
+    clearCache();
     // Mock collection stubs the methods
     mockCollection = {
       find: sinon.stub()

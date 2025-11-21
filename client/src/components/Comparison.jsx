@@ -164,20 +164,23 @@ function Comparison({ defaultYear = 2022 }) {
      * @param {Function} setHealth - State setter for health data
      */
     const fetchCountryData = async (country, setData, setHealth) => {
-      const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
-      const totalsData = await totalsResponse.json();
-      if (totalsData.success) {
-        setData(totalsData.data);
+   
+      const response = await fetch(`/api/countries/${country}/${selectedYear}`);
+      const result = await response.json();
+      
+      if (result.success) {
+        const data = result.data;
+        
+        setData({ 
+          co2: data.co2, 
+          population: data.population 
+        });
+        setHealth({ 
+          lifeExpectancy: data.lifeExpectancy, 
+          healthExpend: data.healthExpend 
+        });
       } else {
         throw new Error(`No data for ${country}`);
-      }
-
-      const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
-      const healthData = await healthResponse.json();
-      if (healthData.success) {
-        setHealth(healthData.data);
-      } else {
-        throw new Error(`No health data for ${country}`);
       }
     };
 
