@@ -1,5 +1,5 @@
 import './CountryYearSelector.css';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 /* eslint-disable max-len */
 /**
  * CountryYearSelector Component
@@ -60,18 +60,11 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
   };
 
   const updateParent = (country, start, end) => {
-    if (!allowRange) {
-      onSelectionChange({
-        selectedCountry: country || '',
-        year: start || ''
-      });
-    } else {
-      onSelectionChange({
-        selectedCountry: country,
-        startYear: start,
-        endYear: end
-      });
-    }
+    onSelectionChange({
+      selectedCountry: country,
+      startYear: start,
+      endYear: end
+    });
   };
   return (
     <div className="country-year-selector">
@@ -86,9 +79,7 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
       </select>
       <label>Year:</label>
       <select name="start" value={startYear} onChange={handleYearChange}>
-        <option value="">
-          {defaultYear ? defaultYear : '-- Start Year --'}
-        </option>
+        <option value="">-- Start Year --</option>
         {years.map(y => <option key={y} value={y}>{y}</option>)}
       </select>
 
