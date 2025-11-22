@@ -34,12 +34,16 @@ describe('GET api/countries/names', () => {
     const res = await request(app).get('/api/countries/names');
 
     expect(res.status).to.equal(200);
-    expect(res.body).to.be.an('array');
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('success', true);
+    expect(res.body).to.have.property('data').that.is.an('array');
+    const countries = res.body.data;
     // Ensure blacklist removed:
-    expect(res.body).to.not.include('World');
-    expect(res.body).to.not.include('North America');
+    expect(countries).to.not.include('World');
+    expect(countries).to.not.include('North America');
+
     // Ensure others present:
-    expect(res.body).to.have.length(3);
+    expect(countries).to.have.length(3);
   });
   it('returns 500 on DB error', async () => {
     mockCollection.distinct.rejects(new Error('DB down'));

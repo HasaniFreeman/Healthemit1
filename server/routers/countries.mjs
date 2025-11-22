@@ -533,7 +533,7 @@ router.get('/', async (req, res) => {
  * @swagger
  * /api/countries/years:
  *   get:
- *     summary: Get all available years in the dataset
+ *     summary: Get all years between 2000-2022 in the dataset
  *     description: Returns a sorted list of all distinct years available in the database
  *     tags:
  *       - Metadata
@@ -579,7 +579,9 @@ router.get('/years', async (req, res, next) => {
       map((year) => Number(year)).
       filter((year) => Number.isFinite(year));
 
-    const sortedYears = numericYears.sort((a, b) => a - b);
+    const filteredYears = numericYears.filter((year) => year >= 2000 && year <= 2022);
+
+    const sortedYears = filteredYears.sort((a, b) => a - b);
 
     const result = {
       success: true,
@@ -635,7 +637,10 @@ router.get('/names', async (req, res, next) => {
       setCache(cacheKey, filteredCountries);  
     }
     res.set('Cache-Control', 'public, max-age=31536000');
-    res.json(filteredCountries);
+    res.json({
+      success: true,
+      data: filteredCountries
+    });
   } catch (error) {
     next(error);
   }

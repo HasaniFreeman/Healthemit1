@@ -193,7 +193,29 @@ section h3 {
   color: white;
   transform: translateX(4px);
 }
+/* Small floating box on the left */
+.year-selector-sidebar {
+  position: fixed;
+  top: 1rem;                 
+  left: 1rem;
+  width: min(10vw, 10rem);   
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+}
 
+.year-selector-sidebar p,
+.year-selector-sidebar label {
+  white-space: normal;       
+  word-break: keep-all;
+}
+.year-selector-sidebar select {
+  width: 100%;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.9rem;
+}
 /* Stats Section */
 .stats-section {
   background: white;

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import YearSelector from './YearSelector';
 import SearchBar from './SearchBar';
 import CountriesTable from './CountriesTable';
 
@@ -33,10 +32,8 @@ import CountriesTable from './CountriesTable';
  * )
  */
 function DataExplorerSection({
-  year,
   countries,
   sortConfig,
-  onYearChange,
   onSort
 }) {
   // Search only relevant to this component
@@ -64,12 +61,7 @@ function DataExplorerSection({
     <section className="data-explorer-section">
       <h2>Country Data Explorer</h2>
       
-      <div className="filters">
-        <YearSelector 
-          selectedYear={year} 
-          onYearChange={onYearChange} 
-        />
-        
+      <div className="filters">       
         <SearchBar 
           searchTerm={searchTerm}
           onSearch={handleSearch} 
