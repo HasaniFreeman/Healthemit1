@@ -227,7 +227,7 @@ After looking through our code we realized that one of our routes had unnecessar
 Before removing the unnecessary fetch, the route had 2 sets of fetches that took about 500ms each to complete totaling to 1 second . After the optimization, it is only one set that takes 500ms. This resulted in saving half a second (500ms) every time this route was used.
 
 **Lead:** Hasani 
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/src/components/Comparison.jsx?ref_type=heads
 
 ---
 
@@ -249,7 +249,7 @@ As shown in the compression size comparison below, the left-hand side (with comp
 ![Compression Size Comparison](PerformanceImages/CompressionSize.png)
 
 **Lead:** Hasani 
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/server/server.mjs?ref_type=heads
 
 ---
 
@@ -273,7 +273,7 @@ We then tested it again and looked at the headers for a response that should be 
 ![Cache Verification](PerformanceImages/ShowCache.png)
 
 **Lead:** Hasani 
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/server/routers/countries.mjs?ref_type=heads
 
 ---
 
@@ -284,4 +284,7 @@ Another performance improvement that we noticed was that some libraries are real
 
 Moreover, as for loading markers within a world map, if there's many many countries to load, it would make the app faster to load these markers in batches to improve the speed index, because it won't clog the loading time, doing them in batches. Although the difference is not big, we did see a very slight improvement in LCP, FCP and Speed Index score. 
 
+A performance Improvemnt That we noticed was caching how caching makes the site more optimized after its has be initally loaded. The cache makes it so that it doesn't have to always go to the source to get things and that sabes a lot of time. Sometimes it can be negligable with our app because our scale is small but on a large scale and even with ours it could be a game changer.
 
+
+ 
