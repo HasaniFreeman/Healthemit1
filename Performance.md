@@ -68,9 +68,12 @@ A solution for this would be to implement **Lazy Loading**, so essentially our c
 
 **Issue 4 -  Completed:** Recharts is being imported but not being used at all to remove.
 
-**Issue 5:** Compression Middleware
+**Issue 5:** Our lighthouse report reported That we should enable text compressoin Which is a good idea To reduce size and as we learned in our class.
 
-**Issue 6:** We are not using any caching. Catchpoint is saying 15 static files have inadequate cache settings.
+**Issue 6:** We are not using any caching. Catchpoint is saying 15 static files have inadequate cache settings. we notice this with our code aswell ; For example, the /api/countries/names route is called on every page load to fetch the list of countries, but since country names are static metadata that rarely change, making a database query on every request is inefficient. Without caching headers, the browser will re-fetch this data every time, causing unnecessary network requests and database load even though the data hasn't changed. We should add Cache-Control headers with appropriate max-age values to these routes so the browser can cache the responses. As well as severSeide Caching to ensure efficientcy and overall perfomance as more users use the app. 
+
+**Issue 7:** We noticed one of our routes in The comparison pages was calling some unessesary fetches that could be optimize now 2 setes of fethces are going out one after another. We could Use One route and add Health expend to it we can get rid of the seond set of fetches.
+
 
 ---
 
@@ -151,6 +154,70 @@ The reason that might be the case is because: **The batching reduced the amount 
 - **After:** React only rendered 20 markers initially, making Leaflet (I'm guessing) render fewer DOM nodes
 
 **Lead:** Byron  
+**Link:** <!-- gitlab url to specific lines of code -->
+
+---
+
+### Change 3: Optimizing Route to Remove Unnecessary Fetches
+After looking through our code we realized that one of our routes had unnecessary fetches. We figured that this would cause unnecessary fetches that would not be optimal, so we tested in the performance tab how long the requests were taking when we used that feature that was using that function. So we removed one fetch and we added health expend to the route it was using and only used that one fetch.
+
+**Before Optimization:**
+![Before Route Optimization](PerformanceImages/OptimizingRouteBefore.png)
+
+**After Optimization:**
+![After Route Optimization](PerformanceImages/OptimizingRouteAfter.png)
+
+#### Impact Analysis
+
+Before removing the unnecessary fetch, the route had 2 sets of fetches that took about 500ms each to complete totaling to 1 second . After the optimization, it is only one set that takes 500ms. This resulted in saving half a second (500ms) every time this route was used.
+
+**Lead:** Hasani 
+**Link:** <!-- gitlab url to specific lines of code -->
+
+---
+
+### Change 4: Enabling Text Compression
+
+Lighthouse suggested that we enable text compression to improve performance. We added compression middleware in the server.mjs file at the top so that everything gets compressed and transfer sizes can be reduced.
+
+**Before Compression:**
+![Lighthouse Compression Warning](PerformanceImages/compressionlighthousebefore.png)
+
+#### Impact Analysis
+
+The compression implementation successfully reduces the transfer size of responses. As shown in the response headers below, the `Content-Encoding: br` (Brotli compression) is present on the left-hand side, which proves that compression is working and responses are being compressed before being sent to the client. This reduces the amount of data transferred over the network, improving load times especially on slower connections.
+
+![Compression Response Headers](PerformanceImages/compressionresponseBandA.png)
+
+As shown in the compression size comparison below, the left-hand side (with compression) shows transfer sizes that are half or less compared to the right-hand side (without compression). For example, the `/api/countries/names` fetch is 1.4KB with compression as opposed to 2.3KB without compression. Similarly, the `/api/countries?year=2022` route is 23.8KB without compression and 5.2KB with compression, demonstrating a significant reduction in data transfer size.
+
+![Compression Size Comparison](PerformanceImages/CompressionSize.png)
+
+**Lead:** Hasani 
+**Link:** <!-- gitlab url to specific lines of code -->
+
+---
+
+### Change 5: Implementing Server-Side and Browser-Side Caching
+
+I realized from doing the Catchpoint test that we have a lot of routes that could benefit from caching, both server-side and browser-side. Server-side caching makes it more optimal as more users are using the application, reducing database load and improving response times. We added server-side and browser-side caching to our routes and also to our dist files. We figured that not only the expensive routes could benefit from caching, but all of them could.
+
+**Before Caching:**
+![Catchpoint Cache Test](PerformanceImages/cachpointcahce.png)
+
+#### Impact Analysis
+
+As shown in the response headers below, on the left-hand side with caching, the `Cache-Control: public, max-age` header can be seen, proving that browser-side caching is working and responses are being cached.
+
+![Compression Response Headers with Cache](PerformanceImages/compressionresponseBandA.png)
+
+We reloaded the page, cleared the cache, and then did the operation and sent it again. We looked at the Network tab under the timings and looked for the times the response took. The first time it waited for the server for 84.81ms. The second time, it only waited for 2.04 milliseconds.
+
+We then tested it again and looked at the headers for a response that should be taken from the cache. As shown below, the status code is `200 OK (from disk cache)`, showing that caching has worked.
+
+![Cache Verification](PerformanceImages/ShowCache.png)
+
+**Lead:** Hasani 
 **Link:** <!-- gitlab url to specific lines of code -->
 
 ---
