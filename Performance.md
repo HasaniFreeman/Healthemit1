@@ -103,7 +103,8 @@ Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its st
     however I believe this would have been solved by the inline css regardless of lazy loading.
 
 **Lead:** Radin 
-**Link:**
+**Link:**https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L13
+https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L190
 
 ### Change 2: Add 'Critical' inline CSS to src/index.html
     I extracted a small set of critical, above-the-fold styles and inlined them directly in src/index.html inside a <style> block. These styles cover:
@@ -131,7 +132,7 @@ Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its st
     This ensures that the above-the-fold content can be styled as soon as the HTML is parsed, instead of depending entirely on the bundled CSS file. Our main bundled CSS is still loaded as a normal stylesheet and therefore remains render-blocking, but it now mostly contains non-critical styles (e.g., detailed table styling, charts, map, footer).
 
 **Lead:** Radin 
-**Link:**
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/index.html?ref_type=heads#L7
 
 ### Change 1: Replacing the use of Plotly to ApexCharts, reduce unused Recharts
 
@@ -170,7 +171,7 @@ Our client side build also went from **built in 18.53s** in localhost to:
 **1.91s**
 
 **Lead:** Byron  
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/src/components/ShareBarChart.jsx?ref_type=heads 
 
 ---
 
@@ -208,7 +209,7 @@ The reason that might be the case is because: **The batching reduced the amount 
 - **After:** React only rendered 20 markers initially, making Leaflet (I'm guessing) render fewer DOM nodes
 
 **Lead:** Byron  
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/src/components/WorldMapSection.jsx?ref_type=heads 
 
 ---
 
@@ -226,7 +227,7 @@ After looking through our code we realized that one of our routes had unnecessar
 Before removing the unnecessary fetch, the route had 2 sets of fetches that took about 500ms each to complete totaling to 1 second . After the optimization, it is only one set that takes 500ms. This resulted in saving half a second (500ms) every time this route was used.
 
 **Lead:** Hasani 
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/src/components/Comparison.jsx?ref_type=heads
 
 ---
 
@@ -248,7 +249,7 @@ As shown in the compression size comparison below, the left-hand side (with comp
 ![Compression Size Comparison](PerformanceImages/CompressionSize.png)
 
 **Lead:** Hasani 
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/server/server.mjs?ref_type=heads
 
 ---
 
@@ -272,8 +273,18 @@ We then tested it again and looked at the headers for a response that should be 
 ![Cache Verification](PerformanceImages/ShowCache.png)
 
 **Lead:** Hasani 
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/server/routers/countries.mjs?ref_type=heads
 
 ---
 
 ## Conclusion
+Our performance improvements showed that some of the biggest gains came from removing render-blocking CSS and replacing heavier libraries with lighter, more efficient alternatives. One of the most surprising insights for me (Radin) was realizing that concepts we’re traditionally taught—such as avoiding inline CSS—can actually have unintended negative effects on real-world performance if not handled carefully. Working through these optimizations helped me understand that even practices sometimes viewed as “bad” in theory can have valid use cases in practice. Overall, I gained a better understanding of web performance tools, how to interpret their results, and what I can tweak to see improvements.
+
+Another performance improvement that we noticed was that some libraries are really big compared to others, like the use of Plotly versus ApexCharts. It's really big and if the use of those 2 libraries are to make charts, we should try to use the same library throughout the project, and use the one that isn't as big if theyr'e similar. Similarly, loading big libraries make our app slower as we load the app becomes the JS import will cause LCP, FCP and the speed index to take awhile. The removal of Plotly also increased the JS used in the project.
+
+Moreover, as for loading markers within a world map, if there's many many countries to load, it would make the app faster to load these markers in batches to improve the speed index, because it won't clog the loading time, doing them in batches. Although the difference is not big, we did see a very slight improvement in LCP, FCP and Speed Index score. 
+
+A performance Improvemnt That we noticed was caching how caching makes the site more optimized after its has be initally loaded. The cache makes it so that it doesn't have to always go to the source to get things and that sabes a lot of time. Sometimes it can be negligable with our app because our scale is small but on a large scale and even with ours it could be a game changer.
+
+
+ 
