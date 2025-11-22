@@ -23,8 +23,10 @@ import './Comparison.css';
  * @param {number} [props.defaultYear=2022] - Initial year to display
  * @returns {JSX.Element} Side-by-side country comparison interface
  */
-function Comparison({ defaultYear = 2022 }) {
+function Comparison({ countryNames, validYears, defaultYear = 2022 }) {
   // State for selected countries and year
+  const allCountries  = countryNames || [];
+  const years = validYears || []; 
   const [selectedCountry1, setSelectedCountry1] = useState('');
   const [selectedCountry2, setSelectedCountry2] = useState('');
   const [selectedYear, setSelectedYear] = useState(defaultYear);
@@ -39,7 +41,7 @@ function Comparison({ defaultYear = 2022 }) {
   // UI state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [allCountries, setAllCountries] = useState([]);
+
 
   /**
    * Calculate population share as percentage of global population
@@ -123,20 +125,6 @@ function Comparison({ defaultYear = 2022 }) {
     }
   };
 
-  // Fetch list of available countries on mount
-  useEffect(() => {
-    const fetchCountries = async () => {
-      try {
-        const response = await fetch('/api/countries/names');
-        const countries = await response.json();
-        setAllCountries(countries);
-      } catch (err) {
-        console.error('Failed to fetch countries:', err);
-      }
-    };
-    fetchCountries();
-  }, []);
-
   // Fetch global stats when year changes
   useEffect(() => {
     const fetchGlobalStats = async () => {
@@ -164,20 +152,23 @@ function Comparison({ defaultYear = 2022 }) {
      * @param {Function} setHealth - State setter for health data
      */
     const fetchCountryData = async (country, setData, setHealth) => {
-      const totalsResponse = await fetch(`/api/countries/${country}/${selectedYear}/totals`);
-      const totalsData = await totalsResponse.json();
-      if (totalsData.success) {
-        setData(totalsData.data);
+   
+      const response = await fetch(`/api/countries/${country}/${selectedYear}`);
+      const result = await response.json();
+      
+      if (result.success) {
+        const data = result.data;
+        
+        setData({ 
+          co2: data.co2, 
+          population: data.population 
+        });
+        setHealth({ 
+          lifeExpectancy: data.lifeExpectancy, 
+          healthExpend: data.healthExpend 
+        });
       } else {
         throw new Error(`No data for ${country}`);
-      }
-
-      const healthResponse = await fetch(`/api/countries/${country}/${selectedYear}`);
-      const healthData = await healthResponse.json();
-      if (healthData.success) {
-        setHealth(healthData.data);
-      } else {
-        throw new Error(`No health data for ${country}`);
       }
     };
 
@@ -204,11 +195,6 @@ function Comparison({ defaultYear = 2022 }) {
     }
   }, [selectedCountry1, selectedCountry2, selectedYear]);
 
-  // Generate year options (2000-2022)
-  const yearOptions = [];
-  for (let i = 2000; i <= 2022; i++) {
-    yearOptions.push(i);
-  }
 
   return (
     <div className="comparison-container">
@@ -252,7 +238,7 @@ function Comparison({ defaultYear = 2022 }) {
             value={selectedYear}
             onChange={e => setSelectedYear(parseInt(e.target.value))}
           >
-            {yearOptions.map(year => 
+            {years.map(year => 
               <option key={year} value={year}>
                 {year}
               </option>

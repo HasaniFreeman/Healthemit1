@@ -32,7 +32,7 @@ We ran Lighthouse Report on Desktop, as well as a performance recording where I 
 ## Baseline Performance
 
 ### WebPageTest (Catchpoint)
-![Performance Baseline](PerformanceImages/image.png)
+![Performance Baseline](PerformanceImages/mimeType.png)
 
 **Based on the MIME Type Breakdown:**
 - **JavaScript:** 1 request but uses the most Bytes & the highest Uncompressed Bytes
@@ -78,6 +78,60 @@ A solution for this would be to implement **Lazy Loading**, so essentially our c
 ---
 
 ## Summary of Changes
+### Change 1: Lazy Load Map
+
+I refactored the world map to be lazy loaded, so its JavaScript and CSS are split into a separate chunk and only requested when the map actually appears.
+Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its styles and scripts were treated as if they were critical for first paint, even though the user doesn’t need the map to understand the initial content.
+![Baseline Performance Localhost](PerformanceImages/renderBlocking.png)
+
+**Before:**
+- **FCP and LCP:** 1.9s, 2.0s
+- **Total Blocking Time:** 460ms
+- **Speed Index:** 2.1s
+
+![Baseline Performance Localhost](PerformanceImages/renderBlocking.png)
+
+**After:**
+- **FCP and LCP:** 0.9s, 0.9s
+- **Total Blocking Time:** 0ms
+- **Speed Index:** 0s
+
+#### Impact Analysis
+    Although not huge there were still performance improvements in doing this
+    as it reduced our bundled.css size since this seperated into its own .js & .css chunk
+    and no longer are leaflet styling being considered as critical and blocking FCP & LCP
+    however I believe this would have been solved by the inline css regardless of lazy loading.
+
+**Lead:** Radin 
+**Link:**
+
+### Change 2: Add 'Critical' inline CSS to src/index.html
+    I extracted a small set of critical, above-the-fold styles and inlined them directly in src/index.html inside a <style> block. These styles cover:
+    Global layout (page background, layout container)
+    The hero section (headline, subtitle)
+    Core section headings
+    Inline loading/error banners
+    The rest of the styles (tables, charts, map, footer, etc.) remain in the main bundled CSS file, which is still loaded as a normal stylesheet.
+
+
+**Before:**
+- **FCP and LCP:** 1.9s, 2.0s
+- **Total Blocking Time:** 460ms
+- **Speed Index:** 2.1s
+
+![Baseline Performance Localhost](PerformanceImages/renderBlocking.png)
+
+**After:**
+- **FCP and LCP:** 0.9s, 0.9s
+- **Total Blocking Time:** 0ms
+- **Speed Index:** 0s
+
+#### Impact Analysis
+    The main performance improvement came from extracting a small set of “critical” styles (global layout, hero section, basic section headings, and inline loading/error banners) and inlining them in a <style> block in src/index.html.
+    This ensures that the above-the-fold content can be styled as soon as the HTML is parsed, instead of depending entirely on the bundled CSS file. Our main bundled CSS is still loaded as a normal stylesheet and therefore remains render-blocking, but it now mostly contains non-critical styles (e.g., detailed table styling, charts, map, footer).
+
+**Lead:** Radin 
+**Link:**
 
 ### Change 1: Replacing the use of Plotly to ApexCharts, reduce unused Recharts
 

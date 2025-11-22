@@ -1,8 +1,11 @@
-import { useEffect, useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { useEffect, useState } from 'react';
+import { MapContainer, TileLayer, Marker, Popup  } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import markerImage from '../assets/marker-icon.png';
 import { countryCoordinates } from '../utils/countryCoordinates';
+import './WorldMap.css';
+import 'leaflet/dist/leaflet.css';
+
 
 const customIcon = new Icon({
   iconUrl: markerImage,
@@ -10,32 +13,6 @@ const customIcon = new Icon({
   iconAnchor: [19, 38],
   popupAnchor: [0, -38]
 });
-
-
-/**
- * MapUpdater Component
- * 
- * Helper component that updates the Leaflet map view when countries data changes.
- * Must be used inside a MapContainer component.
- * 
- * @component
- * @param {Object} props - Component props
- * @param {Array} props.countries - Array of countries with coordinate data
- * @returns {null} This component doesn't render anything visible
- */
-function MapUpdater({ countries }) {
-  const map = useMap();
-  
-  // Updates on countries.length change, to generated a new map, otherwise it should never cause
-  // a re-render
-  useEffect(() => {
-    if (countries.length > 0) {
-      map.setView([20, 0], 2);
-    }
-  }, [countries.length, map]); 
-  
-  return null;
-}
 
 
 /**
@@ -72,17 +49,44 @@ function MapUpdater({ countries }) {
  * )
  */
 function WorldMapSection({ year, countries }) {
-  // Memoize filtered countries to prevent re-rendering 
-  const countriesWithCoords = useMemo(() => 
-    countries.filter(country => countryCoordinates[country.country]),
-  [countries]
-  );
 
+  // Load batches 20 at a time and set a 50ms delay in between batches
+  const BATCH_SIZE = 20; 
+  const BATCH_DELAY = 50; 
+  
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+
+
+  // Reset visible count when countries change 
+  useEffect(() => {
+    setVisibleCount(BATCH_SIZE);
+  }, [countries]);
+
+  // Progressively load more markers
+  useEffect(() => {
+    if (visibleCount < countries.length) {
+      const timer = setTimeout(() => {
+        setVisibleCount(prev => Math.min(prev + BATCH_SIZE, countries.length));
+      }, BATCH_DELAY);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [visibleCount, countries.length]);
+
+  // Just slice the countries array directly!
+  const visibleCountries = countries.slice(0, visibleCount);
+
+  const isFullyLoaded = visibleCount >= countries.length;
   return (
     <section className="map-section">
       <h2>World Map</h2>
       <p className="map-description">
         Click on any country marker to view statistics for {year}
+        {!isFullyLoaded && 
+          <span style={{ marginLeft: '10px', color: '#666', fontSize: '0.9em' }}>
+            (Loading {visibleCount} of {countryCoordinates.length} markers...)
+          </span>
+        }
       </p>
 
       <div className="map-container">
@@ -92,6 +96,7 @@ function WorldMapSection({ year, countries }) {
           style={{ height: '600px', width: '100%', borderRadius: '20px' }}
           minZoom={2}
           maxBounds={[[-90, -180], [90, 180]]}
+          preferCanvas={true} 
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">
@@ -99,13 +104,11 @@ function WorldMapSection({ year, countries }) {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          <MapUpdater countries={countriesWithCoords} />
-
-          {countriesWithCoords.map((country, index) => {
+          {visibleCountries.map((country) => {
             const coordinates = countryCoordinates[country.country];
             return (
               <Marker
-                key={`${country.country}-${index}`}
+                key={country.country}
                 position={coordinates}
                 icon={customIcon}
               >

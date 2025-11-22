@@ -3,4 +3,24 @@
   flex-direction: column;
   min-height: 100vh;
 }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f5f6fa;
+  color: #2d2d2d;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+}
+
+p, li {
+  font-weight: 400;
+}
 

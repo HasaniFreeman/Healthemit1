@@ -4,11 +4,13 @@ import * as chai from 'chai';
 const expect = chai.expect;
 import { db } from '../db/db.mjs';
 import app from '../server.mjs';
+import { clearCache } from '../cache/cache.mjs';
 
 describe('GET api/countries/names', () => {
   let mockCollection;
   
   beforeEach(() => {
+    clearCache();
     mockCollection = {
       distinct: sinon.stub()
     };
@@ -32,12 +34,16 @@ describe('GET api/countries/names', () => {
     const res = await request(app).get('/api/countries/names');
 
     expect(res.status).to.equal(200);
-    expect(res.body).to.be.an('array');
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('success', true);
+    expect(res.body).to.have.property('data').that.is.an('array');
+    const countries = res.body.data;
     // Ensure blacklist removed:
-    expect(res.body).to.not.include('World');
-    expect(res.body).to.not.include('North America');
+    expect(countries).to.not.include('World');
+    expect(countries).to.not.include('North America');
+
     // Ensure others present:
-    expect(res.body).to.have.length(3);
+    expect(countries).to.have.length(3);
   });
   it('returns 500 on DB error', async () => {
     mockCollection.distinct.rejects(new Error('DB down'));
@@ -54,6 +60,7 @@ describe('GET api/countries/:country/:year ', () => {
   let findStub;
 
   beforeEach(() => {
+    clearCache();
     findStub = sinon.stub(db, 'findByCountryYear');
   });
   
@@ -68,7 +75,8 @@ describe('GET api/countries/:country/:year ', () => {
       year: 2000,
       co2: 1.047,
       lifeExpectancy: 55.3,
-      population: 50000
+      population: 50000,
+      healthExpend: 8.5 
     });
 
     const res = await request(app).get('/api/countries/Afghanistan/2000');
@@ -79,7 +87,8 @@ describe('GET api/countries/:country/:year ', () => {
       year: 2000,
       co2: 1.047,
       lifeExpectancy: 55.3,
-      population: 50000
+      population: 50000,
+      healthExpend: 8.5 
     });
   });
 
@@ -105,6 +114,7 @@ describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
   let collectionStub;
 
   beforeEach(() => {
+    clearCache();
     // Stub the DB instance & methods used by the router
     collectionStub = sinon.stub(db, 'collection');
   });
@@ -201,6 +211,7 @@ describe('GET api/countries/years', () => {
   let collectionStub;
 
   beforeEach(() => {
+    clearCache();
     collectionStub = sinon.stub(db, 'collection');
   });
 

@@ -18,16 +18,6 @@
   overflow: hidden;
 }
 
-.hero-section::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-  animation: pulse 15s ease-in-out infinite;
-}
 
 @keyframes pulse {
   0%, 100% { transform: scale(1); opacity: 0.5; }
@@ -203,7 +193,29 @@ section h3 {
   color: white;
   transform: translateX(4px);
 }
+/* Small floating box on the left */
+.year-selector-sidebar {
+  position: fixed;
+  top: 1rem;                 
+  left: 1rem;
+  width: min(10vw, 10rem);   
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+}
 
+.year-selector-sidebar p,
+.year-selector-sidebar label {
+  white-space: normal;       
+  word-break: keep-all;
+}
+.year-selector-sidebar select {
+  width: 100%;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.9rem;
+}
 /* Stats Section */
 .stats-section {
   background: white;
@@ -261,78 +273,7 @@ section h3 {
   position: relative;
 }
 
-/* Interactive World Map Section */
-.map-section {
-  background: white;
-  padding: 4rem 2rem;
-}
 
-.map-description {
-  text-align: center;
-  font-size: 1.125rem;
-  color: #666;
-  margin-bottom: 2rem;
-  font-weight: 500;
-}
-
-.map-container {
-  max-width: 1400px;
-  margin: 0 auto 2rem;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  border: 3px solid #667eea;
-}
-
-/* Leaflet popup styling */
-.map-popup {
-  min-width: 250px;
-}
-
-.map-popup h3 {
-  color: #667eea;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid #f0f0f0;
-}
-
-.popup-stats {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.popup-stats p {
-  color: #555;
-  font-size: 1rem;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.popup-stats strong {
-  color: #1a1a1a;
-  font-weight: 700;
-  display: inline-block;
-  min-width: 130px;
-}
-
-.map-legend {
-  text-align: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 1.5rem;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 16px;
-  border: 2px solid #dee2e6;
-}
-
-.map-legend p {
-  color: #555;
-  font-size: 1rem;
-  margin: 0.5rem 0;
-  font-weight: 500;
-}
 
 /* Data Explorer Section */
 .data-section {

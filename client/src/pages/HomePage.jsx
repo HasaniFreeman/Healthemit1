@@ -1,15 +1,16 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import './HomePage.css';
 import HeroSection from '../components/HeroSection';
 import IntroSection from '../components/IntroSection';
 import DataAttributionSection from '../components/DataAttributionSection';
 import GlobalStatsSection from '../components/GlobalStatsSection';
-import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
-import Comparison from './Comparison';
+import Comparison from '../components/Comparison';
+import YearSelector from '../components/YearSelector';
 
+const WorldMap = lazy(() => import('../components/WorldMapSection'));
 /**
  * HomePage Component
  * 
@@ -37,13 +38,50 @@ import Comparison from './Comparison';
  */
 function HomePage() {
   // Shared state year, countries and sortConfig
+  const [validYears, setValidYears] = useState([]);
+  const [countryNames, setCountryNames] = useState([]); 
   const [year, setYear] = useState(2022);
+
   const [countries, setCountries] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
   // UI state
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/countries/names').
+      then(res => {
+        if(!res.ok){
+          throw new Error(`Error: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+      }).
+      then(result => {
+        setCountryNames(result.data);
+      }).
+      catch(err => {
+        console.error('Failed to fetch countries:', err);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/countries/years').
+      then(res => {
+        if(!res.ok){ 
+          throw new Error(`Error: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+      }).
+      then(result => {
+        setValidYears(result.data);
+      }).
+      catch(err => {
+        console.error('Failed to fetch years:', err);
+      });
+  }, []);
+
+
 
   /**
    * Fetch countries data based on current year and sort configuration
@@ -127,12 +165,14 @@ function HomePage() {
         </div>
       }
 
-      {!loading && !error && 
-        <GlobalStatsSection year={year} />
-      }
+      <YearSelector   
+        validYears={validYears}
+        selectedYear={year}
+        onYearChange={handleYearChange}
+      />
 
       {!loading && !error && 
-        <WorldMapSection year={year} countries={countries} />
+        <GlobalStatsSection year={year} />
       }
 
       {!loading && !error && 
@@ -145,9 +185,15 @@ function HomePage() {
         />
       }
 
-      <ComparisonChart />
+      {!loading && !error && 
+        <Suspense fallback={<div className="error-container">Loading map…</div>}>
+          <WorldMap year={year} countries={countries} />
+        </Suspense>
+      }
 
-      <Comparison />
+      <ComparisonChart countryNames={countryNames} validYears={validYears} />
+
+      <Comparison countryNames={countryNames} validYears={validYears}/>
 
       <Footer />
     </div>
