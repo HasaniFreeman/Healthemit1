@@ -1,0 +1,55 @@
+/* Section Info Box - Descriptive text above sections */
+.section-info-box {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  padding: 1.25rem 2rem;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(102, 126, 234, 0.15) 100%);
+  border-radius: 16px;
+  border: 2px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
+}
+
+.section-info-text {
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4c1d95;
+  font-weight: 500;
+  margin: 0;
+}
+
+.section-info-text .emoji {
+  font-size: 1.2em;
+  margin: 0 0.25rem;
+}
+
+/* Chart Container - Centers the chart */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .section-info-box {
+    padding: 1rem 1.5rem;
+    margin: 0 auto 1.5rem;
+  }
+  
+  .section-info-text {
+    font-size: 0.95rem;
+  }
+  
+  .chart-container {
+    padding: 0 1rem;
+    overflow-x: auto;
+  }
+  
+  .chart-container > div {
+    min-width: 900px;
+  }
+}
+

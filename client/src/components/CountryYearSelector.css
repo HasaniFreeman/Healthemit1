@@ -13,26 +13,11 @@
   transition: all 0.3s ease;
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  .country-year-selector {
-    background: #1f1f1f;
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.08);
-    color: #f2f2f2;
-  }
-}
-
 .country-year-selector label {
   font-weight: 600;
   margin-right: 0.5rem;
   color: #333;
   font-size: 0.9rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  .country-year-selector label {
-    color: #ddd;
-  }
 }
 
 .country-year-selector select {
@@ -55,21 +40,10 @@
   background-color: #fefefe;
 }
 
-
-/* For dark mode */
-@media (prefers-color-scheme: dark) {
-  .country-year-selector select {
-    background-color: #2b2b2b;
-    border: 1px solid #555;
-    color: #f2f2f2;
-  }
-
-
-  .country-year-selector select:hover {
-    border-color: #4da3ff;
-    background-color: #333;
-  }
-
+.country-year-selector select:focus {
+  outline: none;
+  border-color: #007bff;
+  background-color: #fefefe;
 }
 
 .country-year-selector span {
