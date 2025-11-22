@@ -171,7 +171,7 @@ Our client side build also went from **built in 18.53s** in localhost to:
 **1.91s**
 
 **Lead:** Byron  
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/src/components/ShareBarChart.jsx?ref_type=heads 
 
 ---
 
@@ -209,7 +209,7 @@ The reason that might be the case is because: **The batching reduced the amount 
 - **After:** React only rendered 20 markers initially, making Leaflet (I'm guessing) render fewer DOM nodes
 
 **Lead:** Byron  
-**Link:** <!-- gitlab url to specific lines of code -->
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/src/components/WorldMapSection.jsx?ref_type=heads 
 
 ---
 
