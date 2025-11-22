@@ -1,23 +1,27 @@
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import './HomePage.css';
-import { useState, useEffect } from 'react';
-import { useCountriesData } from '../hooks/useCountriesData';
 import HeroSection from '../components/HeroSection';
 import IntroSection from '../components/IntroSection';
 import DataAttributionSection from '../components/DataAttributionSection';
 import GlobalStatsSection from '../components/GlobalStatsSection';
-import WorldMapSection from '../components/WorldMapSection';
 import DataExplorerSection from '../components/DataExplorerSection';
-import CountryProfile from './CountryProfile.jsx';
-import CountryYearSelector from '../components/CountryYearSelector';
 import ComparisonChart from '../components/ComparisonChart';
 import Footer from '../components/Footer';
+import Comparison from '../components/Comparison';
+import YearSelector from '../components/YearSelector';
 
+const WorldMap = lazy(() => import('../components/WorldMapSection'));
 /**
  * HomePage Component
  * 
  * Main landing page for the HealthEmit application. Displays CO2 emissions
  * and global health data visualization with interactive filtering, sorting,
  * and searching capabilities.
+ * 
+ * Manages shared state across multiple child components:
+ * - Year selection (affects GlobalStats, WorldMap, DataExplorer)
+ * - Countries data (affects WorldMap, DataExplorer)
+ * - Sort configuration (affects DataExplorer table)
  * 
  * Features:
  * - Hero banner with app title
@@ -27,71 +31,117 @@ import Footer from '../components/Footer';
  * - Interactive world map with country markers
  * - Searchable and sortable country data table
  * - Year selection (2000-2022)
- * - Country profile view
- * - Country comparison chart
+ * - Country comparison interface
  * 
  * @component
  * @returns {JSX.Element} Complete home page with all sections
  */
 function HomePage() {
-  const data = useCountriesData();
-  const [selection, setSelection] = useState({
-    selectedCountry: '',
-    startYear: '',
-    endYear: ''
-  });
-  const [chartData, setChartData] = useState([]);
+  // Shared state year, countries and sortConfig
+  const [validYears, setValidYears] = useState([]);
+  const [countryNames, setCountryNames] = useState([]); 
+  const [year, setYear] = useState(2022);
 
-  // Fetch data when selection changes
+  const [countries, setCountries] = useState([]);
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+
+  // UI state
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
-    const { selectedCountry, startYear, endYear } = selection;
-
-    if (!selectedCountry || !startYear) return;
-
-    const fetchData = async () => {
-      try {
-        let response;
-        if (!endYear) {
-          // Single year → fetch one document
-          response = await fetch(`/api/countries/${selectedCountry}/${startYear}`);
-          const json = await response.json();
-          if (json.success) {
-            setChartData([json.data]);
-          }
-        } else {
-          // Year range → fetch multiple
-          // eslint-disable-next-line max-len
-          response = await fetch(`/api/countries/${selectedCountry}?startYear=${startYear}&endYear=${endYear}`);
-          const json = await response.json();
-          if (json.success){
-            setChartData(json.data);
-          }
+    fetch('/api/countries/names').
+      then(res => {
+        if(!res.ok){
+          throw new Error(`Error: ${res.status} ${res.statusText}`);
         }
-      } catch (error) {
-        console.error('Error fetching data:', error);
+        return res.json();
+      }).
+      then(result => {
+        setCountryNames(result.data);
+      }).
+      catch(err => {
+        console.error('Failed to fetch countries:', err);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/countries/years').
+      then(res => {
+        if(!res.ok){ 
+          throw new Error(`Error: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+      }).
+      then(result => {
+        setValidYears(result.data);
+      }).
+      catch(err => {
+        console.error('Failed to fetch years:', err);
+      });
+  }, []);
+
+
+
+  /**
+   * Fetch countries data based on current year and sort configuration
+   */
+  const fetchCountries = useCallback(async () => {
+    try {
+      setLoading(true);
+      const params = new URLSearchParams({
+        year: year.toString()
+      });
+
+      if (sortConfig.key) {
+        params.append('sortBy', sortConfig.key);
+        params.append('sortOrder', sortConfig.direction);
       }
-    };
 
-    fetchData();
-  }, [selection]);
-  if (data.loading) {
-    return (
-      <div className="home-page">
-        <div className="loading">Loading countries data...</div>
-      </div>
-    );
-  }
+      const response = await fetch(`/api/countries/?${params.toString()}`);
+      const result = await response.json();
 
-  if (data.error) {
-    return (
-      <div className="home-page">
-        <div className="error">
-          <h2>Error</h2>
-          <p>{data.error}</p>
-        </div>
-      </div>
-    );
-  }
+      if (result.success) {
+        setCountries(result.data);
+        setError(null);
+      } else {
+        setError('Failed to load countries data');
+      }
+    } catch (error) {
+      setError('Error connecting to server');
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }, [year, sortConfig]);
+
+  // Fetch countries when year or sort changes
+  useEffect(() => {
+    fetchCountries();
+  }, [fetchCountries]);
+
+  /**
+   * Handle column sort in table
+   * @param {string} key - Column key to sort by
+   */
+  const handleSort = (key) => {
+    setSortConfig(prevConfig => {
+      let direction = 'asc';
+      if (prevConfig.key === key && prevConfig.direction === 'asc') {
+        direction = 'desc';
+      }
+      return { key, direction };
+    });
+  };
+
+  /**
+   * Handle year selection change
+   * @param {number|string} newYear - Selected year
+   */
+  const handleYearChange = newYear => {
+    setYear(parseInt(newYear));
+  };
+
 
   return (
     <div className="home-page">
@@ -101,31 +151,49 @@ function HomePage() {
 
       <DataAttributionSection />
 
-      <GlobalStatsSection
-        year={data.year}
-        globalStats={data.globalStats}
+      {/* Made the loading indicator inline when fetching data */}
+      {loading && 
+        <div className="inline-loading">
+          Updating data...
+        </div>
+      }
+
+      {/* Made the error inline when there's an error */}
+      {error && 
+        <div className="inline-error">
+          Error: {error} 
+        </div>
+      }
+
+      <YearSelector   
+        validYears={validYears}
+        selectedYear={year}
+        onYearChange={handleYearChange}
       />
 
-      <WorldMapSection
-        year={data.year}
-        countries={data.countries}
-      />
+      {!loading && !error && 
+        <GlobalStatsSection year={year} />
+      }
 
-      <DataExplorerSection
-        year={data.year}
-        countries={data.countries}
-        totalCount={data.totalCount}
-        searchTerm={data.searchTerm}
-        sortConfig={data.sortConfig}
-        onYearChange={data.handleYearChange}
-        onSearchChange={data.handleSearchChange}
-        onSort={data.handleSort}
-      />
+      {!loading && !error && 
+        <DataExplorerSection
+          year={year}
+          countries={countries}
+          sortConfig={sortConfig}
+          onYearChange={handleYearChange}
+          onSort={handleSort}
+        />
+      }
 
-      <CountryProfile />
+      {!loading && !error && 
+        <Suspense fallback={<div className="error-container">Loading map…</div>}>
+          <WorldMap year={year} countries={countries} />
+        </Suspense>
+      }
 
-      <CountryYearSelector onSelectionChange={setSelection} />
-      <ComparisonChart data={chartData}/>
+      <ComparisonChart countryNames={countryNames} validYears={validYears} />
+
+      <Comparison countryNames={countryNames} validYears={validYears}/>
 
       <Footer />
     </div>

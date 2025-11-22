@@ -1,8 +1,106 @@
 import express from 'express';
 import { db } from '../db/db.mjs';
+import { getCache, setCache } from '../cache/cache.mjs';
 
 const router = express.Router();
-const EXCLUDED_REGIONS = ['World', 'North America'];
+const EXCLUDED_REGIONS = ['World', 'North America']; 
+
+
+
+// Validation constants 
+const VALIDATION = {
+  YEAR_MIN: 2000,
+  YEAR_MAX: 2022,
+  SEARCH_MAX_LENGTH: 30,
+  SORT_FIELDS: ['country', 'population', 'co2', 'co2PerCapita', 'lifeExpectancy'],
+  SORT_ORDERS: ['asc', 'desc']
+};
+
+
+
+// Vallidation of middleware functions BELOW: 
+
+// YEAR MUST BE BETWEEN 2000 and 2022
+const validateYear = (year, fieldName = 'year') => {
+  const parsed = parseInt(year, 10);
+  if (isNaN(parsed)) {
+    return { valid: false, error: `{fieldName} must be a valid integer`}; 
+  }
+  if (parsed < VALIDATION.YEAR_MIN || parsed > VALIDATION.YEAR_MAX) {
+    return {
+      valid: false,
+      error: `${fieldName} must be between ${VALIDATION.YEAR_MIN} and ${VALIDATION.YEAR_MAX}`
+    };
+  }
+  return { valid: true, value: parsed };
+};
+
+// SEARCH VALUE MUST BE BELOW MAX LENGTH 
+const validateSearch = (search) => {
+  if (!search) return { valid: true, value: '' };
+  
+  if (typeof search !== 'string') {
+    return { valid: false, error: 'Search value must be a string' };
+  }
+  
+  if (search.length > VALIDATION.SEARCH_MAX_LENGTH) {
+    return { 
+      valid: false, 
+      error: `Search term cannot exceed ${VALIDATION.SEARCH_MAX_LENGTH} characters` 
+    };
+  }
+  
+  return { valid: true, value: search.trim() };
+};
+
+// VALIDATES SORT BY MUST BE ONE OF THE SORT FIELDS IN VALIDATION 
+const validateSortBy = (sortBy) => {
+  if (!sortBy) return { valid: true, value: null };
+  
+  if (!VALIDATION.SORT_FIELDS.includes(sortBy)) {
+    return { 
+      valid: false, 
+      error: `sortBy must be one of: ${VALIDATION.SORT_FIELDS.join(', ')}` 
+    };
+  }
+  
+  return { valid: true, value: sortBy };
+};
+
+// VALIDATES THE SORT ORDER MUST BE ASC OR DESC
+const validateSortOrder = (sortOrder) => {
+  if (!sortOrder) return { valid: true, value: 'asc' };
+  
+  const normalized = sortOrder.toLowerCase();
+
+
+  if (!VALIDATION.SORT_ORDERS.includes(normalized)) {
+    return { 
+      valid: false, 
+      error: `sortOrder must be one of: ${VALIDATION.SORT_ORDERS.join(', ')}` 
+    };
+  }
+  
+  return { valid: true, value: normalized };
+};
+
+// VALIDATES THE COUNTRY NAME AS WEEK AS ITS LENGTH, CANNOT BE EMPTY OR TOO LONG 
+const validateCountryName = (country) => {
+  if (!country || typeof country !== 'string') {
+    return { valid: false, error: 'Country name is required and must be a string' };
+  }
+  
+  if (country.trim().length === 0) {
+    return { valid: false, error: 'Country name cannot be empty' };
+  }
+  
+  if (country.length > 30) {
+    return { valid: false, error: 'Country name is too long' };
+  }
+  
+  return { valid: true, value: country };
+};
+
 
 /**
  * @swagger
@@ -20,6 +118,8 @@ const EXCLUDED_REGIONS = ['World', 'North America'];
  *         schema:
  *           type: integer
  *           default: 2022
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Year to fetch statistics for (defaults to 2022)
  *     responses:
  *       200:
@@ -54,6 +154,21 @@ const EXCLUDED_REGIONS = ['World', 'North America'];
  *                       type: string
  *                       description: Total CO2 emissions in megatons (2 decimals)
  *                       example: "35000.50"
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       500:
  *         description: Server error
  *         content:
@@ -73,8 +188,32 @@ const EXCLUDED_REGIONS = ['World', 'North America'];
  */
 router.get('/stats', async (req, res) => {
   try {
-    const year = parseInt(req.query.year, 10) || 2022;
 
+    // Validate the year parameter
+    const yearValidation = validateYear(req.query.year || 2022);
+
+    if (!yearValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { year: yearValidation.error}
+      });
+    }
+
+    const year = yearValidation.value;
+
+   
+    const cacheKey = `stats-${year}`;
+    const cachedResult = getCache(cacheKey);
+    
+  
+    if (cachedResult) {
+      
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+
+   
     const countries = await db.collection.find(
       {
         year,
@@ -109,7 +248,8 @@ router.get('/stats', async (req, res) => {
     const totalPopulation = countries.reduce((sum, c) => sum + (c.population || 0), 0);
     const totalCo2 = countries.reduce((sum, c) => sum + (c.co2 || 0), 0).toFixed(2);
 
-    res.json({
+   
+    const result = {
       success: true,
       year,
       data: {
@@ -118,7 +258,14 @@ router.get('/stats', async (req, res) => {
         totalPopulation,
         totalCo2
       }
-    });
+    };
+    
+  
+    setCache(cacheKey, result);
+    
+    
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     console.error('Error in GET /api/countries/stats', error);
     res.status(500).json({
@@ -144,11 +291,14 @@ router.get('/stats', async (req, res) => {
  *         schema:
  *           type: integer
  *           default: 2022
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Year to fetch data for (defaults to 2022)
  *       - in: query
  *         name: search
  *         schema:
  *           type: string
+ *           maxLength: 30
  *         description: Country name filter (case-insensitive partial match)
  *       - in: query
  *         name: sortBy
@@ -222,7 +372,22 @@ router.get('/stats', async (req, res) => {
  *                       healthExpend:
  *                         type: number
  *                         description: Health expenditure
- *                         example: 8000
+ *                         example: 10
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       500:
  *         description: Server error
  *         content:
@@ -241,10 +406,53 @@ router.get('/stats', async (req, res) => {
  */
 router.get('/', async (req, res) => {
   try {
-    const year = parseInt(req.query.year, 10) || 2022;
-    const search = req.query.search || '';
-    const sortBy = req.query.sortBy || null;
-    const sortOrder = req.query.sortOrder === 'desc' ? -1 : 1;
+
+    // Validate query parameters
+    const validationErrors = {};
+    
+    const yearValidation = validateYear(req.query.year || 2022);
+    if (!yearValidation.valid) {
+      validationErrors.year = yearValidation.error;
+    }
+    
+    const searchValidation = validateSearch(req.query.search);
+    if (!searchValidation.valid) {
+      validationErrors.search = searchValidation.error;
+    }
+    
+    const sortByValidation = validateSortBy(req.query.sortBy);
+    if (!sortByValidation.valid) {
+      validationErrors.sortBy = sortByValidation.error;
+    }
+    
+    const sortOrderValidation = validateSortOrder(req.query.sortOrder);
+    if (!sortOrderValidation.valid) {
+      validationErrors.sortOrder = sortOrderValidation.error;
+    }
+
+    // If the validation fails, return the error 
+    if (Object.keys(validationErrors).length > 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: validationErrors 
+      });
+    }
+
+    // Extracted the values once validated
+    const year = yearValidation.value;
+    const search = searchValidation.value;
+    const sortBy = sortByValidation.value;
+    const sortOrder = sortOrderValidation.value === 'desc' ? -1 : 1;
+
+   
+    const cacheKey = `countries-list-${year}-${search || 'none'}-${sortBy || 'none'}-${sortOrder}`;
+    const cachedResult = getCache(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
 
     const filter = {
       year,
@@ -296,7 +504,7 @@ router.get('/', async (req, res) => {
       });
     }
 
-    res.json({
+    const result = {
       success: true,
       count: countries.length,
       filters: {
@@ -306,7 +514,11 @@ router.get('/', async (req, res) => {
         sortOrder: sortOrder === 1 ? 'asc' : 'desc'
       },
       data: countries
-    });
+    };
+    
+    setCache(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     console.error('Error in GET /api/countries', error);
     res.status(500).json({
@@ -321,7 +533,7 @@ router.get('/', async (req, res) => {
  * @swagger
  * /api/countries/years:
  *   get:
- *     summary: Get all available years in the dataset
+ *     summary: Get all years between 2000-2022 in the dataset
  *     description: Returns a sorted list of all distinct years available in the database
  *     tags:
  *       - Metadata
@@ -352,19 +564,34 @@ router.get('/', async (req, res) => {
  */
 router.get('/years', async (req, res, next) => {
   try {
+    
+    const cacheKey = 'years-list';
+    const cachedResult = getCache(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const years = await db.collection.distinct('year');
 
-    const numericYears = years
-      .map((year) => Number(year))
-      .filter((year) => Number.isFinite(year));
+    const numericYears = years.
+      map((year) => Number(year)).
+      filter((year) => Number.isFinite(year));
 
-    const sortedYears = numericYears.sort((a, b) => a - b);
+    const filteredYears = numericYears.filter((year) => year >= 2000 && year <= 2022);
 
-    res.json({
+    const sortedYears = filteredYears.sort((a, b) => a - b);
+
+    const result = {
       success: true,
       count: sortedYears.length,
       data: sortedYears
-    });
+    };
+    
+    setCache(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     next(error);
   }
@@ -394,13 +621,26 @@ router.get('/years', async (req, res, next) => {
  */
 router.get('/names', async (req, res, next) => {
   try {
-    const countries = await db.collection.distinct('country');
-
-    const filteredCountries = countries.filter((country) =>
-      !EXCLUDED_REGIONS.includes(country)
-    );
-
-    res.json(filteredCountries);
+    const cacheKey = 'countries-names';
+    
+    
+    let filteredCountries = getCache(cacheKey);
+    
+    
+    if (!filteredCountries) {
+      const countries = await db.collection.distinct('country');
+      
+      filteredCountries = countries.filter((country) =>
+        !EXCLUDED_REGIONS.includes(country)
+      );
+      
+      setCache(cacheKey, filteredCountries);  
+    }
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json({
+      success: true,
+      data: filteredCountries
+    });
   } catch (error) {
     next(error);
   }
@@ -428,6 +668,8 @@ router.get('/names', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Start year of the range
  *         example: 2000
  *       - in: query
@@ -435,6 +677,8 @@ router.get('/names', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: End year of the range
  *         example: 2022
  *     responses:
@@ -487,7 +731,22 @@ router.get('/names', async (req, res, next) => {
  *                       healthExpend:
  *                         type: number
  *                         description: Health expenditure
- *                         example: 3000
+ *                         example: 10
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Validation failed"
+ *                 details:
+ *                   type: object
  *       404:
  *         description: No data found for specified country and year range
  *         content:
@@ -506,14 +765,66 @@ router.get('/names', async (req, res, next) => {
  */
 router.get('/:country', async (req, res, next) => {
   try {
-    const country = req.params.country;
-    const startYear = parseInt(req.query.startYear, 10);
-    const endYear = parseInt(req.query.endYear, 10);
 
-    if (!startYear || !endYear) {
+    // Validation country name
+    const countryValidation = validateCountryName(req.params.country);
+
+
+    if (!countryValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { country: countryValidation.error }
+      });
+    }
+
+    const country = countryValidation.value;
+
+    // Check if query parameters exist
+    if (!req.query.startYear || !req.query.endYear) {
       return next();
     }
 
+    // Validate the years 
+    const validationErrors = {};
+    
+    const startYearValidation = validateYear(req.query.startYear, 'startYear');
+    if (!startYearValidation.valid) {
+      validationErrors.startYear = startYearValidation.error;
+    }
+    
+    const endYearValidation = validateYear(req.query.endYear, 'endYear');
+    if (!endYearValidation.valid) {
+      validationErrors.endYear = endYearValidation.error;
+    }
+    
+    // Check if startYear <= endYear
+    if (startYearValidation.valid && endYearValidation.valid) {
+      if (startYearValidation.value > endYearValidation.value) {
+        validationErrors.yearRange = 'startYear must be less than or equal to endYear';
+      }
+    }
+    
+    if (Object.keys(validationErrors).length > 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: validationErrors
+      });
+    }
+
+    const startYear = startYearValidation.value;
+    const endYear = endYearValidation.value;
+
+    
+    const cacheKey = `country-trends-${country}-${startYear}-${endYear}`;
+    const cachedResult = getCache(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const query = {
       country,
       year: { $gte: startYear, $lte: endYear }
@@ -538,18 +849,167 @@ router.get('/:country', async (req, res, next) => {
         error: 'No data found for the specified country and year range'
       });
     }
-
-    res.json({
+    
+    const result = {
       success: true,
       country,
       period: `${startYear}-${endYear}`,
       count: trends.length,
       data: trends
-    });
+    };
+    
+    setCache(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
   } catch (error) {
     next(error);
   }
 });
+
+/**
+ * @swagger
+ * /api/countries/{country}/{year}/totals:
+ *   get:
+ *     summary: Get CO2 and population totals for a specific country and year
+ *     description: Returns only CO2 emissions and population data for a single
+ *       country in a specific year
+ *     tags:
+ *       - Country Details
+ *     parameters:
+ *       - in: path
+ *         name: country
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Country name (case-sensitive)
+ *         example: "Canada"
+ *       - in: path
+ *         name: year
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 2000
+ *           maximum: 2022
+ *         description: Year to fetch data for
+ *         example: 2022
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved country totals
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     co2:
+ *                       type: number
+ *                       description: Total CO2 emissions in megatons
+ *                       example: 550.3
+ *                     population:
+ *                       type: number
+ *                       description: Total population
+ *                       example: 38000000
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "Invalid year"
+ *       404:
+ *         description: No data found for specified country and year
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: "No data found for the specified country and year"
+ *       500:
+ *         description: Server error
+ */
+router.get('/:country/:year/totals', async (req, res, next) => {
+  try {
+    const countryValidation = validateCountryName(req.params.country);
+    
+    if (!countryValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { country: countryValidation.error }
+      });
+    }
+    
+    const country = countryValidation.value;
+    
+    const yearValidation = validateYear(req.params.year);
+    
+    if (!yearValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { year: yearValidation.error }
+      });
+    }
+    
+    const year = yearValidation.value;
+    
+    const cacheKey = `totals-${country}-${year}`;
+    const cachedResult = getCache(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
+    const countryData = await db.collection.find(
+      {
+        country: country,
+        year: year,
+      },
+      {
+        projection: {
+          co2: 1,
+          population: 1,
+        }
+      }
+    ).toArray();
+    if (countryData.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'No data found for the specified country and year'
+      });
+    }
+    
+    const result = {
+      success: true,
+      data: countryData[0]
+    };
+    
+    setCache(cacheKey, result);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+
 
 /**
  * @swagger
@@ -572,6 +1032,8 @@ router.get('/:country', async (req, res, next) => {
  *         required: true
  *         schema:
  *           type: integer
+ *           minimum: 2000
+ *           maximum: 2022
  *         description: Year to fetch data for
  *         example: 2022
  *     responses:
@@ -602,10 +1064,14 @@ router.get('/:country', async (req, res, next) => {
  *                       type: number
  *                       description: Average life expectancy in years
  *                       example: 82.9
+ *                     population:
+ *                       type: number
+ *                       description: population
+ *                       example: 500000
  *                     healthExpend:
  *                       type: number
- *                       description: Health expenditure
- *                       example: 5000
+ *                       description: Health expenditure as percentage of GDP
+ *                       example: 10.5
  *       404:
  *         description: Data not found for specified country and year
  *         content:
@@ -622,16 +1088,53 @@ router.get('/:country', async (req, res, next) => {
  *       500:
  *         description: Server error
  */
+
 router.get('/:country/:year', async (req, res, next) => {
   try {
-    const country = req.params.country;
-    const year = Number(req.params.year);
+
+    // Validate the country name
+    const countryValidation = validateCountryName(req.params.country);
+    
+    if (!countryValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { country: countryValidation.error }
+      });
+    }
+
+
+    const country = countryValidation.value;
+
+    // Year validation
+    const yearValidation = validateYear(req.params.year);
+    
+    if (!yearValidation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation failed',
+        details: { year: yearValidation.error }
+      });
+    }
+    
+    const year = yearValidation.value;
+
+    
+    const cacheKey = `country-year-${country}-${year}`;
+    const cachedResult = getCache(cacheKey);
+    
+    if (cachedResult) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      return res.json(cachedResult);
+    }
+    
     const projection = {
       _id: 0,
       country: 1,
       year: 1,
       co2: 1,
       lifeExpectancy: 1,
+      population: 1,
       healthExpend: 1
     };
     const result = await db.findByCountryYear(country, year, projection);
@@ -642,10 +1145,15 @@ router.get('/:country/:year', async (req, res, next) => {
         error: 'Data not found for specified country and year'
       });
     }
-    res.json({
+    
+    const response = {
       success: true,
       data: result
-    });
+    };
+    
+    setCache(cacheKey, response);
+    res.set('Cache-Control', 'public, max-age=31536000');
+    res.json(response);
   } catch (error) {
     next(error);
   }

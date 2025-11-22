@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 /**
  * SearchBar Component
  * 
@@ -6,30 +8,43 @@
  * 
  * @component
  * @param {Object} props - Component props
- * @param {string} props.searchTerm - Current search term value
- * @param {Function} props.onSearchChange - Callback function called 
- * with new search term on input change
+ * @param {Function} props.onSearch - Value of search when button is clicked
  * @returns {JSX.Element} Search input field with label
  * 
  * @example
  * return (
  *   <SearchBar 
- *     searchTerm="canada" 
- *     onSearchChange={(term) => setSearch(term)} 
+ *      onSearch={onSearch}
  *   />
  * )
  */
-function SearchBar({ searchTerm, onSearchChange }) {
+function SearchBar({ onSearch }) {
+  const [searchValue, setSearchValue] = useState('');
+
+  const handleSearchClick = () => {
+    onSearch(searchValue);
+  };
+
   return (
-    <div className="filter-group">
+    <div className="filter-group search-group">
       <label htmlFor="search">Search Country:</label>
-      <input
-        id="search"
-        type="text"
-        placeholder="Type to search"
-        value={searchTerm}
-        onChange={(e) => onSearchChange(e.target.value)}
-      />
+      <div className="search-container">
+        <input
+          id="search"
+          type="text"
+          placeholder="Type to search"
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
+        />
+        
+        <button 
+          onClick={handleSearchClick}
+          className="search-button"
+          type="button"
+        >
+          Search
+        </button>
+      </div>
     </div>
   );
 }

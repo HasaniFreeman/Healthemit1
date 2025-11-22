@@ -14,6 +14,8 @@ stages:
   - lint
   - test
   - build
+  - bundlesize
+  - release
 
 default:
   cache:
@@ -64,7 +66,6 @@ build-client:
     - echo "Building client"
     - cd client 
     - npm run build
-    - npm run bundlesize
   artifacts:
     expire_in: 1 days
     when: on_success
@@ -76,3 +77,46 @@ build-client:
       - staging
       - tags
 
+bundlesize-client:
+  stage: bundlesize
+  needs: ["build-client"]
+  script:
+    - echo "Running bundlesize"
+    - cd client
+    - npm run bundlesize
+  only:
+    refs:
+      - main
+      - staging
+      - tags
+
+build-app-archive:
+  stage: release
+  variables:
+    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
+  dependencies:
+    - build-client
+  rules:
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - echo "Installing production dependencies"
+    - cd server && npm ci --omit=dev && cd ..
+  script:
+    - |
+      
+      tar -zcvf $RELEASE_FILE \
+        client/dist/ \
+        server/bin/ \
+        server/cache/ \
+        server/db/ \
+        server/routers/ \
+        server/server.mjs \
+        server/package.json \
+        server/package-lock.json \
+        server/node_modules/ \
+        package.json
+  artifacts:
+    expire_in: 30 days
+    when: on_success
+    paths:
+      - release-*.tar.gz

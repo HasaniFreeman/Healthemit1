@@ -4,11 +4,13 @@ import * as chai from 'chai';
 const expect = chai.expect;
 import { db } from '../db/db.mjs';
 import app from '../server.mjs';
+import { clearCache } from '../cache/cache.mjs';
 
 describe('GET api/countries/names', () => {
   let mockCollection;
   
   beforeEach(() => {
+    clearCache();
     mockCollection = {
       distinct: sinon.stub()
     };
@@ -32,12 +34,16 @@ describe('GET api/countries/names', () => {
     const res = await request(app).get('/api/countries/names');
 
     expect(res.status).to.equal(200);
-    expect(res.body).to.be.an('array');
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('success', true);
+    expect(res.body).to.have.property('data').that.is.an('array');
+    const countries = res.body.data;
     // Ensure blacklist removed:
-    expect(res.body).to.not.include('World');
-    expect(res.body).to.not.include('North America');
+    expect(countries).to.not.include('World');
+    expect(countries).to.not.include('North America');
+
     // Ensure others present:
-    expect(res.body).to.have.length(3);
+    expect(countries).to.have.length(3);
   });
   it('returns 500 on DB error', async () => {
     mockCollection.distinct.rejects(new Error('DB down'));
@@ -54,6 +60,7 @@ describe('GET api/countries/:country/:year ', () => {
   let findStub;
 
   beforeEach(() => {
+    clearCache();
     findStub = sinon.stub(db, 'findByCountryYear');
   });
   
@@ -67,8 +74,9 @@ describe('GET api/countries/:country/:year ', () => {
       country: 'Afghanistan',
       year: 2000,
       co2: 1.047,
-      co2PerCapita: 0.26,
       lifeExpectancy: 55.3,
+      population: 50000,
+      healthExpend: 8.5 
     });
 
     const res = await request(app).get('/api/countries/Afghanistan/2000');
@@ -79,6 +87,8 @@ describe('GET api/countries/:country/:year ', () => {
       year: 2000,
       co2: 1.047,
       lifeExpectancy: 55.3,
+      population: 50000,
+      healthExpend: 8.5 
     });
   });
 
@@ -86,8 +96,9 @@ describe('GET api/countries/:country/:year ', () => {
     findStub.resolves(null);
 
     const res = await request(app).get('/api/countries/Afghanistan/1999');
-    expect(res.status).to.equal(404);
+    expect(res.status).to.equal(400);
     expect(res.body.success).to.equal(false);
+    expect(res.body.error).to.equal('Validation failed');
   });
 
   it('returns 500 on DB error', async () => {
@@ -103,6 +114,7 @@ describe('GET api/countries/:country?startYear=X&endYear=Y', () => {
   let collectionStub;
 
   beforeEach(() => {
+    clearCache();
     // Stub the DB instance & methods used by the router
     collectionStub = sinon.stub(db, 'collection');
   });
@@ -199,6 +211,7 @@ describe('GET api/countries/years', () => {
   let collectionStub;
 
   beforeEach(() => {
+    clearCache();
     collectionStub = sinon.stub(db, 'collection');
   });
 
@@ -233,4 +246,57 @@ describe('GET api/countries/years', () => {
     expect(res.body.success).to.equal(false);
     expect(res.body.error).to.equal('Internal server error');
   });
+});
+
+describe('GET api/countries/:country/:year/totals', () => {
+  let collectionStub;
+
+  beforeEach(() => {
+    clearCache();
+    collectionStub = sinon.stub(db, 'collection');
+  });
+  
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('returns 200 and the expected JSON shape with co2 and population', async () => {
+    const mockFind = {
+      toArray: sinon.stub().resolves([
+        {
+          co2: 550.3,
+          population: 38929902
+        }
+      ])
+    };
+    
+    collectionStub.value({
+      find: sinon.stub().returns(mockFind)
+    });
+
+    const res = await request(app).get('/api/countries/Canada/2022/totals');
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.include({
+      co2: 550.3,
+      population: 38929902
+    });
+  });
+
+  it('returns 404 when no data found for country and year', async () => {
+    const mockFind = {
+      toArray: sinon.stub().resolves([])
+    };
+    
+    collectionStub.value({
+      find: sinon.stub().returns(mockFind)
+    });
+
+    const res = await request(app).get('/api/countries/NonExistentCountry/2022/totals');
+    expect(res.status).to.equal(404);
+    expect(res.body.success).to.equal(false);
+    expect(res.body.error).to.equal('No data found for the specified country and year');
+  });
+
+  
 });

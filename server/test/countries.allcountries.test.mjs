@@ -3,6 +3,7 @@ import request from 'supertest';
 import sinon from 'sinon';
 import app from '../server.mjs';
 import { db } from '../db/db.mjs';
+import { clearCache } from '../cache/cache.mjs';
 
 // Tried to cover multiple test cases for my 2 newly added routes, done with the help of AI
 // Stubbed the collection before each test, restored it afterEach function
@@ -10,6 +11,7 @@ describe('Countries API Tests', function() {
   let mockCollection;
   
   beforeEach(function() {
+    clearCache();
     // Mock collection stubs the methods
     mockCollection = {
       find: sinon.stub()
@@ -435,16 +437,14 @@ describe('Countries API Tests', function() {
       expect(queryFilter.year).to.equal(2020);
     });
 
-    it('should handle invalid sort order and default to ascending', async function() {
-      mockCollection.find.returns({
-        sort: sinon.stub().returnsThis(),
-        toArray: sinon.stub().resolves([])
-      });
+    it('should reject invalid sort order with 400 error', async function() {
+      const res = await request(app).
+        get('/api/countries?sortBy=population&sortOrder=invalid').
+        expect(400);
       
-      const res = await request(app).get('/api/countries?sortBy=population&sortOrder=invalid').
-        expect(200);
-      
-      expect(res.body.filters.sortOrder).to.equal('asc');
+      expect(res.body.success).to.equal(false);
+      expect(res.body.error).to.equal('Validation failed');
+      expect(res.body.details.sortOrder).to.equal('sortOrder must be one of: asc, desc');
     });
 
     it('should handle empty search string', async function() {

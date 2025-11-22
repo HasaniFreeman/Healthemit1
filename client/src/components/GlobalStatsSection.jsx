@@ -1,3 +1,4 @@
+import {useState, useEffect} from 'react';
 /**
  * GlobalStatsSection Component
  * 
@@ -27,11 +28,40 @@
  *   <GlobalStatsSection year={2022} globalStats={stats} />
  * )
  */
+function GlobalStatsSection({ year }) {
+  const [globalStats, setGlobalStats] = useState({
+    avgLifeExpectancy: '0',
+    avgCo2PerCapita: '0',
+    totalPopulation: 0,
+    totalCo2: '0'
+  });
+  const [error, setError] = useState(null);
 
-function GlobalStatsSection({ year, globalStats }) {
+  useEffect(() => {
+    const fetchGlobalStats = async () => {
+      try {
+        const response = await fetch(`/api/countries/stats?year=${year}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch global stats');
+        }
+        const result = await response.json();
+        if (result.success) {
+          setGlobalStats(result.data);
+        } else {
+          throw new Error(`${result.error}. ${result.details}`);
+        }
+      } catch (error) {
+        console.error('Error fetching statistics', error);
+        setError(error.message);
+      }
+    };
+    fetchGlobalStats();
+  }, [year]);
+
   return (
     <section className="stats-section">
       <h2>Global Overview ({year})</h2>
+      {error && <p style={{ color: 'red' }}>Error: {error}</p>}
       <div className="stats-grid">
         <div className="stat-card"> 
           <div className="stat-label">Global Average Life Expectancy</div>

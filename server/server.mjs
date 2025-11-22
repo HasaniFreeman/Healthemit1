@@ -1,11 +1,14 @@
 import express from 'express';
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
+import compression from 'compression';
 
-// Routers
 import countriesRouter from './routers/countries.mjs';
 
-
+/**
+ * Swagger/OpenAPI specification definition
+ * @type {Object}
+ */
 const swaggerDefinition = {
   openapi: '3.0.0',
   info: {
@@ -14,35 +17,50 @@ const swaggerDefinition = {
   },
 };
 
+/**
+ * Swagger JSDoc options
+ * @type {Object}
+ */
 const options = {
   swaggerDefinition,
-  // Paths to files containing OpenAPI definitions
   apis: ['./server/routers/countries.mjs'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
 
-// Initializes the express app 
+/**
+ * Express application instance
+ * @type {express.Application}
+ */
 const app = express();
 
+// Compression middleware
+app.use(compression());
+
+// API documentation endpoint
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec)); 
 
+// Static files with cache control
+app.use(express.static('./client/dist', {
+  setHeaders: (res, path) => {
+    if (path.endsWith('.html')) {
+      res.set('Cache-Control', 'no-cache');
+    } else {
+      res.set('Cache-Control', 'public, max-age=31536000');
+    }
+  }
+}));
 
-// Static files to be served
-app.use(express.static('./client/dist'));
-
-// CORS middleware 
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
-  next();
-});
-
-// Mount router for API requests 
+// API routes
 app.use('/api/countries', countriesRouter);
 
-
-// If not found 404 error handler 
+/**
+ * 404 Not Found error handler.
+ * Handles requests to undefined endpoints.
+ * 
+ * @param {express.Request} req - Express request object
+ * @param {express.Response} res - Express response object
+ */
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -51,7 +69,15 @@ app.use((req, res) => {
   });
 });
 
-// Default error handler 
+/**
+ * Global error handler middleware.
+ * Catches and handles all unhandled errors in the application.
+ * 
+ * @param {Error} err - Error object
+ * @param {express.Request} req - Express request object
+ * @param {express.Response} res - Express response object
+ * @param {express.NextFunction} next - Express next function
+ */
 /* eslint-disable-next-line no-unused-vars */
 app.use((err, req, res, next) => {
   console.error('Server error:', err);
