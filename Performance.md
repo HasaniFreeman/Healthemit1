@@ -103,7 +103,8 @@ Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its st
     however I believe this would have been solved by the inline css regardless of lazy loading.
 
 **Lead:** Radin 
-**Link:**
+**Link:**https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L13
+https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L190
 
 ### Change 2: Add 'Critical' inline CSS to src/index.html
     I extracted a small set of critical, above-the-fold styles and inlined them directly in src/index.html inside a <style> block. These styles cover:
@@ -131,7 +132,7 @@ Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its st
     This ensures that the above-the-fold content can be styled as soon as the HTML is parsed, instead of depending entirely on the bundled CSS file. Our main bundled CSS is still loaded as a normal stylesheet and therefore remains render-blocking, but it now mostly contains non-critical styles (e.g., detailed table styling, charts, map, footer).
 
 **Lead:** Radin 
-**Link:**
+**Link:** https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blob/staging/client/index.html?ref_type=heads#L7
 
 ### Change 1: Replacing the use of Plotly to ApexCharts, reduce unused Recharts
 
@@ -277,3 +278,4 @@ We then tested it again and looked at the headers for a response that should be 
 ---
 
 ## Conclusion
+Our performance improvements showed that some of the biggest gains came from removing render-blocking CSS and replacing heavier libraries with lighter, more efficient alternatives. One of the most surprising insights for me (Radin) was realizing that concepts we’re traditionally taught—such as avoiding inline CSS—can actually have unintended negative effects on real-world performance if not handled carefully. Working through these optimizations helped me understand that even practices sometimes viewed as “bad” in theory can have valid use cases in practice. Overall, I gained a better understanding of web performance tools, how to interpret their results, and what I can tweak to see improvements.
