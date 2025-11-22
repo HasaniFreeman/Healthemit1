@@ -279,3 +279,9 @@ We then tested it again and looked at the headers for a response that should be 
 
 ## Conclusion
 Our performance improvements showed that some of the biggest gains came from removing render-blocking CSS and replacing heavier libraries with lighter, more efficient alternatives. One of the most surprising insights for me (Radin) was realizing that concepts we’re traditionally taught—such as avoiding inline CSS—can actually have unintended negative effects on real-world performance if not handled carefully. Working through these optimizations helped me understand that even practices sometimes viewed as “bad” in theory can have valid use cases in practice. Overall, I gained a better understanding of web performance tools, how to interpret their results, and what I can tweak to see improvements.
+
+Another performance improvement that we noticed was that some libraries are really big compared to others, like the use of Plotly versus ApexCharts. It's really big and if the use of those 2 libraries are to make charts, we should try to use the same library throughout the project, and use the one that isn't as big if theyr'e similar. Similarly, loading big libraries make our app slower as we load the app becomes the JS import will cause LCP, FCP and the speed index to take awhile. The removal of Plotly also increased the JS used in the project.
+
+Moreover, as for loading markers within a world map, if there's many many countries to load, it would make the app faster to load these markers in batches to improve the speed index, because it won't clog the loading time, doing them in batches. Although the difference is not big, we did see a very slight improvement in LCP, FCP and Speed Index score. 
+
+
