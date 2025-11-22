@@ -23,7 +23,8 @@ function YearSelector({ validYears, selectedYear, onYearChange }) {
   return (
     <div className="year-selector-sidebar">
       <p className="year-selector-text">
-        <span className="emoji">📅</span> Select to see global results <span className="emoji">🌍</span>
+        <span className="emoji">📅</span> Select to see global results{' '}
+        <span className="emoji">🌍</span>
       </p>
       <label htmlFor="year-select">Year:</label>
       <select

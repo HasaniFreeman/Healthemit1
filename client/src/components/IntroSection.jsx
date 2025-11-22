@@ -54,7 +54,11 @@ function IntroSection() {
             with life expectancy across the world
           </li>
           <li>
-            <strong>Compare Countries:</strong> Compare two countries side-by-side to see their share of global population, CO₂ emissions, and how they correlate with health outcomes
+            <strong>Compare Countries:</strong> Compare two countries side-by-side to see their
+            {' '}
+            share of global population, CO₂ emissions, and how they correlate
+            {' '}
+            with health outcomes
           </li>
         </ul>
       </div>

@@ -200,7 +200,11 @@ function Comparison({ countryNames, validYears, defaultYear = 2022 }) {
     <div className="comparison-container">
       <div className="section-info-box">
         <p className="section-info-text">
-          <span className="emoji">📊</span> Compare two countries side-by-side to see their share of global population, CO₂ emissions, and how they correlate with health outcomes. <span className="emoji">💚</span>
+          <span className="emoji">📊</span> Compare two countries side-by-side to see their share of
+          {' '}
+          global population, CO₂ emissions, and how they correlate with
+          {' '}
+          health outcomes. <span className="emoji">💚</span>
         </p>
       </div>
       
