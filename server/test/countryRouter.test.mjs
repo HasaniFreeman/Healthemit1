@@ -247,3 +247,56 @@ describe('GET api/countries/years', () => {
     expect(res.body.error).to.equal('Internal server error');
   });
 });
+
+describe('GET api/countries/:country/:year/totals', () => {
+  let collectionStub;
+
+  beforeEach(() => {
+    clearCache();
+    collectionStub = sinon.stub(db, 'collection');
+  });
+  
+  afterEach(() => {
+    sinon.restore();
+  });
+
+  it('returns 200 and the expected JSON shape with co2 and population', async () => {
+    const mockFind = {
+      toArray: sinon.stub().resolves([
+        {
+          co2: 550.3,
+          population: 38929902
+        }
+      ])
+    };
+    
+    collectionStub.value({
+      find: sinon.stub().returns(mockFind)
+    });
+
+    const res = await request(app).get('/api/countries/Canada/2022/totals');
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.include({
+      co2: 550.3,
+      population: 38929902
+    });
+  });
+
+  it('returns 404 when no data found for country and year', async () => {
+    const mockFind = {
+      toArray: sinon.stub().resolves([])
+    };
+    
+    collectionStub.value({
+      find: sinon.stub().returns(mockFind)
+    });
+
+    const res = await request(app).get('/api/countries/NonExistentCountry/2022/totals');
+    expect(res.status).to.equal(404);
+    expect(res.body.success).to.equal(false);
+    expect(res.body.error).to.equal('No data found for the specified country and year');
+  });
+
+  
+});
