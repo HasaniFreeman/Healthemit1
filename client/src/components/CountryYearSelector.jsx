@@ -1,5 +1,5 @@
 import './CountryYearSelector.css';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 /* eslint-disable max-len */
 /**
  * CountryYearSelector Component
@@ -28,7 +28,7 @@ import { useState, useEffect } from 'react';
  * return <CountryYearSelector onSelectionChange={handleSelectionChange} />;
  */
 
-export default function CountryYearSelector({ countryNames, validYears, onSelectionChange, allowRange = true, defaultYear}) {
+export default function CountryYearSelector({ countryNames, validYears, onSelectionChange}) {
   const allCountries  = countryNames || [];
   const years = validYears || [];  
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -36,12 +36,7 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
   const [endYear, setEndYear] = useState('');
 
 
-  useEffect(() => {
-    if (defaultYear) {
-      setStartYear(defaultYear);
-    }
-  }, [defaultYear]);
-  const handleCountryChange = async (event) => {
+  const handleCountryChange = (event) => {
     const selectedCountry = allCountries.find(c => c === event.target.value);
     setSelectedCountry(selectedCountry);
     updateParent(selectedCountry, startYear, endYear);
@@ -65,18 +60,11 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
   };
 
   const updateParent = (country, start, end) => {
-    if (!allowRange) {
-      onSelectionChange({
-        selectedCountry: country || '',
-        year: start || ''
-      });
-    } else {
-      onSelectionChange({
-        selectedCountry: country,
-        startYear: start,
-        endYear: end
-      });
-    }
+    onSelectionChange({
+      selectedCountry: country,
+      startYear: start,
+      endYear: end
+    });
   };
   return (
     <div className="country-year-selector">
@@ -91,19 +79,17 @@ export default function CountryYearSelector({ countryNames, validYears, onSelect
       </select>
       <label>Year:</label>
       <select name="start" value={startYear} onChange={handleYearChange}>
-        <option value="">
-          {defaultYear ? defaultYear : '-- Start Year --'}
-        </option>
+        <option value="">-- Start Year --</option>
         {years.map(y => <option key={y} value={y}>{y}</option>)}
       </select>
 
       <span>–</span>
-      { allowRange &&
-        <select name="end" value={endYear} onChange={handleYearChange}>
-          <option value="">-- End Year (optional) --</option>
-          {years.map(y => <option key={y} value={y}>{y}</option>)}
-        </select>
-      }
+
+      <select name="end" value={endYear} onChange={handleYearChange}>
+        <option value="">-- End Year (optional) --</option>
+        {years.map(y => <option key={y} value={y}>{y}</option>)}
+      </select>
+
     </div>
   );
 }
