@@ -1,6 +1,7 @@
 import ReactApexChart from 'react-apexcharts';
 import CountryYearSelector from './CountryYearSelector';
 import { useState, useEffect } from 'react';
+import './ComparisonChart.css';
 /* eslint-disable max-len */
 /**
  * ComparisonChart Component
@@ -93,7 +94,11 @@ export default function ComparisonChart({countryNames, validYears}) {
   if (chartData.length === 0) {
     return(
       <div>
-        <h3> See how life expectancy population & Co2 emission corelate with each other !</h3>
+        <div className="section-info-box">
+          <p className="section-info-text">
+            <span className="emoji">🔍</span> See how life expectancy, population & CO₂ emissions correlate with each other! <span className="emoji">📊</span>
+          </p>
+        </div>
         <CountryYearSelector countryNames={countryNames} validYears={validYears} onSelectionChange={setSelection} />
       </div>
     );
@@ -120,9 +125,15 @@ export default function ComparisonChart({countryNames, validYears}) {
     };
     return (
       <div>
-        <h3> See how life expectancy population & Co2 emission corelate with each other !</h3>
+        <div className="section-info-box">
+          <p className="section-info-text">
+            <span className="emoji">🔍</span> See how life expectancy, population & CO₂ emissions correlate with each other! <span className="emoji">📊</span>
+          </p>
+        </div>
         <CountryYearSelector countryNames = {countryNames} validYears={validYears} onSelectionChange={setSelection} />
-        <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
+        <div className="chart-container">
+          <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
+        </div>
       </div>
     );
   }
@@ -146,9 +157,15 @@ export default function ComparisonChart({countryNames, validYears}) {
   };
   return (
     <div>
-      <h3> See how life expectancy population & Co2 emission corelate with each other !</h3>
+      <div className="section-info-box">
+        <p className="section-info-text">
+          <span className="emoji">🔍</span> See how life expectancy, population & CO₂ emissions correlate with each other! <span className="emoji">📊</span>
+        </p>
+      </div>
       <CountryYearSelector  countryNames={countryNames} validYears={validYears} onSelectionChange={setSelection} />
-      <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
+      <div className="chart-container">
+        <ReactApexChart options={options} series={series} type="line" height={600} width={900}/>
+      </div>
     </div>
   );
 }

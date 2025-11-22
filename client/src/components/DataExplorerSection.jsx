@@ -59,6 +59,16 @@ function DataExplorerSection({
 
   return (
     <section className="data-explorer-section">
+      <div className="section-info-box">
+        <p className="section-info-text">
+          <span className="emoji">🔍</span> Choose a country below to explore how life expectancy,
+          {' '}
+          population, and CO₂ emissions correlate with each other across
+          {' '}
+          different years. <span className="emoji">📊</span>
+        </p>
+      </div>
+      
       <h2>Country Data Explorer</h2>
       
       <div className="filters">       
