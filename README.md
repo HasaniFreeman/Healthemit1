@@ -244,16 +244,18 @@ Configure it as follows:
    Language: Node
    Branch - staging
    build command: cd client && npm install && npm run build && cd ../server && npm install --omit=dev
-   start command: NODE_ENV=production node server/bin/www
-   This isn’t super robust. We should use pm2 as in the AWS deployment, but we’re keeping things simple
-   make sure you stay on the Free level
-   paste the contents of your .env file in the Secret Files section, and add any other environment variables that are needed in the Environment Variables
    🚩 NODE_ENV=production is only needed for the server, you can set it directly in the start command
-   You will notice that Render deploys with https, so you will benefit from the network performance improvements from HTTP/2 (and maybe even HTTP/3).
+   start command: NODE_ENV=production node server/bin/www
+   Use pm2 as in the AWS deployment, make sure you stay on the Free level
+   paste the contents of your .env file in the Secret Files section, and add any other environment variables that are needed in the Environment Variables
 
 MongoDB Atlas IP Access List
 Once your web service is deployed, you will need to add the production web server IP address to your MongoDB Atlas instance, and remove any rule allowing development IP addresses to connect. To find your Render static outbound IP addresses go to the settings of your web service, click on Connect and copy the outbound IP addresses. In the MongoDB Atlas web interface, under Security-Network Access, add these IP addresses to the IP Access List.
+Our outbound Ip adresses: 
+74.220.48.0/24
+74.220.56.0/24
 
+url: https://five20-project-yang-freeman-democri.onrender.com/
 ## 🛠️ Development
 
 ### Available Scripts
