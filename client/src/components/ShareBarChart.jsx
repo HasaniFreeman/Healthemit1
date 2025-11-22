@@ -1,5 +1,34 @@
 import ReactApexChart from 'react-apexcharts';
 
+
+/**
+ * A horizontal bar chart component that displays a percentage 
+ * value with a visual bar representation.
+ * Uses ApexCharts to render a single horizontal bar showing progress from 0-100%.
+ * 
+ * @component
+ * @param {Object} props - Component props
+ * @param {string|number} props.percentageValue - The percentage value to display (0-100)
+ * @param {string} props.title - The title/label to display below the percentage
+ * @param {string} [props.color='#3b82f6'] - The color of the progress bar (default: blue)
+ * 
+ * @example
+ * // Basic usage
+ * <ShareBarChart 
+ *   percentageValue="75.5" 
+ *   title="Market Share" 
+ * />
+ * 
+ * @example
+ * // With custom color
+ * <ShareBarChart 
+ *   percentageValue={42} 
+ *   title="Completion Rate" 
+ *   color="#10b981" 
+ * />
+ * 
+ * @returns {JSX.Element} A bar chart visualization with percentage display
+ */
 export default function ShareBarChart({
   
   percentageValue,
