@@ -82,7 +82,7 @@ A solution for this would be to implement **Lazy Loading**, so essentially our c
 
 I refactored the world map to be lazy loaded, so its JavaScript and CSS are split into a separate chunk and only requested when the map actually appears.
 Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its styles and scripts were treated as if they were critical for first paint, even though the user doesn’t need the map to understand the initial content.
-![Baseline Performance Localhost](PerformanceImages/renderBlocking.png)
+
 
 **Before:**
 - **FCP and LCP:** 1.9s, 2.0s
@@ -96,6 +96,8 @@ Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its st
 - **Total Blocking Time:** 0ms
 - **Speed Index:** 0s
 
+![Baseline Performance Localhost](PerformanceImages/renderBlockAfter.png)
+
 #### Impact Analysis
     Although not huge there were still performance improvements in doing this
     as it reduced our bundled.css size since this seperated into its own .js & .css chunk
@@ -103,7 +105,10 @@ Previously, the Leaflet map (JS + CSS) was part of the initial bundle, so its st
     however I believe this would have been solved by the inline css regardless of lazy loading.
 
 **Lead:** Radin 
-**Link:**https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L13
+
+**Link:**
+https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L13
+
 https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasani/520-project-yang-freeman-democri/-/blame/staging/client/src/pages/HomePage.jsx?ref_type=heads#L190
 
 ### Change 2: Add 'Critical' inline CSS to src/index.html
@@ -122,10 +127,13 @@ https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamradinbyronhasan
 
 ![Baseline Performance Localhost](PerformanceImages/renderBlocking.png)
 
+
 **After:**
 - **FCP and LCP:** 0.9s, 0.9s
 - **Total Blocking Time:** 0ms
 - **Speed Index:** 0s
+
+![Baseline Performance Localhost](PerformanceImages/renderBlockAfter.png)
 
 #### Impact Analysis
     The main performance improvement came from extracting a small set of “critical” styles (global layout, hero section, basic section headings, and inline loading/error banners) and inlining them in a <style> block in src/index.html.
